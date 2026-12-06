@@ -1,0 +1,83 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const dist = join(process.cwd(), 'dist');
+const errors = [];
+
+function fail(message) {
+  errors.push(message);
+}
+
+function read(path) {
+  const full = join(dist, path);
+  if (!existsSync(full)) {
+    fail(`缺少构建产物 ${path}`);
+    return '';
+  }
+  return readFileSync(full, 'utf8');
+}
+
+const required = [
+  'index.html',
+  'manifest.webmanifest',
+  'sw.js',
+  'data/latest.json',
+  'data/index.json',
+  'data/issues/2026-12-06.json',
+  'data/schema/issue.v1.json',
+  'data/schema/index.v1.json',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-maskable-192.png',
+  'icons/icon-maskable-512.png',
+];
+
+for (const path of required) {
+  if (!existsSync(join(dist, path))) fail(`缺少构建产物 ${path}`);
+}
+
+const html = read('index.html');
+if (html && !html.includes('人类退休办')) fail('index.html 没有应用名');
+if (html.includes('/src/main.tsx')) fail('index.html 仍指向源码入口');
+if (!html.includes('/last30ai/')) fail('index.html 没有 /last30ai/ 基路径');
+
+const manifestText = read('manifest.webmanifest');
+if (manifestText) {
+  const manifest = JSON.parse(manifestText);
+  if (manifest.name !== '人类退休办') fail(`manifest.name 是 ${manifest.name}`);
+  if (manifest.short_name !== '人类退休办') fail(`manifest.short_name 是 ${manifest.short_name}`);
+  if (manifest.display !== 'standalone') fail('manifest.display 不是 standalone');
+  if (manifest.start_url !== '/last30ai/' && manifest.start_url !== '/last30ai/index.html') {
+    fail(`manifest.start_url 是 ${manifest.start_url}`);
+  }
+  if (manifest.scope !== '/last30ai/') fail(`manifest.scope 是 ${manifest.scope}`);
+  const icons = manifest.icons ?? [];
+  const has = (size, purpose) =>
+    icons.some((icon) => icon.sizes === size && String(icon.purpose ?? '').includes(purpose));
+  if (!has('192x192', 'any')) fail('缺少 192 any 图标');
+  if (!has('512x512', 'any')) fail('缺少 512 any 图标');
+  if (!has('192x192', 'maskable')) fail('缺少 192 maskable 图标');
+  if (!has('512x512', 'maskable')) fail('缺少 512 maskable 图标');
+  const oldName = /哈基米|hakimi/i.test(manifestText);
+  if (oldName) fail('manifest 里还有旧应用名');
+}
+
+const worker = read('sw.js');
+if (worker) {
+  if (!worker.includes('renleituixiuban-data')) fail('service worker 没有数据缓存 renleituixiuban-data');
+  if (!/NetworkFirst|networkFirst/.test(worker)) fail('service worker 没有 NetworkFirst 数据策略');
+  if (!/precacheAndRoute|precache/.test(worker)) fail('service worker 没有预缓存应用资源');
+  if (worker.includes('data/latest.json') || worker.includes('data/issues/')) {
+    fail('数据 JSON 被打进了预缓存，刷新看不到新的一期');
+  }
+}
+
+const banned = `${html}\n${manifestText}\n${worker}`;
+if (/哈基米|hakiminews|hakimi-news/i.test(banned)) fail('构建产物里还有旧应用名');
+
+if (errors.length > 0) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+
+console.log('dist ok');

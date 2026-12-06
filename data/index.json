@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "issues": [
+    {
+      "issue_id": "2026-12-06",
+      "generated_at": "2026-12-06T09:00:00+08:00",
+      "title": "每日科技动态",
+      "timezone": "Asia/Shanghai",
+      "path": "issues/2026-12-06.json",
+      "sections": [
+        {
+          "id": "hot",
+          "title": "24 小时热榜",
+          "item_count": 10
+        },
+        {
+          "id": "tech",
+          "title": "科技动态",
+          "item_count": 18
+        },
+        {
+          "id": "antigravity",
+          "title": "Antigravity",
+          "item_count": 4
+        }
+      ]
+    }
+  ]
+}
