@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://addressian.github.io/humans-ooo/data/schema/issue.v1.json",
-  "title": "人类退休办 issue v1",
-  "description": "One daily briefing. Fields may be added in later revisions of this schema. Existing fields and required keys stay. Consumers should ignore unknown fields. Producers must not remove or rename a published field.",
+  "title": "人类续命指南 issue v1",
+  "description": "One daily briefing (schema_version 1 or 2; 2 adds the optional editorial block). Fields may be added in later revisions of this schema. Existing fields and required keys stay. Consumers should ignore unknown fields. Producers must not remove or rename a published field.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -16,7 +16,11 @@
   "properties": {
     "schema_version": {
       "type": "integer",
-      "const": 1
+      "enum": [
+        1,
+        2
+      ],
+      "description": "1 = no editorial layer; 2 = may carry `editorial`."
     },
     "issue_id": {
       "type": "string",
@@ -39,8 +43,10 @@
     },
     "sections": {
       "type": "array",
-      "description": "Ordered columns. The reader renders one tab per entry and must not assume a fixed set of ids.",
-      "items": { "$ref": "#/$defs/section" }
+      "description": "Ordered sections. The reader concatenates them and must not assume a fixed set of ids. A single section is valid.",
+      "items": {
+        "$ref": "#/$defs/section"
+      }
     },
     "title": {
       "type": "string",
@@ -61,6 +67,9 @@
       "type": "string",
       "minLength": 1,
       "description": "Known gaps in coverage. Optional."
+    },
+    "editorial": {
+      "$ref": "#/$defs/editorial"
     }
   },
   "$defs": {
@@ -71,10 +80,17 @@
     "window": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["start", "end"],
+      "required": [
+        "start",
+        "end"
+      ],
       "properties": {
-        "start": { "$ref": "#/$defs/offsetDateTime" },
-        "end": { "$ref": "#/$defs/offsetDateTime" },
+        "start": {
+          "$ref": "#/$defs/offsetDateTime"
+        },
+        "end": {
+          "$ref": "#/$defs/offsetDateTime"
+        },
         "label": {
           "type": "string",
           "minLength": 1,
@@ -85,17 +101,26 @@
     "section": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "title", "items"],
+      "required": [
+        "id",
+        "title",
+        "items"
+      ],
       "properties": {
         "id": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]{0,40}$",
           "description": "Stable token. Not an enum; new sections are new ids."
         },
-        "title": { "type": "string", "minLength": 1 },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
         "items": {
           "type": "array",
-          "items": { "$ref": "#/$defs/item" }
+          "items": {
+            "$ref": "#/$defs/item"
+          }
         },
         "note": {
           "type": "string",
@@ -107,7 +132,9 @@
           "minLength": 1,
           "description": "Notes that are not ranked items, such as stories that missed the cutoff. Optional."
         },
-        "window": { "$ref": "#/$defs/window" }
+        "window": {
+          "$ref": "#/$defs/window"
+        }
       }
     },
     "item": {
@@ -134,17 +161,31 @@
           "minimum": 1,
           "description": "1-based position within the section. Items are stored in this order."
         },
-        "title": { "type": "string", "minLength": 1 },
-        "summary": { "type": "string", "minLength": 1 },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
         "tags": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
         },
-        "heat": { "$ref": "#/$defs/heat" },
+        "heat": {
+          "$ref": "#/$defs/heat"
+        },
         "sources": {
           "type": "array",
-          "items": { "$ref": "#/$defs/source" }
+          "items": {
+            "$ref": "#/$defs/source"
+          }
         },
         "published_at": {
           "description": "When the underlying event or post was published. A clock of 00:00:00 means the source only gave a calendar date.",
@@ -155,7 +196,10 @@
     "heat": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["label", "score"],
+      "required": [
+        "label",
+        "score"
+      ],
       "properties": {
         "label": {
           "type": "string",
@@ -172,10 +216,104 @@
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "url"],
+      "required": [
+        "name",
+        "url"
+      ],
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "trimmedString": {
+      "type": "string",
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "idTextMap": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/trimmedString"
+      }
+    },
+    "editorial": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Editorial layer (schema_version 2). Cross-references (ids exist, hidden is unique, scores are finite, briefs are one sentence) are checked by scripts/validate-data.mjs, not by this schema.",
+      "properties": {
+        "titles": {
+          "$ref": "#/$defs/idTextMap"
+        },
+        "summaries": {
+          "$ref": "#/$defs/idTextMap"
+        },
+        "notes": {
+          "$ref": "#/$defs/idTextMap"
+        },
+        "tags": {
+          "$ref": "#/$defs/idTextMap"
+        },
+        "briefs": {
+          "$ref": "#/$defs/idTextMap"
+        },
+        "scores": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "hidden": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
+          }
+        },
+        "flags": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ai_capability": {
+                "type": "boolean"
+              },
+              "new_model": {
+                "type": "boolean"
+              },
+              "flagship_model": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "observation": {
+          "type": "string",
+          "pattern": "^(?:\\S(?:[\\s\\S]*\\S)?)?$"
+        },
+        "coverage_short": {
+          "$ref": "#/$defs/trimmedString"
+        },
+        "limits_short": {
+          "$ref": "#/$defs/trimmedString"
+        }
       }
     }
   }

@@ -60,6 +60,68 @@ function issueDataPlugin(): Plugin {
   }
 }
 
+function previewNotFoundPlugin(): Plugin {
+  const distDir = resolve(root, 'dist')
+  return {
+    name: 'preview-not-found',
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const method = req.method ?? 'GET'
+        if (method !== 'GET' && method !== 'HEAD') {
+          next()
+          return
+        }
+        const raw = req.url?.split('?')[0] ?? ''
+        let pathname = raw
+        try {
+          pathname = decodeURIComponent(raw)
+        } catch {
+          next()
+          return
+        }
+        if (pathname === '/humans-ooo' || pathname === '/humans-ooo/' || pathname === '/humans-ooo/index.html') {
+          next()
+          return
+        }
+        if (!pathname.startsWith('/humans-ooo/')) {
+          next()
+          return
+        }
+        const rel = pathname.slice('/humans-ooo/'.length)
+        if (!rel || rel.split('/').includes('..') || rel.startsWith('data/')) {
+          next()
+          return
+        }
+        const file = resolve(distDir, rel)
+        if (!file.startsWith(`${distDir}${sep}`) || existsSync(file)) {
+          next()
+          return
+        }
+        const page = resolve(distDir, '404.html')
+        if (!existsSync(page)) {
+          next()
+          return
+        }
+        res.statusCode = 404
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.setHeader('Cache-Control', 'no-cache')
+        if (method === 'HEAD') {
+          res.end()
+          return
+        }
+        const stream = createReadStream(page)
+        stream.on('error', () => {
+          if (!res.headersSent) {
+            res.statusCode = 500
+            res.end('read error')
+          }
+        })
+        stream.pipe(res)
+      })
+    },
+  }
+}
+
 export default defineConfig({
   base: '/humans-ooo/',
   plugins: [
@@ -73,8 +135,8 @@ export default defineConfig({
         'icons/icon-maskable-512.png',
       ],
       manifest: {
-        name: '人类退休办',
-        short_name: '人类退休办',
+        name: '人类续命指南',
+        short_name: '续命指南',
         description: '每天一篇的中文科技简报。',
         lang: 'zh-CN',
         dir: 'ltr',
@@ -82,8 +144,8 @@ export default defineConfig({
         start_url: '/humans-ooo/',
         scope: '/humans-ooo/',
         display: 'standalone',
-        background_color: '#ffffff',
-        theme_color: '#ffffff',
+        background_color: '#faf7f2',
+        theme_color: '#faf7f2',
         icons: [
           {
             src: 'icons/icon-192.png',
@@ -114,8 +176,9 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff2}'],
         globIgnores: ['**/data/**'],
-        navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/\/data\//],
+        // The plugin defaults this to index.html, which would serve the app for every
+        // unknown path and hide GitHub Pages' 404.html. Hash routes stay on the precached shell.
+        navigateFallback: null,
         skipWaiting: true,
         clientsClaim: true,
         sourcemap: false,
@@ -139,5 +202,6 @@ export default defineConfig({
       },
     }),
     issueDataPlugin(),
+    previewNotFoundPlugin(),
   ],
 })

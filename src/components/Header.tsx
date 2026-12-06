@@ -1,32 +1,24 @@
+import { MoreMenu } from './MoreMenu'
+
 export function Header({
-  refreshing,
-  onRefresh,
   mode,
+  survival,
+  observation,
 }: {
-  refreshing: boolean
-  onRefresh: () => void
   mode: 'issue' | 'history'
+  survival: string
+  observation: string
 }) {
   return (
     <header className="topbar">
       <a className="brand" href="#/">
         <span className="brand-mark" aria-hidden="true" />
-        人类退休办
+        人类续命指南
       </a>
-      <div className="topbar-actions">
-        <button type="button" className="button" onClick={onRefresh} disabled={refreshing}>
-          {refreshing ? '刷新中' : '刷新'}
-        </button>
-        {mode === 'history' ? (
-          <a className="button" href="#/">
-            今日
-          </a>
-        ) : (
-          <a className="button" href="#/history">
-            往期
-          </a>
-        )}
-      </div>
+      <nav className="nav" aria-label="站点">
+        {mode === 'history' ? <a href="#/">今日</a> : <a href="#/history">往期</a>}
+        {mode === 'issue' && <MoreMenu survival={survival} observation={observation} />}
+      </nav>
     </header>
   )
 }

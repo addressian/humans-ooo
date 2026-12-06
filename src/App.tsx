@@ -3,10 +3,12 @@ import { Header } from './components/Header'
 import { HistoryView } from './components/HistoryView'
 import { IssueView } from './components/IssueView'
 import { PullToRefresh } from './components/PullToRefresh'
+import { survivalLabel } from './data/survival'
 import type { DataSource } from './data/DataSource'
+import { resolveDisplay } from './data/editorial'
 import { readIndex, readLastIssue, saveIndex, saveIssue } from './data/issueCache'
 import type { Issue, IssueIndex } from './data/types'
-import { errorMessage, latestIssueId } from './format'
+import { errorMessage, latestIssueId, monthDay } from './format'
 import { routeKey, useHashRoute, type Route } from './route'
 
 function useOnline(): boolean {
@@ -24,24 +26,14 @@ function useOnline(): boolean {
   return online
 }
 
-function Status({
-  title,
-  detail,
-  onRetry,
-}: {
-  title: string
-  detail?: string
-  onRetry?: () => void
-}) {
+function OfflineStatus({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="status">
-      <h1>{title}</h1>
-      {detail && <p>{detail}</p>}
-      {onRetry && (
-        <button type="button" className="button" onClick={onRetry}>
-          重试
-        </button>
-      )}
+      <h2>断网了，AI 暂时找不到你。</h2>
+      <p>连上网再试一次，它就又能找到你了。</p>
+      <button type="button" onClick={onRetry}>
+        再试一次
+      </button>
     </div>
   )
 }
@@ -58,7 +50,6 @@ export function App({ source }: { source: DataSource }) {
   const [indexError, setIndexError] = useState<string | null>(null)
   const [indexLoading, setIndexLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
-  const [refreshError, setRefreshError] = useState<string | null>(null)
 
   const issueRef = useRef(issue)
   const loadedForRef = useRef(loadedFor)
@@ -85,9 +76,8 @@ export function App({ source }: { source: DataSource }) {
       const token = ++indexToken.current
       if (refresh) beginRefresh()
       else setIndexLoading(true)
-      if (refresh) setRefreshError(null)
       try {
-        const next = await source.loadIndex()
+        const next = await source.loadIndex({ fresh: refresh })
         if (token !== indexToken.current) return
         saveIndex(next)
         setIndex(next)
@@ -95,10 +85,7 @@ export function App({ source }: { source: DataSource }) {
         setIndexError(null)
       } catch (error) {
         if (token !== indexToken.current) return
-        if (refresh && indexRef.current) {
-          setRefreshError('刷新失败，仍显示当前内容。')
-          return
-        }
+        if (refresh && indexRef.current) return
         const cached = readIndex()
         if (cached) {
           setIndex(cached)
@@ -126,9 +113,11 @@ export function App({ source }: { source: DataSource }) {
         setIssueError(null)
         setIssueFromCache(false)
       }
-      if (refresh) setRefreshError(null)
       try {
-        const next = nextRoute.name === 'issue' ? await source.loadIssue(nextRoute.issueId) : await source.loadLatest()
+        const next =
+          nextRoute.name === 'issue'
+            ? await source.loadIssue(nextRoute.issueId, { fresh: refresh })
+            : await source.loadLatest({ fresh: refresh })
         if (token !== issueToken.current) return
         saveIssue(next)
         setIssue(next)
@@ -137,13 +126,9 @@ export function App({ source }: { source: DataSource }) {
         setLoadedFor(key)
       } catch (error) {
         if (token !== issueToken.current) return
-        if (keepVisible && issueRef.current && loadedForRef.current === key) {
-          setRefreshError('刷新失败，仍显示当前内容。')
-          return
-        }
+        if (keepVisible && issueRef.current && loadedForRef.current === key) return
         const cached = readLastIssue()
-        const canUse =
-          cached !== null && (nextRoute.name === 'latest' || cached.issue_id === nextRoute.issueId)
+        const canUse = cached !== null && (nextRoute.name === 'latest' || cached.issue_id === nextRoute.issueId)
         if (canUse && cached) {
           setIssue(cached)
           setIssueFromCache(true)
@@ -177,15 +162,14 @@ export function App({ source }: { source: DataSource }) {
 
   useEffect(() => {
     if (route.name === 'history') {
-      document.title = '往期 · 人类退休办'
+      document.title = '人类续命指南 · 往期'
       return
     }
     if (issue && loadedFor === routeKey(route)) {
-      const series = issue.title ?? '每日科技动态'
-      document.title = `${series} · ${issue.issue_id} · 人类退休办`
+      document.title = `人类续命指南 · ${monthDay(issue.issue_id)}`
       return
     }
-    document.title = '人类退休办'
+    document.title = '人类续命指南'
   }, [issue, loadedFor, route])
 
   const onRefresh = useCallback(() => {
@@ -200,21 +184,23 @@ export function App({ source }: { source: DataSource }) {
   const issueReady = issue !== null && loadedFor === key && route.name !== 'history'
   const showingCache = route.name === 'history' ? indexFromCache : issueFromCache
   const hasContent = route.name === 'history' ? index !== null : issueReady
-  const latestId = index ? latestIssueId(index.issues) : null
-  const archive = route.name === 'issue' && latestId !== null && issue?.issue_id !== latestId
+  const offlineCopy = !online || showingCache
 
   let body
   switch (route.name) {
     case 'history':
       if (index) body = <HistoryView index={index} />
-      else if (!indexLoading && indexError) body = <Status title="往期加载失败" detail={indexError} onRetry={onRefresh} />
-      else body = <Status title="正在加载…" />
+      else if (!indexLoading && indexError) body = <OfflineStatus onRetry={onRefresh} />
+      else body = <p className="loading">正在加载…</p>
       break
     case 'latest':
     case 'issue':
-      if (issueReady && issue) body = <IssueView key={issue.issue_id} issue={issue} archive={archive} />
-      else if (issueError && loadedFor === key) body = <Status title="这一期加载失败" detail={issueError} onRetry={onRefresh} />
-      else body = <Status title="正在加载…" />
+      if (issueReady && issue) {
+        const latestId = index ? latestIssueId(index.issues) : null
+        const archive = route.name === 'issue' && latestId !== null && latestId !== issue.issue_id
+        body = <IssueView key={issue.issue_id} issue={issue} archive={archive} />
+      } else if (issueError && loadedFor === key) body = <OfflineStatus onRetry={onRefresh} />
+      else body = <p className="loading">正在加载…</p>
       break
     default: {
       const neverRoute: never = route
@@ -223,24 +209,22 @@ export function App({ source }: { source: DataSource }) {
     }
   }
 
-  const headerMode = route.name === 'history' ? 'history' : 'issue'
+  const menuIssue = issueReady && issue ? issue : null
+  const menu = menuIssue ? resolveDisplay(menuIssue) : null
+  const survival = menu ? survivalLabel(menu.flags) : ''
+  const observation = menu?.observation ?? ''
 
   return (
     <>
       <a className="skip" href="#content">
         跳到正文
       </a>
-      <Header refreshing={refreshing} onRefresh={onRefresh} mode={headerMode} />
-      <PullToRefresh onRefresh={onRefresh} refreshing={refreshing}>
+      <Header mode={route.name === 'history' ? 'history' : 'issue'} survival={survival} observation={observation} />
+      <PullToRefresh onRefresh={onRefresh} refreshing={refreshing} online={online}>
         <main id="content" aria-busy={refreshing}>
-          {hasContent && (showingCache || !online) && (
-            <p className="offline" role="status">
-              {showingCache ? '网络不可用，正在显示上次打开的内容。' : '你目前离线，显示的是已缓存的内容。'}
-            </p>
-          )}
-          {refreshError && (
-            <p className="refresh-error" role="alert">
-              {refreshError}
+          {hasContent && offlineCopy && (
+            <p className="banner" role="status">
+              断网了，AI 暂时找不到你。先给你看上次存下的这期。
             </p>
           )}
           {body}

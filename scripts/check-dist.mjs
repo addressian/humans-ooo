@@ -30,22 +30,30 @@ const required = [
   'icons/icon-512.png',
   'icons/icon-maskable-192.png',
   'icons/icon-maskable-512.png',
+  '404.html',
 ];
 
 for (const path of required) {
   if (!existsSync(join(dist, path))) fail(`缺少构建产物 ${path}`);
 }
 
+const missing = read('404.html');
+if (missing && !missing.includes('这个页面已被 AI 优化掉了。')) fail('404.html 缺少标题');
+if (missing && !missing.includes('回到今天的日报')) fail('404.html 缺少回首页链接');
+if (missing && !missing.includes('href="/humans-ooo/"')) fail('404.html 首页链接没有指向 /humans-ooo/');
+
 const html = read('index.html');
-if (html && !html.includes('人类退休办')) fail('index.html 没有应用名');
+if (html && !html.includes('人类续命指南')) fail('index.html 没有应用名');
+if (html.includes('人类退休办')) fail('index.html 仍是旧应用名');
 if (html.includes('/src/main.tsx')) fail('index.html 仍指向源码入口');
 if (!html.includes('/humans-ooo/')) fail('index.html 没有 /humans-ooo/ 基路径');
 
 const manifestText = read('manifest.webmanifest');
 if (manifestText) {
   const manifest = JSON.parse(manifestText);
-  if (manifest.name !== '人类退休办') fail(`manifest.name 是 ${manifest.name}`);
-  if (manifest.short_name !== '人类退休办') fail(`manifest.short_name 是 ${manifest.short_name}`);
+  if (manifest.name !== '人类续命指南') fail(`manifest.name 是 ${manifest.name}`);
+  if (manifest.short_name !== '续命指南') fail(`manifest.short_name 是 ${manifest.short_name}`);
+  if (manifestText.includes('人类退休办')) fail('manifest 仍是旧应用名');
   if (manifest.display !== 'standalone') fail('manifest.display 不是 standalone');
   if (manifest.start_url !== '/humans-ooo/' && manifest.start_url !== '/humans-ooo/index.html') {
     fail(`manifest.start_url 是 ${manifest.start_url}`);

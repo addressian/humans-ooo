@@ -1,74 +1,96 @@
-import { useState } from 'react'
+import { useMemo, type MouseEvent } from 'react'
+import { resolveDisplay, summaryParagraphs, type DisplayItem } from '../data/editorial'
 import type { Issue } from '../data/types'
-import { formatGenerated, splitIssueDate } from '../format'
-import { ItemCard } from './ItemCard'
-import { SectionTabs } from './SectionTabs'
+import { monthDay, monthDayFromIso } from '../format'
+
+function jumpToItem(event: MouseEvent<HTMLAnchorElement>, id: string) {
+  event.preventDefault()
+  const target = document.getElementById(`item-${id}`)
+  if (!target) return
+  const bar = document.querySelector('.topbar')
+  const offset = (bar instanceof HTMLElement ? bar.getBoundingClientRect().height : 52) + 8
+  const top = window.scrollY + target.getBoundingClientRect().top - offset
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' })
+}
+
+function Story({ item }: { item: DisplayItem }) {
+  return (
+    <section className="story" id={`item-${item.id}`}>
+      <h2>{item.title}</h2>
+      {summaryParagraphs(item.summary).map((paragraph, index) => (
+        <p className="body" key={`${item.id}-${index}`}>
+          {paragraph}
+        </p>
+      ))}
+      {item.note && (
+        <p className="ed">
+          <strong>编注</strong> {item.note}
+        </p>
+      )}
+      <div className="story-meta">
+        {item.tag && <span className="tag">{item.tag}</span>}
+        <time dateTime={item.item.published_at}>{monthDayFromIso(item.item.published_at)}</time>
+        {item.item.heat.score > 0 && <span className="heat">{item.item.heat.label}</span>}
+      </div>
+      {item.item.sources.length > 0 && (
+        <p className="sources">
+          <span className="sources-label">来源</span>
+          {item.item.sources.map((source) => (
+            <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">
+              {source.name}
+            </a>
+          ))}
+        </p>
+      )}
+    </section>
+  )
+}
 
 export function IssueView({ issue, archive }: { issue: Issue; archive: boolean }) {
-  const [sectionId, setSectionId] = useState(() => issue.sections[0]?.id ?? '')
-  const section = issue.sections.find((item) => item.id === sectionId) ?? issue.sections[0]
-  const { weekday, day } = splitIssueDate(issue.issue_id, issue.timezone)
-  const series = issue.title ?? '每日科技动态'
-  const windowLabel = section?.window?.label ?? issue.window.label ?? `${issue.window.start} – ${issue.window.end}`
+  const display = useMemo(() => resolveDisplay(issue), [issue])
 
   return (
     <article className="issue">
       {archive && (
-        <p className="archive-banner">
+        <p className="banner">
           正在查看往期。<a href="#/">回到最新</a>
         </p>
       )}
-      <header className="issue-hero">
-        <div className="date-badge" aria-hidden="true">
-          <span className="date-week">{weekday}</span>
-          <span className="date-day">{day}</span>
-        </div>
-        <p className="kicker">{series}</p>
-        <h1>
-          {series} · {issue.issue_id}
-        </h1>
-        <p className="meta">
-          {formatGenerated(issue.generated_at, issue.timezone)} 生成 · {issue.timezone}
-        </p>
-        {issue.lead && <p className="lead">{issue.lead}</p>}
-        {issue.coverage && (
-          <details className="fold">
-            <summary>检索说明</summary>
-            <p>{issue.coverage}</p>
-          </details>
-        )}
-        {issue.limitations && (
-          <details className="fold">
-            <summary>覆盖限制</summary>
-            <p>{issue.limitations}</p>
-          </details>
-        )}
+      <header className="mast">
+        <h1>{monthDay(issue.issue_id)}</h1>
       </header>
-      {issue.sections.length === 0 || !section ? (
-        <p className="empty">这期还没有栏目。</p>
+      {display.items.length === 0 ? (
+        <p className="empty">本期没有条目。</p>
       ) : (
         <>
-          <SectionTabs sections={issue.sections} activeId={section.id} onChange={setSectionId} />
-          <p className="window">时间范围：{windowLabel}</p>
-          <div role="tabpanel" id={`panel-${section.id}`} aria-labelledby={`tab-${section.id}`}>
-            {section.note && <p className="section-note">{section.note}</p>}
-            {section.items.length === 0 ? (
-              <p className="empty">这一栏还没有条目。</p>
-            ) : (
-              <ol className="item-list">
-                {section.items.map((item) => (
-                  <ItemCard key={item.id} item={item} timeZone={issue.timezone} />
-                ))}
-              </ol>
-            )}
-            {section.footer && (
-              <details className="fold">
-                <summary>补充</summary>
-                <p>{section.footer}</p>
-              </details>
-            )}
+          <section className="brief" aria-labelledby="brief-h">
+            <h2 id="brief-h">速览</h2>
+            <ol>
+              {display.items.map((item, index) => (
+                <li key={item.id}>
+                  <a href={`#item-${item.id}`} onClick={(event) => jumpToItem(event, item.id)}>
+                    <span className="n" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <span>{item.brief}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <div className="stories">
+            {display.items.map((item) => (
+              <Story key={item.id} item={item} />
+            ))}
           </div>
         </>
+      )}
+      {(display.coverage || display.limits) && (
+        <footer className="colophon">
+          {display.coverage && <p>{display.coverage}</p>}
+          {display.limits && <p>{display.limits}</p>}
+        </footer>
       )}
     </article>
   )
