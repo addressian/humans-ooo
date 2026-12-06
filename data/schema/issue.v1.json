@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://addressian.github.io/last30ai/data/schema/issue.v1.json",
+  "$id": "https://addressian.github.io/humans-ooo/data/schema/issue.v1.json",
   "title": "人类退休办 issue v1",
   "description": "One daily briefing. Fields may be added in later revisions of this schema. Existing fields and required keys stay. Consumers should ignore unknown fields. Producers must not remove or rename a published field.",
   "type": "object",

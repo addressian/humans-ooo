@@ -14,7 +14,7 @@ function issueDataPlugin(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const raw = req.url?.split('?')[0] ?? ''
-        const prefix = '/last30ai/data/'
+        const prefix = '/humans-ooo/data/'
         if (!raw.startsWith(prefix)) {
           next()
           return
@@ -61,7 +61,7 @@ function issueDataPlugin(): Plugin {
 }
 
 export default defineConfig({
-  base: '/last30ai/',
+  base: '/humans-ooo/',
   plugins: [
     react(),
     VitePWA({
@@ -78,9 +78,9 @@ export default defineConfig({
         description: '每天一篇的中文科技简报。',
         lang: 'zh-CN',
         dir: 'ltr',
-        id: '/last30ai/',
-        start_url: '/last30ai/',
-        scope: '/last30ai/',
+        id: '/humans-ooo/',
+        start_url: '/humans-ooo/',
+        scope: '/humans-ooo/',
         display: 'standalone',
         background_color: '#ffffff',
         theme_color: '#ffffff',
@@ -121,7 +121,7 @@ export default defineConfig({
         sourcemap: false,
         runtimeCaching: [
           {
-            urlPattern: /\/last30ai\/data\/.+\.json(?:\?.*)?$/i,
+            urlPattern: /\/humans-ooo\/data\/.+\.json(?:\?.*)?$/i,
             handler: 'NetworkFirst',
             options: {
               cacheName: 'renleituixiuban-data',

@@ -1,6 +1,6 @@
 # 人类退休办
 
-每天一篇的中文科技简报。这一期是可安装的 PWA，同时给以后的 Android TWA 当网页端。页面由 GitHub Pages 挂在 [https://addressian.github.io/last30ai/](https://addressian.github.io/last30ai/)，所以 Vite 的 `base` 固定为 `/last30ai/`。
+每天一篇的中文科技简报。这一期是可安装的 PWA，同时给以后的 Android TWA 当网页端。页面由 GitHub Pages 挂在 [https://addressian.github.io/humans-ooo/](https://addressian.github.io/humans-ooo/)，所以 Vite 的 `base` 固定为 `/humans-ooo/`。
 
 ## 上线前必须手动改的设置
 
@@ -82,7 +82,7 @@ npm ci
 npm run dev
 ```
 
-开发服务器在 `http://localhost:5173/last30ai/`。`npm run build` 之后用 `npm run preview` 看构建结果。构建会把整个 `data/` 拷进 `dist/data/`，所以 JSON 和页面一起出现在 `/last30ai/data/...`。
+开发服务器在 `http://localhost:5173/humans-ooo/`。`npm run build` 之后用 `npm run preview` 看构建结果。构建会把整个 `data/` 拷进 `dist/data/`，所以 JSON 和页面一起出现在 `/humans-ooo/data/...`。
 
 ## Android TWA
 
@@ -90,11 +90,11 @@ npm run dev
 
 `https://addressian.github.io/.well-known/assetlinks.json`
 
-这个仓库的 Pages 只提供 `/last30ai/` 下面的文件，到不了 `/.well-known/`。`assetlinks.json` 要另外放：
+这个仓库的 Pages 只提供 `/humans-ooo/` 下面的文件，到不了 `/.well-known/`。`assetlinks.json` 要另外放：
 
 - 用户站点仓库，仓库名必须是 `addressian.github.io`，或
 - 以后绑到这个应用上的自定义域名，由那个域名的根路径提供 `/.well-known/assetlinks.json`
 
-Bubblewrap 的 manifest 地址是 `https://addressian.github.io/last30ai/manifest.webmanifest`。Android 包名使用 `renleituixiuban`（建议 `io.github.addressian.renleituixiuban`，以初始化时填写的 applicationId 为准）。`assetlinks.json` 里的 `package_name` 和签名证书 SHA-256 要和那次打包一致，做 TWA 时再填，不要写进这个仓库。
+Bubblewrap 的 manifest 地址是 `https://addressian.github.io/humans-ooo/manifest.webmanifest`。Android 包名使用 `renleituixiuban`（建议 `io.github.addressian.renleituixiuban`，以初始化时填写的 applicationId 为准）。`assetlinks.json` 里的 `package_name` 和签名证书 SHA-256 要和那次打包一致，做 TWA 时再填，不要写进这个仓库。
 
 图标是占位图：红底圆章，字是「人类退休办」。`icon-192.png`、`icon-512.png` 给普通用途，`icon-maskable-*.png` 把字放在中心安全区。需要重画时运行 `python3 scripts/generate-icons.py`（本机要有 Pillow 和中文字体），应用构建本身不依赖它。

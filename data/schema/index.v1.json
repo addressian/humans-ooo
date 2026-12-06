@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://addressian.github.io/last30ai/data/schema/index.v1.json",
+  "$id": "https://addressian.github.io/humans-ooo/data/schema/index.v1.json",
   "title": "人类退休办 issue index v1",
   "description": "Catalog of issues the reader can open. Same additive rule as issue.v1: fields may be added, never removed or renamed.",
   "type": "object",

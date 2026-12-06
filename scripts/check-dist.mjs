@@ -39,7 +39,7 @@ for (const path of required) {
 const html = read('index.html');
 if (html && !html.includes('人类退休办')) fail('index.html 没有应用名');
 if (html.includes('/src/main.tsx')) fail('index.html 仍指向源码入口');
-if (!html.includes('/last30ai/')) fail('index.html 没有 /last30ai/ 基路径');
+if (!html.includes('/humans-ooo/')) fail('index.html 没有 /humans-ooo/ 基路径');
 
 const manifestText = read('manifest.webmanifest');
 if (manifestText) {
@@ -47,10 +47,10 @@ if (manifestText) {
   if (manifest.name !== '人类退休办') fail(`manifest.name 是 ${manifest.name}`);
   if (manifest.short_name !== '人类退休办') fail(`manifest.short_name 是 ${manifest.short_name}`);
   if (manifest.display !== 'standalone') fail('manifest.display 不是 standalone');
-  if (manifest.start_url !== '/last30ai/' && manifest.start_url !== '/last30ai/index.html') {
+  if (manifest.start_url !== '/humans-ooo/' && manifest.start_url !== '/humans-ooo/index.html') {
     fail(`manifest.start_url 是 ${manifest.start_url}`);
   }
-  if (manifest.scope !== '/last30ai/') fail(`manifest.scope 是 ${manifest.scope}`);
+  if (manifest.scope !== '/humans-ooo/') fail(`manifest.scope 是 ${manifest.scope}`);
   const icons = manifest.icons ?? [];
   const has = (size, purpose) =>
     icons.some((icon) => icon.sizes === size && String(icon.purpose ?? '').includes(purpose));
