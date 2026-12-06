@@ -1,0 +1,68 @@
+export interface IssueWindow {
+  start: string
+  end: string
+  label?: string
+}
+
+export interface Heat {
+  label: string
+  score: number
+}
+
+export interface SourceLink {
+  name: string
+  url: string
+}
+
+export interface NewsItem {
+  id: string
+  rank: number
+  title: string
+  summary: string
+  tags: string[]
+  heat: Heat
+  sources: SourceLink[]
+  published_at: string
+}
+
+export interface Section {
+  id: string
+  title: string
+  items: NewsItem[]
+  note?: string
+  footer?: string
+  window?: IssueWindow
+}
+
+export interface Issue {
+  schema_version: number
+  issue_id: string
+  generated_at: string
+  timezone: string
+  window: IssueWindow
+  sections: Section[]
+  title?: string
+  lead?: string
+  coverage?: string
+  limitations?: string
+}
+
+export interface IndexSection {
+  id: string
+  title: string
+  item_count: number
+}
+
+export interface IndexEntry {
+  issue_id: string
+  generated_at: string
+  title: string
+  path: string
+  timezone?: string
+  sections?: IndexSection[]
+}
+
+export interface IssueIndex {
+  schema_version: number
+  issues: IndexEntry[]
+}
