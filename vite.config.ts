@@ -135,8 +135,8 @@ export default defineConfig({
         'icons/icon-maskable-512.png',
       ],
       manifest: {
-        name: '人类退休办',
-        short_name: '人类退休办',
+        name: '人类续命指南',
+        short_name: '续命指南',
         description: '每天一篇的中文科技简报。',
         lang: 'zh-CN',
         dir: 'ltr',

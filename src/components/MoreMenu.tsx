@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react'
 
-export function MoreMenu({ bowl, observation }: { bowl: string; observation: string }) {
+export function MoreMenu({ survival, observation }: { survival: string; observation: string }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const panelId = useId()
   const rows = [
-    bowl ? { key: 'bowl', label: '饭碗天气', value: bowl } : null,
+    survival ? { key: 'survival', label: '续命指数', value: survival } : null,
     observation ? { key: 'note', label: '碳基生物观察笔记', value: observation } : null,
   ].filter((row): row is { key: string; label: string; value: string } => row !== null)
 

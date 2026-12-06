@@ -1,4 +1,4 @@
-"""Placeholder icons for 人类退休办. Requires Pillow and a CJK font. Not used by the site build."""
+"""Placeholder icons for 人类续命指南. Requires Pillow and a CJK font. Not used by the site build."""
 
 from pathlib import Path
 
@@ -26,7 +26,7 @@ def draw_icon(size: int, maskable: bool) -> Image.Image:
     center = size / 2
     gap = size * (0.09 if maskable else 0.1)
     draw.text((center, center - gap), "人类", font=font_top, fill=INK, anchor="mm")
-    draw.text((center, center + gap), "退休办", font=font_bottom, fill=INK, anchor="mm")
+    draw.text((center, center + gap), "续命指南", font=font_bottom, fill=INK, anchor="mm")
     return image
 
 

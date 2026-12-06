@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://addressian.github.io/humans-ooo/data/schema/issue.v1.json",
-  "title": "人类退休办 issue v1",
+  "title": "人类续命指南 issue v1",
   "description": "One daily briefing (schema_version 1 or 2; 2 adds the optional editorial block). Fields may be added in later revisions of this schema. Existing fields and required keys stay. Consumers should ignore unknown fields. Producers must not remove or rename a published field.",
   "type": "object",
   "additionalProperties": false,
@@ -43,7 +43,7 @@
     },
     "sections": {
       "type": "array",
-      "description": "Ordered columns. The reader renders one tab per entry and must not assume a fixed set of ids.",
+      "description": "Ordered sections. The reader concatenates them and must not assume a fixed set of ids. A single section is valid.",
       "items": {
         "$ref": "#/$defs/section"
       }

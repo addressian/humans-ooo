@@ -3,7 +3,7 @@ import { Header } from './components/Header'
 import { HistoryView } from './components/HistoryView'
 import { IssueView } from './components/IssueView'
 import { PullToRefresh } from './components/PullToRefresh'
-import { bowlWeather } from './data/bowl'
+import { survivalLabel } from './data/survival'
 import type { DataSource } from './data/DataSource'
 import { resolveDisplay } from './data/editorial'
 import { readIndex, readLastIssue, saveIndex, saveIssue } from './data/issueCache'
@@ -162,14 +162,14 @@ export function App({ source }: { source: DataSource }) {
 
   useEffect(() => {
     if (route.name === 'history') {
-      document.title = '往期 · 人类退休办'
+      document.title = '人类续命指南 · 往期'
       return
     }
     if (issue && loadedFor === routeKey(route)) {
-      document.title = `${monthDay(issue.issue_id)} · 人类退休办`
+      document.title = `人类续命指南 · ${monthDay(issue.issue_id)}`
       return
     }
-    document.title = '人类退休办'
+    document.title = '人类续命指南'
   }, [issue, loadedFor, route])
 
   const onRefresh = useCallback(() => {
@@ -211,8 +211,7 @@ export function App({ source }: { source: DataSource }) {
 
   const menuIssue = issueReady && issue ? issue : null
   const menu = menuIssue ? resolveDisplay(menuIssue) : null
-  // 往期目录没有档位，连续同档天数按 0，用该档默认句。
-  const bowl = menu ? bowlWeather(menu.flags, 0) : ''
+  const survival = menu ? survivalLabel(menu.flags) : ''
   const observation = menu?.observation ?? ''
 
   return (
@@ -220,7 +219,7 @@ export function App({ source }: { source: DataSource }) {
       <a className="skip" href="#content">
         跳到正文
       </a>
-      <Header mode={route.name === 'history' ? 'history' : 'issue'} bowl={bowl} observation={observation} />
+      <Header mode={route.name === 'history' ? 'history' : 'issue'} survival={survival} observation={observation} />
       <PullToRefresh onRefresh={onRefresh} refreshing={refreshing} online={online}>
         <main id="content" aria-busy={refreshing}>
           {hasContent && offlineCopy && (

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
-const PTR_COPY = '正在计算你的可替代率……'
+const PTR_COPY = '正在测量人类生命体征……'
 const OFFLINE_COPY = '断网了，AI 暂时找不到你。'
 const TRIGGER = 40
 
