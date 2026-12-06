@@ -16,28 +16,44 @@
     {
       "id": "hot",
       "title": "24 小时热榜",
-      "note": "入榜要满足两条门槛之一。一是跨平台：至少两个平台都有像样的讨论。二是单平台爆款：HN 300 分或 200 条评论以上，Reddit 5000 赞或 1000 条评论以上，X 单帖 1 万赞以上或进入热门趋势，YouTube 24 小时 50 万播放以上。排序先看跨平台数，再看超过门槛的倍数，X 热门趋势的倍数记为 1。热度是抓取时的实际数字。",
-      "footer": "达标但因为 10 条上限没收进来的有：r/news 乌克兰重伤士兵帖（8,250 赞，约 1.7 倍）；HN 微软研究院 FreeHand（383 分，约 1.3 倍，见科技动态）；Varun Mohan 宣布 Antigravity 周活 500 万并重置额度（X 11,523 赞，约 1.15 倍，见 Antigravity）；HN Mistral Vibe（316 分）；HN「为什么不用 Rust 重写 ESLint」（208 条评论）。只靠 X 热门趋势入榜（倍数记为 1）的有：胡德堡枪击案凶手 Nidal Hasan 被行刑队处决（美国趋势「Fort Hood」139,866 帖、「Nidal Hasan」121,075 帖，昨天写的是驳回暂缓，今天是已执行）；SEC 冠军赛得克萨斯对佐治亚（「Texas」235,176 帖）；Fortnite「Out of Time」活动和 Drake 歌单（「Fortnite」655,765 帖、「Drake」199,582 帖，「Tim Sweeney」趋势里大量是刷屏骂帖）。r/interestingasfuck 的养蜂、鹅追人等视频没有具体事件，按规则排除。",
-      "window": {
-        "start": "2026-12-05T09:00:00+08:00",
-        "end": "2026-12-06T09:00:00+08:00",
-        "label": "近 24 小时 · 2026-12-05 09:00 至 2026-12-06 09:00"
-      },
       "items": [
         {
           "id": "2026-12-06-hot-1",
           "rank": 1,
           "title": "Anthropic 与 OpenAI 发联合声明：未发布模型找到了现行密码学的弱点",
-          "summary": "北京时间 12 月 6 日凌晨，两家在各自官网发了同一份声明：测试未发布模型时，分别发现保护互联网的部分密码学存在底层数学弱点。声明称这不影响 NIST 后量子标准，也不是对公众的即时威胁；两家已报告美国政府，并把自家系统迁移到后量子密码的时间提前到 2027 年上半年。同一波讨论里，OpenSSH 于 12 月 3 日把 ssh-keygen 的默认密钥类型改成了 ECDSA P-384。",
-          "tags": ["跨平台"],
-          "heat": { "label": "HN 869 分 · 639 条评论 · 跨 HN / X / Reddit", "score": 869 },
+          "summary": "北京时间 12-06 凌晨，两家在各自官网发了同一份声明：最近几个月测试未发布模型时，双方分别发现「保护互联网的部分密码学」存在弱点，弱点在底层数学里、一直存在；不影响 NIST 后量子标准，也不是对公众的即时威胁。两家已报告美国政府，政府 12-02 的公告提到的就是这些发现；两家把自家系统迁移到后量子密码的时间提前到 2027 年上半年。同一波讨论里，OpenSSH 12-03 把 ssh-keygen 的默认密钥类型改成 ECDSA P-384，下一条提交加入了 ML-DSA-87/ECDSA-P384 复合签名。",
+          "tags": [
+            "跨平台"
+          ],
+          "heat": {
+            "label": "HN 主帖 869 分 · 639 条评论 · 跨 HN / X / Reddit",
+            "score": 869
+          },
           "sources": [
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50775641" },
-            { "name": "声明原文", "url": "https://www.anthropic.com/news/joint-statement-cryptography" },
-            { "name": "OpenSSH 讨论", "url": "https://news.ycombinator.com/item?id=50772977" },
-            { "name": "OpenSSH 提交", "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8" },
-            { "name": "X", "url": "https://x.com/BullTheoryio/status/2129269542241370613" },
-            { "name": "Reddit", "url": "https://www.reddit.com/r/programming/comments/1ydjfb1/" }
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50775641"
+            },
+            {
+              "name": "声明原文",
+              "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+            },
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50772977"
+            },
+            {
+              "name": "提交",
+              "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
+            },
+            {
+              "name": "X",
+              "url": "https://x.com/BullTheoryio/status/2129269542241370613"
+            },
+            {
+              "name": "r/programming",
+              "url": "https://www.reddit.com/r/programming/comments/1ydjfb1/"
+            }
           ],
           "published_at": "2026-12-06T00:00:00+08:00"
         },
@@ -45,28 +61,59 @@
           "id": "2026-12-06-hot-2",
           "rank": 2,
           "title": "黄仁勋问询记录：特朗普起初要英伟达对华芯片销售的 50%",
-          "summary": "众议院 12 月 4 日公布黄仁勋闭门问询的 253 页记录。被广泛转发的一段转述是：特朗普在 H200 对华销售分成上开价 50%，黄仁勋还价 15%，最后同意 25%，并称 50% 会让英伟达很难赚钱。另一条热帖统计他说了 138 次 I do not recall。",
-          "tags": ["跨平台"],
-          "heat": { "label": "Reddit 30,911 赞 · 约 6.2 倍门槛 · 跨 Reddit / X", "score": 30911 },
-          "sources": [
-            { "name": "r/technology", "url": "https://www.reddit.com/r/technology/comments/1ydp488/" },
-            { "name": "r/politics", "url": "https://www.reddit.com/r/politics/comments/1ydovyl/" },
-            { "name": "r/technology 记不清", "url": "https://www.reddit.com/r/technology/comments/1ydhe41/" },
-            { "name": "X · Ed Ludlow", "url": "https://x.com/EdLudlow/status/2129020682495533527" },
-            { "name": "X 转述", "url": "https://x.com/0xApollo440/status/2129216377344995674" }
+          "summary": "众议院 12-04 公布黄仁勋闭门问询的 253 页记录后，最被转发的一段是：据 X 用户转述，黄仁勋说特朗普在 H200 对华销售分成上开价 50%，他还价 15%，最后同意 25%，并称 50% 会让英伟达很难赚钱。Reddit 上另一条热帖统计他说了 138 次「I do not recall」、122 次「I don't know」。",
+          "tags": [
+            "跨平台"
           ],
-          "published_at": "2026-12-04T00:00:00+08:00"
+          "heat": {
+            "label": "r/technology 30,911 赞 · 2,176 条评论 · 约为门槛的 6.2 倍 · 跨 Reddit / X",
+            "score": 30911
+          },
+          "sources": [
+            {
+              "name": "r/technology",
+              "url": "https://www.reddit.com/r/technology/comments/1ydp488/"
+            },
+            {
+              "name": "r/politics",
+              "url": "https://www.reddit.com/r/politics/comments/1ydovyl/"
+            },
+            {
+              "name": "r/technology",
+              "url": "https://www.reddit.com/r/technology/comments/1ydhe41/"
+            },
+            {
+              "name": "X",
+              "url": "https://x.com/EdLudlow/status/2129020682495533527"
+            },
+            {
+              "name": "X 转述帖",
+              "url": "https://x.com/0xApollo440/status/2129216377344995674"
+            }
+          ],
+          "published_at": "2026-12-06T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-3",
           "rank": 3,
           "title": "维克森林 34-31 击败迈阿密，拿下 ACC 冠军",
-          "summary": "美国大学橄榄球 ACC 冠军赛，维克森林 34-31 赢下迈阿密，比赛最后迈阿密第四档进攻被拦下。冷门加绝杀让 r/CFB 和美国 X 趋势同时热起来。",
-          "tags": ["跨平台"],
-          "heat": { "label": "Reddit 5,148 赞 · 约 2.5 倍 · 跨 Reddit / X", "score": 5148 },
+          "summary": "美国大学橄榄球 ACC 冠军赛，维克森林（Wake Forest）34-31 赢下迈阿密，比赛最后迈阿密第四档进攻被拦下。",
+          "tags": [
+            "跨平台"
+          ],
+          "heat": {
+            "label": "r/CFB 赛后帖 5,148 赞 · 2,455 条评论 · 约 2.5 倍 · 跨 Reddit / X",
+            "score": 5148
+          },
           "sources": [
-            { "name": "r/CFB", "url": "https://www.reddit.com/r/CFB/comments/1ydr7kl/" },
-            { "name": "X 搜索", "url": "https://x.com/search?q=%22Wake%20Forest%22" }
+            {
+              "name": "r/CFB",
+              "url": "https://www.reddit.com/r/CFB/comments/1ydr7kl/"
+            },
+            {
+              "name": "X 搜索",
+              "url": "https://x.com/search?q=%22Wake%20Forest%22"
+            }
           ],
           "published_at": "2026-12-06T00:00:00+08:00"
         },
@@ -74,26 +121,51 @@
           "id": "2026-12-06-hot-4",
           "rank": 4,
           "title": "布鲁克林华裔厨师地铁遭殴打后身亡",
-          "summary": "据 X 新闻汇总，42 岁华裔移民厨师 Jie Cai Liang（又名 Jacky Liang）11 月 25 日在纽约 Fort Hamilton Parkway 站附近遭一群青少年殴打，颅骨骨折、脑出血，12 月 4 日去世。",
-          "tags": ["跨平台"],
-          "heat": { "label": "Reddit 8,377 赞 · 约 1.9 倍 · 跨 Reddit / X", "score": 8377 },
-          "sources": [
-            { "name": "r/news", "url": "https://www.reddit.com/r/news/comments/1yd6m76/" },
-            { "name": "r/news 另一帖", "url": "https://www.reddit.com/r/news/comments/1ydq9ag/" },
-            { "name": "X 新闻", "url": "https://x.com/i/trending/2129103545370566838" },
-            { "name": "X 新闻 2", "url": "https://x.com/i/trending/2129291987169992950" }
+          "summary": "据 X 新闻汇总，42 岁的华裔移民厨师 Jie Cai Liang（又名 Jacky Liang）11 月 25 日在纽约 Fort Hamilton Parkway 站附近遭一群青少年殴打，颅骨骨折、脑出血，12 月 4 日去世。",
+          "tags": [
+            "跨平台"
           ],
-          "published_at": "2026-12-04T00:00:00+08:00"
+          "heat": {
+            "label": "r/news 两个帖子分别 8,377 赞 · 1,856 条评论和 7,530 赞 · 1,246 条评论 · 按评论数约 1.9 倍 · 跨 Reddit / X",
+            "score": 8377
+          },
+          "sources": [
+            {
+              "name": "r/news",
+              "url": "https://www.reddit.com/r/news/comments/1yd6m76/"
+            },
+            {
+              "name": "r/news",
+              "url": "https://www.reddit.com/r/news/comments/1ydq9ag/"
+            },
+            {
+              "name": "X 新闻",
+              "url": "https://x.com/i/trending/2129103545370566838"
+            },
+            {
+              "name": "X 新闻",
+              "url": "https://x.com/i/trending/2129291987169992950"
+            }
+          ],
+          "published_at": "2026-12-06T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-5",
           "rank": 5,
           "title": "18 岁网友晒照：小时候没打疫苗，成年后自己去补种",
-          "summary": "r/pics 一位网友发帖说自己小时候没打疫苗，满 18 岁后终于打了第一批疫苗。这是过去 24 小时 Reddit 上票数最高的帖子之一，抓到的评论样本以祝贺为主。",
-          "tags": ["单平台"],
-          "heat": { "label": "Reddit 56,074 赞 · 约 11 倍门槛", "score": 56074 },
+          "summary": "r/pics 一位网友发帖说自己小时候没打疫苗，满 18 岁后终于打了第一批疫苗。",
+          "tags": [
+            "单平台"
+          ],
+          "heat": {
+            "label": "Reddit 56,074 赞 · 2,307 条评论 · 约为门槛的 11 倍",
+            "score": 56074
+          },
           "sources": [
-            { "name": "r/pics", "url": "https://www.reddit.com/r/pics/comments/1ydnloj/" }
+            {
+              "name": "r/pics",
+              "url": "https://www.reddit.com/r/pics/comments/1ydnloj/"
+            }
           ],
           "published_at": "2026-12-06T00:00:00+08:00"
         },
@@ -101,54 +173,107 @@
           "id": "2026-12-06-hot-6",
           "rank": 6,
           "title": "Twitch 候任 CEO 被曝向 MAGA 阵营捐款",
-          "summary": "Twitch 12 月 3 日宣布由 Stephen Gillett 接任 CEO。PC Gamer 报道称，他过去 4 年向 MAGA 阵营的政客和 PAC 捐了 16 万美元以上；TalkEsport 按 FEC 记录重算约为 10.6 万美元，认为 16 万把经 WinRed 和联合筹款委员会的转账算了两遍。X 上有讨论，但没有像样的高赞帖，不算第二个平台。",
-          "tags": ["单平台"],
-          "heat": { "label": "Reddit 17,531 赞 · 约 3.5 倍", "score": 17531 },
-          "sources": [
-            { "name": "r/LivestreamFail", "url": "https://www.reddit.com/r/LivestreamFail/comments/1yd592c/" },
-            { "name": "r/technology", "url": "https://www.reddit.com/r/technology/comments/1yd5e2z/" },
-            { "name": "PC Gamer", "url": "https://www.pcgamer.com/hardware/streaming/twitchs-new-ceo-donated-more-than-usd160-000-to-maga-aligned-politicians-and-pacs-over-the-past-4-years/" },
-            { "name": "TalkEsport 复核", "url": "https://www.talkesport.com/streaming/twitch-ceo-stephen-gillett-donations-fec-records/" }
+          "summary": "Twitch 12-03 宣布由 Stephen Gillett 接任 CEO。PC Gamer 报道称，他过去 4 年向 MAGA 阵营的政客和 PAC 捐了 16 万美元以上。",
+          "tags": [
+            "单平台"
           ],
-          "published_at": "2026-12-03T00:00:00+08:00"
+          "heat": {
+            "label": "r/LivestreamFail 17,531 赞 · 2,167 条评论 · 约 3.5 倍",
+            "score": 17531
+          },
+          "sources": [
+            {
+              "name": "r/LivestreamFail",
+              "url": "https://www.reddit.com/r/LivestreamFail/comments/1yd592c/"
+            },
+            {
+              "name": "r/technology",
+              "url": "https://www.reddit.com/r/technology/comments/1yd5e2z/"
+            },
+            {
+              "name": "PC Gamer",
+              "url": "https://www.pcgamer.com/hardware/streaming/twitchs-new-ceo-donated-more-than-usd160-000-to-maga-aligned-politicians-and-pacs-over-the-past-4-years/"
+            },
+            {
+              "name": "TalkEsport 复核",
+              "url": "https://www.talkesport.com/streaming/twitch-ceo-stephen-gillett-donations-fec-records/"
+            }
+          ],
+          "published_at": "2026-12-06T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-7",
           "rank": 7,
           "title": "《Your attention costs $100k》：X 上的 AI 产品「自然爆款」可以花钱买",
-          "summary": "Tornike Onoprishvili 12 月 5 日发文称，营销机构 Doomers AI 帮多个 AI 产品在 X 上策划看起来自发的发布爆款，起价从 10 万美元涨到了 20 万美元。做法是发布后第一小时内付钱让 80 到 100 个创作者同时发帖。",
-          "tags": ["单平台"],
-          "heat": { "label": "HN 1,001 分 · 433 条评论 · 约 3.3 倍", "score": 1001 },
-          "sources": [
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50772169" },
-            { "name": "原文", "url": "https://tornikeo.com/your-attention-costs-100k/" }
+          "summary": "Tornike Onoprishvili 12-05 发文称，营销机构 Doomers AI 帮多个 AI 产品在 X 上策划「看起来自发」的发布爆款，起价从 10 万美元涨到了 20 万美元。作者在 X 上补充说，做法是发布后第一小时内付钱让 80 到 100 个创作者同时发帖。",
+          "tags": [
+            "单平台"
           ],
-          "published_at": "2026-12-05T00:00:00+08:00"
+          "heat": {
+            "label": "HN 1,001 分 · 433 条评论 · 约 3.3 倍",
+            "score": 1001
+          },
+          "sources": [
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50772169"
+            },
+            {
+              "name": "原文",
+              "url": "https://tornikeo.com/your-attention-costs-100k/"
+            }
+          ],
+          "published_at": "2026-12-06T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-8",
           "rank": 8,
           "title": "新泽西居民起诉微软等公司：数据中心 24 小时噪音",
-          "summary": "新泽西州 Vineland 的三户居民向联邦法院提起集体诉讼，起诉 Microsoft、Nebius 和 DataOne，称附近数据中心的发电机和设备 24 小时轰鸣、震动，影响睡眠和房价。报道见于 12 月 2 日的 Inquirer。",
-          "tags": ["单平台"],
-          "heat": { "label": "Reddit 15,940 赞 · 约 3.2 倍", "score": 15940 },
-          "sources": [
-            { "name": "r/technology", "url": "https://www.reddit.com/r/technology/comments/1ydh5fl/" },
-            { "name": "Inquirer", "url": "https://www.inquirer.com/south-jersey/dataone-microsoft-nebius-vineland-data-center-ai-lawsuit-20261202.html" },
-            { "name": "Ars Technica", "url": "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/" }
+          "summary": "新泽西州 Vineland 的三户居民向联邦法院提起集体诉讼，起诉 Microsoft、Nebius 和 DataOne，称附近数据中心的发电机和设备 24 小时轰鸣、震动，影响睡眠和房价。",
+          "tags": [
+            "单平台"
           ],
-          "published_at": "2026-12-02T00:00:00+08:00"
+          "heat": {
+            "label": "r/technology 15,940 赞 · 757 条评论 · 约 3.2 倍",
+            "score": 15940
+          },
+          "sources": [
+            {
+              "name": "r/technology",
+              "url": "https://www.reddit.com/r/technology/comments/1ydh5fl/"
+            },
+            {
+              "name": "Inquirer",
+              "url": "https://www.inquirer.com/south-jersey/dataone-microsoft-nebius-vineland-data-center-ai-lawsuit-20261202.html"
+            },
+            {
+              "name": "Ars Technica",
+              "url": "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/"
+            }
+          ],
+          "published_at": "2026-12-06T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-9",
           "rank": 9,
           "title": "Google Play Integrity 把 GrapheneOS 等替代系统挡在门外",
-          "summary": "Consumer Rights Wiki 整理的条目称，依赖 Play Integrity 设备完整性等级的应用只能跑在 Google 认证的系统上。大众汽车的官方 App 已不再支持 GrapheneOS、LineageOS，欧盟数字身份钱包 App 也强制要求 Play Integrity。",
-          "tags": ["单平台"],
-          "heat": { "label": "HN 805 分 · 427 条评论 · 约 2.7 倍", "score": 805 },
+          "summary": "Consumer Rights Wiki 整理的条目称，依赖 Play Integrity 设备完整性等级的应用只能跑在 Google 认证的系统上；大众汽车的官方 App 已不再支持 GrapheneOS、LineageOS，欧盟数字身份钱包 App 也强制要求 Play Integrity。",
+          "tags": [
+            "单平台"
+          ],
+          "heat": {
+            "label": "HN 805 分 · 427 条评论 · 约 2.7 倍",
+            "score": 805
+          },
           "sources": [
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50770970" },
-            { "name": "原文", "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems" }
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50770970"
+            },
+            {
+              "name": "原文",
+              "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems"
+            }
           ],
           "published_at": "2026-12-06T00:00:00+08:00"
         },
@@ -156,38 +281,64 @@
           "id": "2026-12-06-hot-10",
           "rank": 10,
           "title": "加州 AB 1609：大公司必须提供真人客服",
-          "summary": "加州 AB 1609 已于 2026-09-28 签署成法：大型私营企业不得把客服机器人说成真人；营业时间内要能转真人客服，原则上 15 分钟内接通或预约回电。12 月 5 日这条讨论登上 HN。法案何时生效，原文没有核实。",
-          "tags": ["单平台"],
-          "heat": { "label": "HN 637 分 · 372 条评论 · 约 2.1 倍", "score": 637 },
-          "sources": [
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50771319" },
-            { "name": "法案页", "url": "https://calmatters.digitaldemocracy.org/bills/b-29278" }
+          "summary": "HN 热帖讨论的是加州 AB 1609（2026-09-28 已签署成法）：大型私营企业不得把客服机器人说成真人；营业时间内要能转真人客服，原则上 15 分钟内接通或预约回电，还要尽量缩短电话等待时间。",
+          "tags": [
+            "单平台"
           ],
-          "published_at": "2026-12-05T00:00:00+08:00"
+          "heat": {
+            "label": "HN 637 分 · 372 条评论 · 约 2.1 倍",
+            "score": 637
+          },
+          "sources": [
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50771319"
+            },
+            {
+              "name": "法案页",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-29278"
+            }
+          ],
+          "published_at": "2026-12-06T00:00:00+08:00"
         }
-      ]
+      ],
+      "note": "入榜要满足两条门槛之一。一是跨平台：至少两个平台都有像样的讨论。二是单平台爆款：HN 300 分或 200 条评论以上，Reddit 5000 赞或 1000 条评论以上，X 单帖 1 万赞以上或进入热门趋势，YouTube 24 小时 50 万播放以上。排序先看跨平台数，再看超过门槛的倍数，X 热门趋势的倍数记为 1。热度是抓取时的实际数字。",
+      "footer": "达标但因为 10 条上限没收进来的有：r/news 乌克兰重伤士兵帖（8,250 赞，约 1.7 倍）；HN 微软研究院 FreeHand（383 分，约 1.3 倍，见科技动态）；Varun Mohan 宣布 Antigravity 周活 500 万并重置额度（X 11,523 赞，约 1.15 倍，见 Antigravity）；HN Mistral Vibe（316 分）；HN「为什么不用 Rust 重写 ESLint」（208 条评论）。只靠 X 热门趋势入榜（倍数记为 1）的有：胡德堡枪击案凶手 Nidal Hasan 被行刑队处决（美国趋势「Fort Hood」139,866 帖、「Nidal Hasan」121,075 帖，昨天写的是驳回暂缓，今天是已执行）；SEC 冠军赛得克萨斯对佐治亚（「Texas」235,176 帖）；Fortnite「Out of Time」活动和 Drake 歌单（「Fortnite」655,765 帖、「Drake」199,582 帖，「Tim Sweeney」趋势里大量是刷屏骂帖）。r/interestingasfuck 的养蜂、鹅追人等视频没有具体事件，按规则排除。",
+      "window": {
+        "start": "2026-12-05T09:00:00+08:00",
+        "end": "2026-12-06T09:00:00+08:00",
+        "label": "近 24 小时 · 2026-12-05 09:00 至 2026-12-06 09:00"
+      }
     },
     {
       "id": "tech",
       "title": "科技动态",
-      "note": "近 30 天，按重要性和新近程度排序，前几天简报写过、又没有新进展的事不再重复。【AI】是 AI 相关条目，【讨论】是实践者的一手经验或社区讨论，【事实】【安全】【政策】是媒体或官方报道的事实。",
-      "window": {
-        "start": "2026-11-06T00:00:00+08:00",
-        "end": "2026-12-06T09:00:00+08:00",
-        "label": "近 30 天 · 2026-11-06 至 2026-12-06"
-      },
       "items": [
         {
           "id": "2026-12-06-tech-1",
           "rank": 1,
           "title": "Anthropic 与 OpenAI 联合声明：未发布模型发现现行密码学弱点（12-05）",
-          "summary": "两家说，测试未发布模型时分别发现部分互联网密码学在数学上存在弱点；不影响 NIST 后量子标准，也不构成即时威胁；已报告美国政府，政府 12 月 2 日的公告提到的就是这些发现。两家把自家系统迁移提前到 2027 年上半年，并称这些弱点和 Anthropic 最近的格密码论文无关。社区怎么吵见热榜。",
-          "tags": ["AI"],
-          "heat": { "label": "HN 869 分", "score": 869 },
+          "summary": "两家说，测试未发布模型时分别发现部分互联网密码学在数学上存在弱点；不影响 NIST 后量子标准，也不构成即时威胁；已报告美国政府，政府 12-02 的公告提到的就是这些发现。两家支持加快迁移到后量子密码，并把自家系统迁移提前到 2027 年上半年完成，关键系统更早。声明还说这些弱点和 Anthropic 最近发的格密码论文无关。社区怎么吵见热榜。",
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "HN 869 分",
+            "score": 869
+          },
           "sources": [
-            { "name": "Anthropic", "url": "https://www.anthropic.com/news/joint-statement-cryptography" },
-            { "name": "OpenAI", "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/" },
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50775641" }
+            {
+              "name": "Anthropic",
+              "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+            },
+            {
+              "name": "OpenAI",
+              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+            },
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50775641"
+            }
           ],
           "published_at": "2026-12-05T00:00:00+08:00"
         },
@@ -195,12 +346,23 @@
           "id": "2026-12-06-tech-2",
           "rank": 2,
           "title": "OpenSSH 把 ssh-keygen 默认密钥类型改为 ECDSA P-384（12-03 提交）",
-          "summary": "OpenBSD 上游提交把 ssh-keygen 的默认密钥类型改成 ECDSA NISTP384，紧接着的提交加入了 ML-DSA-87 与 ECDSA-P384 的复合签名。HN 上的实操建议是：升级前备份旧密钥，在最老的服务器上逐台测试，新密钥追加进 authorized_keys，不要直接删掉旧的。",
-          "tags": ["安全"],
-          "heat": { "label": "HN 536 分 · 271 条评论", "score": 536 },
+          "summary": "OpenBSD 上游提交把 ssh-keygen 的默认密钥类型改成 ECDSA NISTP384，紧接着的提交加入了 ML-DSA-87 与 ECDSA-P384 的复合签名支持。HN 上的实操建议是：升级前备份旧密钥，在最老的服务器上逐台测试，新密钥追加进 authorized_keys，不要直接删掉旧的。",
+          "tags": [
+            "安全"
+          ],
+          "heat": {
+            "label": "HN 536 分 · 271 条评论",
+            "score": 536
+          },
           "sources": [
-            { "name": "GitHub 提交", "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8" },
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50772977" }
+            {
+              "name": "GitHub 提交",
+              "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
+            },
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50772977"
+            }
           ],
           "published_at": "2026-12-03T00:00:00+08:00"
         },
@@ -208,12 +370,23 @@
           "id": "2026-12-06-tech-3",
           "rank": 3,
           "title": "实践者记录：给 Git 和 SSH 开启后量子密码后哪些地方坏了（12-05）",
-          "summary": "一位开发者记下了自己给 Git 和 SSH 切换到后量子算法时踩的坑，在 HN 拿到 205 分、78 条评论。原文页面要 JavaScript 才能打开，简报没能读到正文。同一天另一篇 Yes, P-256 is probably cooked 也有 205 分、104 条评论。",
-          "tags": ["讨论"],
-          "heat": { "label": "HN 205 分 · 78 条评论", "score": 205 },
+          "summary": "一位开发者记下了自己给 Git 和 SSH 切换到后量子算法时踩的坑，在 HN 拿到 205 分、78 条评论。原文页面要 JavaScript 才能打开，我没能读到正文，这里只列标题和热度。同一天另一篇《Yes, P-256 is probably cooked》也有 205 分、104 条评论。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "HN 205 分 · 78 条评论",
+            "score": 205
+          },
           "sources": [
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50770294" },
-            { "name": "HN · P-256", "url": "https://news.ycombinator.com/item?id=50775795" }
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50770294"
+            },
+            {
+              "name": "HN（P-256）",
+              "url": "https://news.ycombinator.com/item?id=50775795"
+            }
           ],
           "published_at": "2026-12-05T00:00:00+08:00"
         },
@@ -221,13 +394,27 @@
           "id": "2026-12-06-tech-4",
           "rank": 4,
           "title": "黄仁勋问询记录：特朗普起初要求 H200 对华销售分成 50%（12-04 公布）",
-          "summary": "问询记录 12 月 4 日公布后，X 和 Reddit 上的转述是：特朗普开价 50%，黄仁勋还价 15%，最终同意 25%；黄仁勋说 50% 会让英伟达难以盈利。r/politics 另有帖子转述希拉里称拜登曾拒绝黄仁勋的对华芯片请求。以上是转述，简报没有读到记录原文。",
-          "tags": ["事实"],
-          "heat": { "label": "问询记录已公布 · 讨论见热榜", "score": 30911 },
+          "summary": "问询记录 12-04 公布后，X 和 Reddit 上的转述是：特朗普开价 50%，黄仁勋还价 15%，最终同意 25%；黄仁勋说 50% 会让英伟达难以盈利。r/politics 另有帖子转述希拉里称拜登曾拒绝黄仁勋的对华芯片请求。以上是转述，我没有读到记录原文。",
+          "tags": [
+            "事实"
+          ],
+          "heat": {
+            "label": "r/technology 30,911 赞 · 2,176 条评论 · 约为门槛的 6.2 倍 · 跨 Reddit / X",
+            "score": 30911
+          },
           "sources": [
-            { "name": "X 转述", "url": "https://x.com/0xApollo440/status/2129216377344995674" },
-            { "name": "r/technology", "url": "https://www.reddit.com/r/technology/comments/1ydp488/" },
-            { "name": "r/politics", "url": "https://www.reddit.com/r/politics/comments/1ydqtfv/" }
+            {
+              "name": "X 转述",
+              "url": "https://x.com/0xApollo440/status/2129216377344995674"
+            },
+            {
+              "name": "r/technology",
+              "url": "https://www.reddit.com/r/technology/comments/1ydp488/"
+            },
+            {
+              "name": "r/politics（希拉里）",
+              "url": "https://www.reddit.com/r/politics/comments/1ydqtfv/"
+            }
           ],
           "published_at": "2026-12-04T00:00:00+08:00"
         },
@@ -235,11 +422,19 @@
           "id": "2026-12-06-tech-5",
           "rank": 5,
           "title": "MI6 局长呼吁西方与中国建立 AI「危机热线」（12-05）",
-          "summary": "据 Bloomberg（经 Techmeme 收录），英国军情六处负责人呼吁西方与中国之间建立 AI 危机热线，并说世界应为前所未有的危险做准备。简报只看到标题摘要。",
-          "tags": ["AI"],
-          "heat": { "label": "Techmeme 收录 · 仅见标题摘要", "score": 0 },
+          "summary": "据 Bloomberg（经 Techmeme 收录），英国军情六处负责人呼吁西方与中国之间建立 AI 危机热线，并说世界应为「前所未有的危险」做准备。我只看到标题摘要。",
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
           "sources": [
-            { "name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-05/mi6-chief-urges-ai-crisis-hotlines-for-unprecedented-danger" }
+            {
+              "name": "Bloomberg",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-05/mi6-chief-urges-ai-crisis-hotlines-for-unprecedented-danger"
+            }
           ],
           "published_at": "2026-12-05T00:00:00+08:00"
         },
@@ -247,12 +442,23 @@
           "id": "2026-12-06-tech-6",
           "rank": 6,
           "title": "Mistral 推出编程 agent「Vibe」，主打大型代码库（12-05）",
-          "summary": "Mistral 产品页显示，Vibe 由 Le Chat 改名而来，定位是面向长周期任务、能接入团队知识和工具的 AI agent，口号是 the coding agent for chonky codebases。HN 316 分、115 条评论。",
-          "tags": ["AI"],
-          "heat": { "label": "HN 316 分 · 115 条评论", "score": 316 },
+          "summary": "Mistral 产品页显示，Vibe 由 Le Chat 改名而来，定位是面向长周期任务、能接入团队知识和工具的 AI agent，口号是「the coding agent for chonky codebases」。HN 316 分、115 条评论。",
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "HN 316 分 · 115 条评论",
+            "score": 316
+          },
           "sources": [
-            { "name": "Mistral", "url": "https://mistral.ai/products/vibe/" },
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50774578" }
+            {
+              "name": "Mistral",
+              "url": "https://mistral.ai/products/vibe/"
+            },
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50774578"
+            }
           ],
           "published_at": "2026-12-05T00:00:00+08:00"
         },
@@ -260,12 +466,23 @@
           "id": "2026-12-06-tech-7",
           "rank": 7,
           "title": "微软研究院 Freehand：给模型一个 shell、自己的记忆和计量器，其余让它自己决定（12-05）",
-          "summary": "论文认为，主流 agent 框架替模型预设了提示词、工具集、超时和压缩策略，对弱模型是拐杖，对前沿模型却成了笼子。Freehand 只给 shell、记忆和用量计量。作者称它在 5 个领域、3 个前沿模型家族的全部 11 个设置里都超过各家官方框架，平均高 5.1 分，而且更便宜、更快。这是作者自报的结果。",
-          "tags": ["讨论"],
-          "heat": { "label": "HN 383 分 · 178 条评论", "score": 383 },
+          "summary": "论文认为，主流 agent 框架替模型预设了提示词、工具集、超时和压缩策略，对弱模型是拐杖，对前沿模型却成了笼子。Freehand 只给 shell、记忆和用量计量。作者称它在 5 个领域、3 个前沿模型家族的全部 11 个设置里，都超过各家的官方框架（Codex、Claude Code、Gemini CLI），平均高 5.1 分，而且更便宜、更快。这是作者自报的结果。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "HN 383 分 · 178 条评论",
+            "score": 383
+          },
           "sources": [
-            { "name": "项目页", "url": "https://microsoft.github.io/FreeHand/" },
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50770612" }
+            {
+              "name": "项目页",
+              "url": "https://microsoft.github.io/FreeHand/"
+            },
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50770612"
+            }
           ],
           "published_at": "2026-12-05T00:00:00+08:00"
         },
@@ -274,11 +491,22 @@
           "rank": 8,
           "title": "Andon Labs 发布 MMM-Bench：让 AI 自己想生意、在真实世界比谁赚得多（12-05）",
           "summary": "这个基准让各个 AI 自己提出商业点子、实际开店竞争利润。页面上展示的示例店铺大多只有个位数销量，而且处于亏损。HN 268 分、184 条评论。",
-          "tags": ["AI"],
-          "heat": { "label": "HN 268 分 · 184 条评论", "score": 268 },
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "HN 268 分 · 184 条评论",
+            "score": 268
+          },
           "sources": [
-            { "name": "Andon Labs", "url": "https://andonlabs.com/evals/mmm-bench" },
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50769052" }
+            {
+              "name": "Andon Labs",
+              "url": "https://andonlabs.com/evals/mmm-bench"
+            },
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50769052"
+            }
           ],
           "published_at": "2026-12-05T00:00:00+08:00"
         },
@@ -286,25 +514,47 @@
           "id": "2026-12-06-tech-9",
           "rank": 9,
           "title": "新泽西 Vineland 居民起诉微软、Nebius 和 DataOne：数据中心噪音（12 月初）",
-          "summary": "三户住在设施四分之三英里内的居民提起联邦集体诉讼，称发电机和设备 24 小时噪音、震动，影响睡眠和房产价值，要求赔偿并要求法院责令减轻。社区讨论见热榜。",
-          "tags": ["事实"],
-          "heat": { "label": "联邦集体诉讼 · 讨论见热榜", "score": 15940 },
-          "sources": [
-            { "name": "Inquirer", "url": "https://www.inquirer.com/south-jersey/dataone-microsoft-nebius-vineland-data-center-ai-lawsuit-20261202.html" },
-            { "name": "起诉书", "url": "https://storage.courtlistener.com/recap/gov.uscourts.njd.614169/gov.uscourts.njd.614169.1.0.pdf" },
-            { "name": "r/technology", "url": "https://www.reddit.com/r/technology/comments/1ydh5fl/" }
+          "summary": "三户住在设施四分之三英里内的居民提起联邦集体诉讼，称发电机和设备 24 小时噪音、震动，影响睡眠和房产价值，要求赔偿并要求法院责令减轻。",
+          "tags": [
+            "事实"
           ],
-          "published_at": "2026-12-02T00:00:00+08:00"
+          "heat": {
+            "label": "r/technology 15,940 赞 · 757 条评论 · 约 3.2 倍",
+            "score": 15940
+          },
+          "sources": [
+            {
+              "name": "Inquirer",
+              "url": "https://www.inquirer.com/south-jersey/dataone-microsoft-nebius-vineland-data-center-ai-lawsuit-20261202.html"
+            },
+            {
+              "name": "起诉书 1:26-cv-15404",
+              "url": "https://storage.courtlistener.com/recap/gov.uscourts.njd.614169/gov.uscourts.njd.614169.1.0.pdf"
+            },
+            {
+              "name": "r/technology",
+              "url": "https://www.reddit.com/r/technology/comments/1ydh5fl/"
+            }
+          ],
+          "published_at": "2026-12-06T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-tech-10",
           "rank": 10,
           "title": "Play Integrity 把替代系统挡在门外：对 Android 开发者的影响（12-05）",
           "summary": "对做 Android 应用的人来说，关键点是：要求 MEETS_DEVICE_INTEGRITY 或 MEETS_STRONG_INTEGRITY 的应用，只能在 Google 认证的系统上运行，而这两个等级只在 Android 13 及以上提供。条目举了大众汽车 App 和欧盟数字身份钱包的例子。社区怎么吵见热榜。",
-          "tags": ["事实"],
-          "heat": { "label": "详见热榜", "score": 805 },
+          "tags": [
+            "事实"
+          ],
+          "heat": {
+            "label": "HN 805 分 · 427 条评论 · 约 2.7 倍",
+            "score": 805
+          },
           "sources": [
-            { "name": "Consumer Rights Wiki", "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems" }
+            {
+              "name": "Consumer Rights Wiki",
+              "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems"
+            }
           ],
           "published_at": "2026-12-05T00:00:00+08:00"
         },
@@ -312,24 +562,43 @@
           "id": "2026-12-06-tech-11",
           "rank": 11,
           "title": "加州 AB 1609：客服机器人不得冒充真人，必须能转真人客服",
-          "summary": "法案已于 2026-09-28 签署。内容包括：不得把客服机器人说成真人；营业时间内必须能联系到真人；收到请求后尽量在 15 分钟内接通，或者预约回电；限制电话等待时长；由公诉机关执法。12 月 5 日在 HN 引起大讨论。",
-          "tags": ["政策"],
-          "heat": { "label": "2026-09-28 签署 · HN 讨论见热榜", "score": 637 },
-          "sources": [
-            { "name": "Digital Democracy", "url": "https://calmatters.digitaldemocracy.org/bills/b-29278" }
+          "summary": "法案已于 2026-09-28 签署。内容包括：不得把客服机器人说成真人；营业时间内必须能联系到真人；收到请求后尽量在 15 分钟内接通，或者预约回电；限制电话等待时长；由公诉机关执法。12-05 在 HN 引起大讨论。",
+          "tags": [
+            "政策"
           ],
-          "published_at": "2026-12-05T00:00:00+08:00"
+          "heat": {
+            "label": "HN 637 分 · 372 条评论 · 约 2.1 倍",
+            "score": 637
+          },
+          "sources": [
+            {
+              "name": "Digital Democracy",
+              "url": "https://calmatters.digitaldemocracy.org/bills/b-29278"
+            }
+          ],
+          "published_at": "2026-12-06T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-tech-12",
           "rank": 12,
           "title": "EFF：STOP CSAM Act 可能随下周国防授权法案表决，威胁端到端加密（12-04）",
-          "summary": "EFF 称，参议员 Hawley 7 月把 STOP CSAM Act 塞进了参议院版 NDAA，最终版本下周可能表决。EFF 认为它会危及加密通讯，而且搭上必须通过的国防法案，就几乎没有辩论和修改的余地。",
-          "tags": ["政策"],
-          "heat": { "label": "HN 189 分", "score": 189 },
+          "summary": "EFF 称，参议员 Hawley 7 月把 STOP CSAM Act 塞进了参议院版 NDAA，最终版本下周可能表决。EFF 认为它会危及加密通讯，而且搭上「必须通过」的国防法案，就几乎没有辩论和修改的余地。",
+          "tags": [
+            "政策"
+          ],
+          "heat": {
+            "label": "HN 189 分",
+            "score": 189
+          },
           "sources": [
-            { "name": "EFF", "url": "https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote" },
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50775540" }
+            {
+              "name": "EFF",
+              "url": "https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote"
+            },
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50775540"
+            }
           ],
           "published_at": "2026-12-04T00:00:00+08:00"
         },
@@ -338,11 +607,22 @@
           "rank": 13,
           "title": "二手 5G 路由器自带陌生人的 Tailscale 后门，还用买家的姓命名（12-05）",
           "summary": "一位捷克用户在二手平台买了一台 Telstra 5G Modem 2，到手 SSH 进去，发现它已登录陌生人的 Tailscale 网络，被设为出口节点、对外宣告买家家里的局域网，密钥也不过期。节点名带着买家的姓，是在他第一次联系卖家当天创建的。",
-          "tags": ["安全"],
-          "heat": { "label": "HN 220 分", "score": 220 },
+          "tags": [
+            "安全"
+          ],
+          "heat": {
+            "label": "HN 220 分",
+            "score": 220
+          },
           "sources": [
-            { "name": "原文", "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/" },
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50772179" }
+            {
+              "name": "原文",
+              "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/"
+            },
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50772179"
+            }
           ],
           "published_at": "2026-12-05T00:00:00+08:00"
         },
@@ -350,11 +630,19 @@
           "id": "2026-12-06-tech-14",
           "rank": 14,
           "title": "G.SKILL 官网据报被黑，软件下载被植入恶意程序（12-05）",
-          "summary": "r/pcgaming 帖子称，内存厂商 G.SKILL 的网站被入侵，软件下载里被塞进了恶意程序。简报只看到帖子标题，没有核实厂商公告。",
-          "tags": ["安全"],
-          "heat": { "label": "Reddit 215 赞 · 未核实厂商公告", "score": 215 },
+          "summary": "r/pcgaming 帖子称，内存厂商 G.SKILL 的网站被入侵，软件下载里被塞进了恶意程序（215 赞）。我只看到帖子标题，没有核实厂商公告。",
+          "tags": [
+            "安全"
+          ],
+          "heat": {
+            "label": "Reddit 215 赞",
+            "score": 215
+          },
           "sources": [
-            { "name": "Reddit", "url": "https://www.reddit.com/r/pcgaming/comments/1ydfq1y/" }
+            {
+              "name": "r/pcgaming",
+              "url": "https://www.reddit.com/r/pcgaming/comments/1ydfq1y/"
+            }
           ],
           "published_at": "2026-12-05T00:00:00+08:00"
         },
@@ -362,11 +650,19 @@
           "id": "2026-12-06-tech-15",
           "rank": 15,
           "title": "dev.to：用剪贴板把免费聊天机器人接成「编程 agent」的 VS Code 扩展（12-04）",
-          "summary": "作者把 agent 的循环拆开：框架给提示词加上下文，模型输出结构化指令，框架执行后把结果回传。他的扩展用剪贴板在免费网页聊天机器人和本地之间来回传，省掉 API 费用。这种用法可能违反各家聊天服务的条款，原文标题也自称是在 exploiting。",
-          "tags": ["讨论"],
-          "heat": { "label": "dev.to · 96 条评论", "score": 96 },
+          "summary": "作者把 agent 的循环拆开：框架给提示词加上下文，模型输出结构化指令，框架执行后把结果回传。他的扩展用剪贴板在免费网页聊天机器人和本地之间来回传，省掉 API 费用。帖子有 96 条评论。这种用法可能违反各家聊天服务的条款，原文的标题也自称是在「exploiting」。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "dev.to 96 条评论",
+            "score": 0
+          },
           "sources": [
-            { "name": "dev.to", "url": "https://dev.to/necoz/i-built-a-vs-code-extension-to-replace-paid-ai-coding-agents-by-exploiting-free-chatbots-366d" }
+            {
+              "name": "dev.to",
+              "url": "https://dev.to/necoz/i-built-a-vs-code-extension-to-replace-paid-ai-coding-agents-by-exploiting-free-chatbots-366d"
+            }
           ],
           "published_at": "2026-12-04T00:00:00+08:00"
         },
@@ -374,12 +670,23 @@
           "id": "2026-12-06-tech-16",
           "rank": 16,
           "title": "So8res《Anthropic is not living up to its ideals》重新登上 HN（12-05）",
-          "summary": "这是 LessWrong 上 11 月 19 日的文章，作者认为 Anthropic 的做法和领导层自己表达的世界观对不上，并批评其公关圆滑。12 月 5 日在 HN 重新冒头，254 分、166 条评论。",
-          "tags": ["讨论"],
-          "heat": { "label": "HN 254 分 · 166 条评论", "score": 254 },
+          "summary": "这是 LessWrong 上 11-19 的文章，作者认为 Anthropic 的做法和领导层自己表达的世界观对不上，并批评其公关「圆滑」。12-05 在 HN 重新冒头，254 分、166 条评论。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "254 分 · 166 条评论",
+            "score": 254
+          },
           "sources": [
-            { "name": "LessWrong", "url": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals" },
-            { "name": "HN", "url": "https://news.ycombinator.com/item?id=50777628" }
+            {
+              "name": "LessWrong",
+              "url": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals"
+            },
+            {
+              "name": "HN",
+              "url": "https://news.ycombinator.com/item?id=50777628"
+            }
           ],
           "published_at": "2026-12-05T00:00:00+08:00"
         },
@@ -387,11 +694,19 @@
           "id": "2026-12-06-tech-17",
           "rank": 17,
           "title": "r/gaming：Paradox 卖 30 美元、据称由 AI 写且未经审校的《十字军之王 3》DLC（12-05）",
-          "summary": "帖子标题这样描述，有 2,808 赞、247 条评论。AI 撰写、未经审校是发帖人的说法，简报没有核实。",
-          "tags": ["讨论"],
-          "heat": { "label": "Reddit 2,808 赞 · 247 条评论", "score": 2808 },
+          "summary": "帖子标题这样描述，有 2,808 赞、247 条评论。「AI 撰写、未经审校」是发帖人的说法，我没有核实。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "Reddit 2,808 赞 · 247 条评论",
+            "score": 2808
+          },
           "sources": [
-            { "name": "Reddit", "url": "https://www.reddit.com/r/gaming/comments/1ydq5na/" }
+            {
+              "name": "r/gaming",
+              "url": "https://www.reddit.com/r/gaming/comments/1ydq5na/"
+            }
           ],
           "published_at": "2026-12-05T00:00:00+08:00"
         },
@@ -400,35 +715,54 @@
           "rank": 18,
           "title": "端侧推理需求：Google AI Edge Gallery 收到「SSD 流式加载 MoE 专家」的功能请求（12-04）",
           "summary": "GitHub issue 提出让超过内存容量的 MoE 模型，按需从 SSD 流式加载专家权重来做推理。这是端侧大模型的一个实际需求信号，目前只是功能请求。",
-          "tags": ["讨论"],
-          "heat": { "label": "GitHub 功能请求", "score": 0 },
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
           "sources": [
-            { "name": "google-ai-edge/gallery#1624", "url": "https://github.com/google-ai-edge/gallery/issues/1624" }
+            {
+              "name": "google-ai-edge/gallery#1624",
+              "url": "https://github.com/google-ai-edge/gallery/issues/1624"
+            }
           ],
           "published_at": "2026-12-04T00:00:00+08:00"
         }
-      ]
+      ],
+      "note": "近 30 天，按重要性和新近程度排序，前几天简报写过、又没有新进展的事不再重复。【AI】是 AI 相关条目，【讨论】是实践者的一手经验或社区讨论，【事实】【安全】【政策】是媒体或官方报道的事实。",
+      "window": {
+        "start": "2026-11-06T00:00:00+08:00",
+        "end": "2026-12-06T09:00:00+08:00",
+        "label": "近 30 天 · 2026-11-06 至 2026-12-06"
+      }
     },
     {
       "id": "antigravity",
       "title": "Antigravity",
-      "note": "近 24 小时，来源是 X 内置连接器的公开搜索和 X 新闻，按时间从新到旧排列，已跳过前几天写过的内容。",
-      "window": {
-        "start": "2026-12-05T09:00:00+08:00",
-        "end": "2026-12-06T09:00:00+08:00",
-        "label": "近 24 小时 · 2026-12-05 09:00 至 2026-12-06 09:00"
-      },
       "items": [
         {
           "id": "2026-12-06-antigravity-1",
           "rank": 1,
           "title": "Antigravity 周活跃用户达到 500 万，再次给所有人重置 Gemini 额度（12-06 06:05）",
-          "summary": "负责人 Varun Mohan 发帖说 Antigravity 增长很快，周活跃用户刚到 500 万，正在给所有人重置 Gemini 额度。X 新闻随后把它和 Gemini 4 Neon 的用量放在一起报道。12 月 2 日写过的是上一次额度重置，这次是新的一次。",
-          "tags": ["官方"],
-          "heat": { "label": "X 11,523 赞 · 1,369 条回复", "score": 11523 },
+          "summary": "负责人 Varun Mohan 发帖说 Antigravity 增长很快，周活跃用户刚到 500 万，正在给所有人重置 Gemini 额度（11,523 赞、1,369 条回复）。X 新闻随后把它和 Gemini 4 Neon 的用量放在一起报道。12-02 写过的是上一次额度重置，这次是新的一次。",
+          "tags": [
+            "官方"
+          ],
+          "heat": {
+            "label": "X 11,523 赞 · 1,369 条回复",
+            "score": 11523
+          },
           "sources": [
-            { "name": "Varun 原帖", "url": "https://x.com/_mohansolo/status/2129336314948681895" },
-            { "name": "X 新闻", "url": "https://x.com/i/trending/2129348013642645661" }
+            {
+              "name": "Varun 原帖",
+              "url": "https://x.com/_mohansolo/status/2129336314948681895"
+            },
+            {
+              "name": "X 新闻",
+              "url": "https://x.com/i/trending/2129348013642645661"
+            }
           ],
           "published_at": "2026-12-06T06:05:00+08:00"
         },
@@ -436,11 +770,19 @@
           "id": "2026-12-06-antigravity-2",
           "rank": 2,
           "title": "Varun 称团队正优先做移动端 App，希望很快发布（12-06 05:16）",
-          "summary": "他在回复用户时说正在优先做移动端 App，希望很快发布，还说会私信对方，修掉明显很糟的地方。这只是一条回复，没有给出日期。",
-          "tags": ["官方"],
-          "heat": { "label": "负责人回复 · 未给日期", "score": 0 },
+          "summary": "他在回复用户时说「Prioritizing mobile app which we want to ship soon」，还说会私信对方，修掉「明显很糟的地方」。这只是一条回复，没有给出日期。",
+          "tags": [
+            "官方"
+          ],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
           "sources": [
-            { "name": "Varun 回复", "url": "https://x.com/_mohansolo/status/2129324167896109408" }
+            {
+              "name": "Varun 回复",
+              "url": "https://x.com/_mohansolo/status/2129324167896109408"
+            }
           ],
           "published_at": "2026-12-06T05:16:00+08:00"
         },
@@ -448,12 +790,23 @@
           "id": "2026-12-06-antigravity-3",
           "rank": 3,
           "title": "官号宣布「Winter theme」，CLI 可以在 /config 里打开（12-06 02:00）",
-          "summary": "@antigravity 发帖宣布 Winter theme。12 月 4 日简报写过用户看到的飘雪效果，这次是官号正式发布。用户补充说，CLI 里在 /config 的 Seasonal Theme 打开，这是二手说法。",
-          "tags": ["官方"],
-          "heat": { "label": "官号 1,528 赞", "score": 1528 },
+          "summary": "@antigravity 发帖「Winter theme unlocked」（1,528 赞）。12-04 简报写过用户看到的飘雪效果，这次是官号正式发布。用户 @shengzheyao 补充说，CLI 里在 /config → Seasonal Theme 打开（二手说法）。",
+          "tags": [
+            "官方"
+          ],
+          "heat": {
+            "label": "X 1,528 赞",
+            "score": 1528
+          },
           "sources": [
-            { "name": "官号", "url": "https://x.com/antigravity/status/2129274607651692890" },
-            { "name": "CLI 开关说明", "url": "https://x.com/shengzheyao/status/2129196147520438307" }
+            {
+              "name": "官号",
+              "url": "https://x.com/antigravity/status/2129274607651692890"
+            },
+            {
+              "name": "CLI 开关说明",
+              "url": "https://x.com/shengzheyao/status/2129196147520438307"
+            }
           ],
           "published_at": "2026-12-06T02:00:00+08:00"
         },
@@ -462,14 +815,29 @@
           "rank": 4,
           "title": "Windows 用户反映 CLI 新版本的 exebox 回归问题导致 run_command 拉不起 GUI 程序（12-05 11:38）",
           "summary": "一位用户说，最近一次更新后，Windows 上的 exebox 回归问题（antigravity-cli#1575）让 run_command 在 Turbo 模式下也启动不了 GUI 程序，和他实测的现象完全一致。官方没有回应。",
-          "tags": ["用户反馈，二手"],
-          "heat": { "label": "用户报告 · 官方未回应", "score": 0 },
+          "tags": [
+            "用户反馈",
+            "二手"
+          ],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
           "sources": [
-            { "name": "X", "url": "https://x.com/KrakenUnbound/status/2129057863280861465" }
+            {
+              "name": "X",
+              "url": "https://x.com/KrakenUnbound/status/2129057863280861465"
+            }
           ],
           "published_at": "2026-12-05T11:38:00+08:00"
         }
-      ]
+      ],
+      "note": "近 24 小时，来源是 X 内置连接器的公开搜索和 X 新闻，按时间从新到旧排列，已跳过前几天写过的内容。",
+      "window": {
+        "start": "2026-12-05T09:00:00+08:00",
+        "end": "2026-12-06T09:00:00+08:00",
+        "label": "近 24 小时 · 2026-12-05 09:00 至 2026-12-06 09:00"
+      }
     }
   ]
 }
