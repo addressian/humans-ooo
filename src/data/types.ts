@@ -25,6 +25,26 @@ export interface NewsItem {
   published_at: string
 }
 
+export interface ItemFlags {
+  ai_capability?: boolean
+  new_model?: boolean
+  flagship_model?: boolean
+}
+
+export interface Editorial {
+  titles?: Record<string, string>
+  summaries?: Record<string, string>
+  notes?: Record<string, string>
+  tags?: Record<string, string>
+  briefs?: Record<string, string>
+  scores?: Record<string, number>
+  hidden?: string[]
+  flags?: Record<string, ItemFlags>
+  observation?: string
+  coverage_short?: string
+  limits_short?: string
+}
+
 export interface Section {
   id: string
   title: string
@@ -45,6 +65,7 @@ export interface Issue {
   lead?: string
   coverage?: string
   limitations?: string
+  editorial?: Editorial
 }
 
 export interface IndexSection {

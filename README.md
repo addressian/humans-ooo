@@ -35,7 +35,7 @@ Service worker：
 - `#/history` 往期
 - `#/issues/2026-12-06` 指定一期
 
-栏目从 `sections` 生成，不在界面里写死三栏。触控在页面顶部下拉会刷新，顶栏也有刷新按钮。来源链接用新窗口打开。
+整期是一篇文章：上面是「速览」（每条一行，点了跳到下文），下面按同一顺序逐条展开。有 `editorial.scores` 时按分数从高到低排，同分保持原来的栏目顺序；没有分数的排在后面。`editorial.hidden` 里的条目不显示。没有 `editorial` 的旧期次按 sections 原顺序接成一篇。页面上的日期只写月日。触控在页面顶部下拉会刷新，并绕过缓存重新请求 JSON。顶栏是「往期」和「更多」，没有刷新按钮。来源链接用新窗口打开。
 
 ## 数据契约
 
@@ -45,7 +45,7 @@ Service worker：
 
 | 字段 | 含义 |
 | --- | --- |
-| `schema_version` | 固定为 `1` |
+| `schema_version` | `1` 或 `2`。带 `editorial` 时必须是 `2` |
 | `issue_id` | 日期，`YYYY-MM-DD` |
 | `generated_at` | 生成时间，ISO 8601，必须带数字时区偏移 |
 | `timezone` | IANA 时区，例如 `Asia/Shanghai` |
@@ -56,7 +56,11 @@ Service worker：
 
 已经在用、但不是必填的字段：`title`、`lead`、`coverage`、`limitations`，以及栏目上的 `note`、`footer`、`window`。目录条目还可以带 `timezone` 和 `sections[{id, title, item_count}]`。
 
-字段只能加、不能删，也不能改已有字段的含义。要加字段时，改对应 schema，把新字段做成可选；不要从 `required` 里拿掉旧字段，也不要改掉旧字段的类型。`schema_version` 仍是 `1`，直到必须做不兼容的变更再发 `issue.v2.json`。未知字段阅读器会忽略；当前 schema 用 `additionalProperties: false`，所以新字段要先写进 schema，`npm run validate` 才会过。
+字段只能加、不能删，也不能改已有字段的含义。要加字段时，改 `data/schema/issue.v1.json`（这份 schema 同时接受 `schema_version` 1 和 2），把新字段做成可选；不要从 `required` 里拿掉旧字段，也不要改掉旧字段的类型。未知字段阅读器会忽略；schema 用 `additionalProperties: false`，所以新字段要先写进 schema，`npm run validate` 才会过。
+
+`schema_version` 2 可以带可选的 `editorial`：`titles` / `summaries` / `notes` / `tags` / `briefs` 按条目 id 覆盖原文，`scores` 是排序用的非负分数，`hidden` 是不显示的条目，`flags` 是饭碗天气的计分输入，`observation` 是碳基生物观察笔记，`coverage_short` / `limits_short` 是页脚简版说明。引用的 id 必须存在；`hidden` 不能重复；`briefs` 是一句话。这些交叉引用由 `scripts/validate-data.mjs` 检查。`schema_version` 1 不能带 `editorial`。没有 `editorial` 的旧期次仍按原顺序阅读，不必回写。
+
+发布器如果在仓库里找到 `data/schema/issue.v2.json` 就只用那一份校验；本仓库不另放这个文件，发布器继续用已经同时接受 1 和 2 的 `issue.v1.json`。
 
 `rank` 是栏目内从 1 开始的连续序号，条目按这个顺序存放。`heat.score` 是主要的可比数字（分、赞或转发）；来源没有这种数字时写 `0`，`heat.label` 仍要说明热度。`published_at` 的时钟如果是 `00:00:00`，表示原文只给了日期，界面不显示这个零点。
 

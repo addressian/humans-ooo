@@ -1,101 +1,85 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
-const THRESHOLD = 64
+const PTR_COPY = '正在计算你的可替代率……'
+const OFFLINE_COPY = '断网了，AI 暂时找不到你。'
+const TRIGGER = 40
 
 export function PullToRefresh({
   onRefresh,
   refreshing,
+  online,
   children,
 }: {
   onRefresh: () => void
   refreshing: boolean
+  online: boolean
   children: ReactNode
 }) {
   const [offset, setOffset] = useState(0)
-  const [armed, setArmed] = useState(false)
-  const [pulling, setPulling] = useState(false)
+  const [holding, setHolding] = useState(false)
   const onRefreshRef = useRef(onRefresh)
+  const refreshingRef = useRef(refreshing)
   onRefreshRef.current = onRefresh
+  refreshingRef.current = refreshing
 
   useEffect(() => {
-    let startX = 0
-    let startY = 0
-    let active = false
-    let current = 0
+    if (!refreshing) setHolding(false)
+  }, [refreshing])
 
-    const reset = () => {
-      active = false
-      current = 0
-      setOffset(0)
-      setArmed(false)
-      setPulling(false)
-    }
+  useEffect(() => {
+    let origin: number | null = null
+    let delta = 0
 
     const onStart = (event: TouchEvent) => {
-      if (refreshing || event.touches.length !== 1 || window.scrollY > 0) return
+      if (refreshingRef.current || window.scrollY > 0) {
+        origin = null
+        return
+      }
       const touch = event.touches[0]
       if (!touch) return
-      startX = touch.clientX
-      startY = touch.clientY
-      active = true
-      setPulling(true)
+      origin = touch.clientY
+      delta = 0
     }
 
     const onMove = (event: TouchEvent) => {
-      if (!active) return
+      if (origin === null) return
       const touch = event.touches[0]
       if (!touch) return
-      const dx = Math.abs(touch.clientX - startX)
-      const dy = touch.clientY - startY
-      if (dx > 8 && dx > dy) {
-        active = false
-        current = 0
-        setOffset(0)
-        setArmed(false)
-        setPulling(false)
-        return
-      }
-      if (dy <= 0 || window.scrollY > 0) {
-        current = 0
-        setOffset(0)
-        setArmed(false)
-        if (dy <= 0) active = false
-        return
-      }
-      event.preventDefault()
-      current = Math.min(112, dy * 0.45)
-      setOffset(current)
-      setArmed(current >= THRESHOLD)
+      delta = Math.max(0, touch.clientY - origin)
+      setOffset(Math.min(56, delta * 0.5))
     }
 
     const onEnd = () => {
-      if (!active && current === 0) {
-        setPulling(false)
-        return
+      if (origin === null) return
+      const pulled = Math.min(56, delta * 0.5)
+      origin = null
+      delta = 0
+      setOffset(0)
+      if (pulled >= TRIGGER) {
+        setHolding(true)
+        onRefreshRef.current()
       }
-      if (current >= THRESHOLD) onRefreshRef.current()
-      reset()
     }
 
-    document.addEventListener('touchstart', onStart, { passive: true })
-    document.addEventListener('touchmove', onMove, { passive: false })
-    document.addEventListener('touchend', onEnd)
-    document.addEventListener('touchcancel', onEnd)
+    window.addEventListener('touchstart', onStart, { passive: true })
+    window.addEventListener('touchmove', onMove, { passive: true })
+    window.addEventListener('touchend', onEnd)
+    window.addEventListener('touchcancel', onEnd)
     return () => {
-      document.removeEventListener('touchstart', onStart)
-      document.removeEventListener('touchmove', onMove)
-      document.removeEventListener('touchend', onEnd)
-      document.removeEventListener('touchcancel', onEnd)
+      window.removeEventListener('touchstart', onStart)
+      window.removeEventListener('touchmove', onMove)
+      window.removeEventListener('touchend', onEnd)
+      window.removeEventListener('touchcancel', onEnd)
     }
-  }, [refreshing])
+  }, [])
 
-  const label = refreshing ? '正在刷新' : armed ? '松开刷新' : '下拉刷新'
-  const height = refreshing ? 36 : offset
+  const height = refreshing || holding ? 40 : offset
+  const label = online ? PTR_COPY : OFFLINE_COPY
 
   return (
-    <div className={pulling ? 'pull-root is-pulling' : 'pull-root'}>
-      <div className="pull-indicator" style={{ height }} role="status" aria-live="polite">
-        {(offset > 8 || refreshing) && label}
+    <div className="pull-root">
+      <div className="ptr" style={{ height }} role="status" aria-live="polite">
+        {height > 0 ? <span>{label}</span> : null}
       </div>
       {children}
     </div>

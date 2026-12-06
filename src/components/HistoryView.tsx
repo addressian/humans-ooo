@@ -1,5 +1,5 @@
 import type { IssueIndex } from '../data/types'
-import { formatGenerated, formatIssueId } from '../format'
+import { monthDay } from '../format'
 
 export function HistoryView({ index }: { index: IssueIndex }) {
   const entries = [...index.issues].sort((a, b) => b.issue_id.localeCompare(a.issue_id))
@@ -16,13 +16,10 @@ export function HistoryView({ index }: { index: IssueIndex }) {
             <li key={entry.issue_id}>
               <a href={`#/issues/${entry.issue_id}`}>
                 <span className="history-line">
-                  <span className="history-date">{formatIssueId(entry.issue_id)}</span>
+                  <span className="history-date">{monthDay(entry.issue_id)}</span>
                   {position === 0 && <span className="pill">最新</span>}
                 </span>
                 <span className="history-title">{entry.title}</span>
-                <span className="history-meta">
-                  {formatGenerated(entry.generated_at, entry.timezone ?? 'Asia/Shanghai')} 生成
-                </span>
                 {entry.sections && entry.sections.length > 0 && (
                   <span className="history-sections">
                     {entry.sections.map((section) => `${section.title} ${section.item_count}`).join(' · ')}

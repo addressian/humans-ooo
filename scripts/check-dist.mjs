@@ -30,11 +30,17 @@ const required = [
   'icons/icon-512.png',
   'icons/icon-maskable-192.png',
   'icons/icon-maskable-512.png',
+  '404.html',
 ];
 
 for (const path of required) {
   if (!existsSync(join(dist, path))) fail(`缺少构建产物 ${path}`);
 }
+
+const missing = read('404.html');
+if (missing && !missing.includes('这个页面已被 AI 优化掉了。')) fail('404.html 缺少标题');
+if (missing && !missing.includes('回到今天的日报')) fail('404.html 缺少回首页链接');
+if (missing && !missing.includes('href="/humans-ooo/"')) fail('404.html 首页链接没有指向 /humans-ooo/');
 
 const html = read('index.html');
 if (html && !html.includes('人类退休办')) fail('index.html 没有应用名');

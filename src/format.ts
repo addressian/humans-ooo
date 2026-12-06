@@ -70,3 +70,58 @@ export function latestIssueId(issues: { issue_id: string }[]): string | null {
   const sorted = [...issues].sort((a, b) => b.issue_id.localeCompare(a.issue_id))
   return sorted[0]?.issue_id ?? null
 }
+
+const WEEKDAY = '日一二三四五六'
+
+function parseClock(iso: string): { month: number; day: number; hour: number; minute: number; dateOnly: boolean; dayKey: string } | null {
+  const match = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)/.exec(iso)
+  if (!match) return null
+  return {
+    month: Number(match[2]),
+    day: Number(match[3]),
+    hour: Number(match[4]),
+    minute: Number(match[5]),
+    dateOnly: match[4] === '00' && match[5] === '00' && match[6] === '00',
+    dayKey: `${match[1]}-${match[2]}-${match[3]}`,
+  }
+}
+
+function dayDiff(later: string, earlier: string): number {
+  return Math.round((Date.parse(`${later}T00:00:00Z`) - Date.parse(`${earlier}T00:00:00Z`)) / 864e5)
+}
+
+export function monthDay(issueId: string): string {
+  const [, month, day] = issueId.split('-')
+  if (!month || !day) return issueId
+  return `${Number(month)}月${Number(day)}日`
+}
+
+/** Calendar month and day from an ISO timestamp. The clock and weekday are not shown. */
+export function monthDayFromIso(iso: string): string {
+  const match = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso)
+  if (!match?.[2] || !match[3]) return iso
+  return `${Number(match[2])}月${Number(match[3])}日`
+}
+
+export function weekdayLong(issueId: string): string {
+  const index = new Date(`${issueId}T00:00:00Z`).getUTCDay()
+  return `星期${WEEKDAY[index] ?? ''}`
+}
+
+/** 折叠行上的时间：今天 / 昨天 / 前天 / M月D日，日期只有日的不带钟点。 */
+export function friendlyTime(iso: string, issueId: string): string {
+  const parsed = parseClock(iso)
+  if (!parsed) return iso
+  const diff = dayDiff(issueId, parsed.dayKey)
+  const dayText = diff === 0 ? '今天' : diff === 1 ? '昨天' : diff === 2 ? '前天' : `${parsed.month}月${parsed.day}日`
+  if (parsed.dateOnly) return dayText
+  const hour = String(parsed.hour).padStart(2, '0')
+  const minute = String(parsed.minute).padStart(2, '0')
+  return `${dayText} ${hour}:${minute}`
+}
+
+export function issueClock(iso: string): string {
+  const parsed = parseClock(iso)
+  if (!parsed) return ''
+  return `${String(parsed.hour).padStart(2, '0')}:${String(parsed.minute).padStart(2, '0')}`
+}
