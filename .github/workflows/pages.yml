@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      test_notification:
+        description: 发送一条测试通知（仍会先完成部署）
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -48,3 +53,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Runs only after deploy succeeds. A failed notification does not roll back Pages.
+  notify:
+    needs: deploy
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Notify subscribers of a new issue
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_BEFORE: ${{ github.event.before }}
+          TEST_NOTIFICATION: ${{ inputs.test_notification }}
+        run: bash scripts/notify-new-issue.sh

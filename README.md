@@ -73,6 +73,18 @@ Service worker：
 
 只改 `data/` 也会触发 `.github/workflows/pages.yml`。工作流没有 `paths` 过滤。
 
+## 新一期通知
+
+部署成功之后，如果这次推送改了 `data/latest.json`，工作流会向 [ntfy.sh](https://ntfy.sh) 发一条通知。标题是「人类退休办」，标签是 `newspaper`，点击打开 https://addressian.github.io/humans-ooo/ ，正文是「`<issue_id>` 的简报更新了」。
+
+1. 自己选一个长的随机 topic。知道 topic 的人既能订阅也能发消息，不要用能猜到的词。
+2. 在 ntfy 应用里订阅 `https://ntfy.sh/<你的 topic>`。
+3. 仓库 **Settings → Secrets and variables → Actions → Repository secrets** 里新增 `NTFY_TOPIC`，值就是这个 topic。
+
+没设这个 secret 时，工作流只打一行日志然后跳过，部署仍算成功。日志里不会出现 topic。
+
+要试一条通知：在 Actions 里打开 **Deploy to GitHub Pages**，选 **Run workflow**，勾选「发送测试通知」。工作流会先完成部署，再用当前 `data/latest.json` 的日期发一条，不要求这次提交改过这个文件。
+
 样例 `data/issues/2026-12-06.json` 来自 2026-12-06 那份 HTML 简报。栏目 id 是 `hot`（24 小时热榜）、`tech`（科技动态）、`antigravity`。摘要取自正文里「是什么事」，热度标签取自热度证据，链接收进 `sources`。原文没有单独的 summary 字段。
 
 ## 本地开发
