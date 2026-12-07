@@ -2,7 +2,19 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 const PTR_COPY = '正在测量人类生命体征……'
 const OFFLINE_COPY = '断网了，AI 暂时找不到你。'
-const TRIGGER = 40
+const RESISTANCE = 3
+const DEAD_ZONE = 10
+const TRIGGER_DISTANCE = 120
+const MAX_OFFSET = 56
+const HOLD_HEIGHT = 40
+const VERTICAL_RATIO = 1.5
+
+type PullAxis = 'pending' | 'pull' | 'ignore'
+
+function isAtTop(): boolean {
+  const tops = [window.scrollY, document.scrollingElement?.scrollTop ?? 0, document.body?.scrollTop ?? 0]
+  return tops.every((top) => top <= 0)
+}
 
 export function PullToRefresh({
   onRefresh,
@@ -27,35 +39,57 @@ export function PullToRefresh({
   }, [refreshing])
 
   useEffect(() => {
-    let origin: number | null = null
-    let delta = 0
+    let originX: number | null = null
+    let originY: number | null = null
+    let axis: PullAxis = 'pending'
+    let distance = 0
+
+    const disarm = () => {
+      originX = null
+      originY = null
+      axis = 'pending'
+      distance = 0
+    }
 
     const onStart = (event: TouchEvent) => {
-      if (refreshingRef.current || window.scrollY > 0) {
-        origin = null
+      disarm()
+      if (refreshingRef.current || !isAtTop()) return
+      const touch = event.touches[0]
+      if (!touch) return
+      originX = touch.clientX
+      originY = touch.clientY
+    }
+
+    const onMove = (event: TouchEvent) => {
+      if (originX === null || originY === null) return
+      if (refreshingRef.current || !isAtTop()) {
+        disarm()
+        setOffset(0)
         return
       }
       const touch = event.touches[0]
       if (!touch) return
-      origin = touch.clientY
-      delta = 0
-    }
+      const dx = touch.clientX - originX
+      const dy = touch.clientY - originY
 
-    const onMove = (event: TouchEvent) => {
-      if (origin === null) return
-      const touch = event.touches[0]
-      if (!touch) return
-      delta = Math.max(0, touch.clientY - origin)
-      setOffset(Math.min(56, delta * 0.5))
+      if (axis === 'pending') {
+        if (Math.hypot(dx, dy) < DEAD_ZONE) return
+        if (dy > Math.abs(dx) * VERTICAL_RATIO) axis = 'pull'
+        else if (Math.abs(dx) > Math.abs(dy) * VERTICAL_RATIO) axis = 'ignore'
+        else return
+      }
+
+      if (axis !== 'pull') return
+      distance = dy
+      setOffset(Math.min(MAX_OFFSET, Math.max(0, dy - DEAD_ZONE) / RESISTANCE))
     }
 
     const onEnd = () => {
-      if (origin === null) return
-      const pulled = Math.min(56, delta * 0.5)
-      origin = null
-      delta = 0
+      if (originY === null) return
+      const triggered = axis === 'pull' && distance >= TRIGGER_DISTANCE && isAtTop()
+      disarm()
       setOffset(0)
-      if (pulled >= TRIGGER) {
+      if (triggered) {
         setHolding(true)
         onRefreshRef.current()
       }
@@ -73,7 +107,7 @@ export function PullToRefresh({
     }
   }, [])
 
-  const height = refreshing || holding ? 40 : offset
+  const height = refreshing || holding ? HOLD_HEIGHT : offset
   const label = online ? PTR_COPY : OFFLINE_COPY
 
   return (
