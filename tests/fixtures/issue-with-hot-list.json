@@ -1,0 +1,175 @@
+{
+  "schema_version": 2,
+  "issue_id": "2099-01-15",
+  "generated_at": "2099-01-15T09:40:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "title": "测试样例（不要发布）",
+  "lead": "这是阅读器测试夹具，不是真实简报。",
+  "window": {
+    "start": "2099-01-14T09:40:00+08:00",
+    "end": "2099-01-15T09:40:00+08:00",
+    "label": "测试窗口"
+  },
+  "sections": [
+    {
+      "id": "tech",
+      "title": "科技动态",
+      "items": [
+        {
+          "id": "fixture-tech-1",
+          "rank": 1,
+          "title": "测试样例：阅读器里的一条短讯",
+          "summary": "这是测试夹具，用来确认热榜出现在展开正文之后。数字和链接都是编的。",
+          "tags": [],
+          "heat": { "label": "测试 1 分", "score": 1 },
+          "sources": [{ "name": "测试来源", "url": "https://example.com/fixture-source" }],
+          "published_at": "2099-01-15T08:00:00+08:00"
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "briefs": { "fixture-tech-1": "测试样例只有一条正文，用来垫在热榜前面。" },
+    "scores": {},
+    "coverage_short": "测试夹具，热度数字是编的。",
+    "limits_short": "夹具不进 data/issues。"
+  },
+  "hot_list": {
+    "window_hours": 24,
+    "generated_at": "2099-01-15T09:40:00+08:00",
+    "platforms": [
+      {
+        "platform": "hackernews",
+        "label": "Hacker News",
+        "items": [
+          {
+            "id": "hot-hn-1",
+            "rank": 1,
+            "title": "测试样例：公开基准脚本，方便别人重跑同一组测试",
+            "brief": "一份可复现脚本，不比较跨平台热度。",
+            "url": "https://example.com/fixture/hn-bench",
+            "discussion_url": "https://example.com/fixture/hn-bench-talk",
+            "heat": "820 分 · 297 评论",
+            "published_at": "2099-01-14T21:05:00+08:00"
+          },
+          {
+            "id": "hot-hn-2",
+            "rank": 2,
+            "title": "测试样例：编辑器插件把评审意见收成一张清单",
+            "url": "https://example.com/fixture/hn-review",
+            "heat": "146 分 · 38 评论"
+          },
+          {
+            "id": "hot-hn-3",
+            "rank": 3,
+            "title": "测试样例：城市公交数据改用按周发布的开放接口",
+            "brief": "接口按周更新，原文只给了日期。",
+            "url": "https://example.com/fixture/hn-transit",
+            "discussion_url": "https://example.com/fixture/hn-transit-talk",
+            "heat": "64 分 · 12 评论",
+            "published_at": "2099-01-13T00:00:00+08:00"
+          }
+        ]
+      },
+      {
+        "platform": "reddit",
+        "label": "Reddit",
+        "items": [
+          {
+            "id": "hot-reddit-1",
+            "rank": 1,
+            "title": "测试样例：有人把家里的旧路由器刷成可审计固件",
+            "brief": "讨论集中在能否复现那份刷写步骤。",
+            "url": "https://example.com/fixture/reddit-router",
+            "discussion_url": "https://example.com/fixture/reddit-router-thread",
+            "heat": "210 条评论",
+            "community": "r/technology",
+            "published_at": "2099-01-14T11:30:00+08:00"
+          },
+          {
+            "id": "hot-reddit-2",
+            "rank": 2,
+            "title": "测试样例：摄影论坛在比一张没有后期的夜景",
+            "brief": "原帖只是在比一张夜景照片。",
+            "url": "https://example.com/fixture/reddit-night",
+            "heat": "88 条评论",
+            "community": "r/photography",
+            "published_at": "2099-01-14T16:00:00+08:00"
+          },
+          {
+            "id": "hot-reddit-3",
+            "rank": 3,
+            "title": "测试样例：地方图书馆开始出借无线热点",
+            "url": "https://example.com/fixture/reddit-library",
+            "discussion_url": "https://example.com/fixture/reddit-library-thread",
+            "heat": "41 条评论",
+            "community": "r/books"
+          }
+        ]
+      },
+      {
+        "platform": "digg",
+        "label": "Digg",
+        "items": [
+          {
+            "id": "hot-digg-1",
+            "rank": 1,
+            "title": "测试样例：一家博物馆把展签改成可下载的纯文本",
+            "brief": "展签原文可下载，话题页另放讨论。",
+            "url": "https://example.com/fixture/digg-museum-article",
+            "discussion_url": "https://example.com/fixture/digg-museum-topic",
+            "heat": "1.2 万次浏览",
+            "community": "设计",
+            "published_at": "2099-01-12T09:00:00+08:00"
+          },
+          {
+            "id": "hot-digg-2",
+            "rank": 2,
+            "title": "测试样例：社区菜园公布了本周的浇水时间表",
+            "brief": "时间表只覆盖本周的浇水。",
+            "url": "https://example.com/fixture/digg-garden",
+            "heat": "8600 次浏览",
+            "community": "生活"
+          },
+          {
+            "id": "hot-digg-3",
+            "rank": 3,
+            "title": "测试样例：旧火车站的钟楼重新对上了标准时间",
+            "url": "https://example.com/fixture/digg-clock",
+            "heat": "4300 次浏览",
+            "community": "城市"
+          }
+        ]
+      },
+      {
+        "platform": "x",
+        "label": "X 热门新闻",
+        "items": [
+          {
+            "id": "hot-x-1",
+            "rank": 1,
+            "title": "测试样例：某市试点在公交站显示下一班到达时间",
+            "brief": "车站屏幕开始显示下一班的到达时间。",
+            "url": "https://example.com/fixture/x-bus",
+            "discussion_url": "https://example.com/fixture/x-bus-post",
+            "published_at": "2099-01-15T07:40:00+08:00"
+          },
+          {
+            "id": "hot-x-2",
+            "rank": 2,
+            "title": "测试样例：沿海港口公布了本周的潮汐预报表",
+            "brief": "预报表只覆盖本周，没有互动计数。",
+            "url": "https://example.com/fixture/x-tide",
+            "published_at": "2099-01-15T06:10:00+08:00"
+          },
+          {
+            "id": "hot-x-3",
+            "rank": 3,
+            "title": "测试样例：社区电台把今晚的节目单提前发了出来",
+            "url": "https://example.com/fixture/x-radio"
+          }
+        ]
+      }
+    ]
+  }
+}

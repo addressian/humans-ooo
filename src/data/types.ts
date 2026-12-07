@@ -54,6 +54,32 @@ export interface Section {
   window?: IssueWindow
 }
 
+export type HotPlatformId = 'hackernews' | 'reddit' | 'digg' | 'x'
+
+export interface HotItem {
+  id: string
+  rank: number
+  title: string
+  url: string
+  brief?: string
+  discussion_url?: string
+  heat?: string
+  community?: string
+  published_at?: string
+}
+
+export interface HotPlatform {
+  platform: HotPlatformId
+  label: string
+  items: HotItem[]
+}
+
+export interface HotList {
+  window_hours: number
+  generated_at: string
+  platforms: HotPlatform[]
+}
+
 export interface Issue {
   schema_version: number
   issue_id: string
@@ -66,6 +92,7 @@ export interface Issue {
   coverage?: string
   limitations?: string
   editorial?: Editorial
+  hot_list?: HotList
 }
 
 export interface IndexSection {

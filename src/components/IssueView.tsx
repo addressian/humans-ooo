@@ -1,11 +1,13 @@
 import { useMemo, type MouseEvent } from 'react'
 import { resolveDisplay, summaryParagraphs, type DisplayItem } from '../data/editorial'
+import { visibleHotPlatforms } from '../data/hotList'
 import type { Issue } from '../data/types'
 import { monthDay, monthDayFromIso } from '../format'
+import { HotList } from './HotList'
 
-function jumpToItem(event: MouseEvent<HTMLAnchorElement>, id: string) {
+function jumpTo(event: MouseEvent<HTMLAnchorElement>, elementId: string) {
   event.preventDefault()
-  const target = document.getElementById(`item-${id}`)
+  const target = document.getElementById(elementId)
   if (!target) return
   const bar = document.querySelector('.topbar')
   const offset = (bar instanceof HTMLElement ? bar.getBoundingClientRect().height : 52) + 8
@@ -49,6 +51,9 @@ function Story({ item }: { item: DisplayItem }) {
 
 export function IssueView({ issue, archive }: { issue: Issue; archive: boolean }) {
   const display = useMemo(() => resolveDisplay(issue), [issue])
+  const hotPlatforms = useMemo(() => visibleHotPlatforms(issue.hot_list), [issue])
+  const showStories = display.items.length > 0
+  const showHot = hotPlatforms.length > 0
 
   return (
     <article className="issue">
@@ -60,32 +65,42 @@ export function IssueView({ issue, archive }: { issue: Issue; archive: boolean }
       <header className="mast">
         <h1>{monthDay(issue.issue_id)}</h1>
       </header>
-      {display.items.length === 0 ? (
-        <p className="empty">本期没有条目。</p>
-      ) : (
-        <>
-          <section className="brief" aria-labelledby="brief-h">
-            <h2 id="brief-h">速览</h2>
-            <ol>
-              {display.items.map((item, index) => (
-                <li key={item.id}>
-                  <a href={`#item-${item.id}`} onClick={(event) => jumpToItem(event, item.id)}>
-                    <span className="n" aria-hidden="true">
-                      {index + 1}
-                    </span>
-                    <span>{item.brief}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </section>
-          <div className="stories">
-            {display.items.map((item) => (
-              <Story key={item.id} item={item} />
+      {!showStories && !showHot && <p className="empty">本期没有条目。</p>}
+      {(showStories || showHot) && (
+        <section className="brief" aria-labelledby="brief-h">
+          <h2 id="brief-h">速览</h2>
+          <ol>
+            {display.items.map((item, index) => (
+              <li key={item.id}>
+                <a href={`#item-${item.id}`} onClick={(event) => jumpTo(event, `item-${item.id}`)}>
+                  <span className="n" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <span>{item.brief}</span>
+                </a>
+              </li>
             ))}
-          </div>
-        </>
+            {showHot && (
+              <li>
+                <a href="#hot-list" onClick={(event) => jumpTo(event, 'hot-list')}>
+                  <span className="n" aria-hidden="true">
+                    →
+                  </span>
+                  <span>24 小时热榜</span>
+                </a>
+              </li>
+            )}
+          </ol>
+        </section>
       )}
+      {showStories && (
+        <div className="stories">
+          {display.items.map((item) => (
+            <Story key={item.id} item={item} />
+          ))}
+        </div>
+      )}
+      {showHot && <HotList platforms={hotPlatforms} />}
       {(display.coverage || display.limits) && (
         <footer className="colophon">
           {display.coverage && <p>{display.coverage}</p>}

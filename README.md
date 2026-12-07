@@ -35,7 +35,7 @@ Service worker：
 - `#/history` 往期
 - `#/issues/2026-12-06` 指定一期
 
-整期是一篇文章：上面是「速览」（每条一行，用 `briefs`，没有就用标题），下面按同一顺序逐条展开。`editorial.scores` 里至少有一条分数时，只显示有分数且不在 `hidden` 里的条目，按分数从高到低排，同分保持 sections 原顺序；没分数的不显示。`scores` 缺省或为空时，显示全部非 `hidden` 条目，按 sections 原顺序。没有 `editorial` 的旧期次同样按原顺序。阅读器不要求固定栏目，只有一栏（例如科技动态）也能打开。页面上的日期只写月日。触控在页面顶部下拉会刷新，并绕过缓存重新请求 JSON。顶栏是「往期」和「更多」，没有刷新按钮。来源链接用新窗口打开。
+整期是一篇文章：上面是「速览」（每条一行，用 `briefs`，没有就用标题），下面按同一顺序逐条展开。期次如果带了 `hot_list`，速览最后一行是「→ 24 小时热榜」，展开正文之后、页脚之前是「24 小时热榜」；没有这个字段，或平台里没有条目时，这一段不出现。`editorial.scores` 里至少有一条分数时，只显示有分数且不在 `hidden` 里的条目，按分数从高到低排，同分保持 sections 原顺序；没分数的不显示。`scores` 缺省或为空时，显示全部非 `hidden` 条目，按 sections 原顺序。没有 `editorial` 的旧期次同样按原顺序。阅读器不要求固定栏目，只有一栏（例如科技动态）也能打开。页面上的日期只写月日。触控在页面顶部下拉会刷新，并绕过缓存重新请求 JSON。顶栏是「往期」和「更多」，没有刷新按钮。来源链接用新窗口打开。
 
 ## 数据契约
 
@@ -59,6 +59,8 @@ Service worker：
 字段只能加、不能删，也不能改已有字段的含义。要加字段时，改 `data/schema/issue.v1.json`（这份 schema 同时接受 `schema_version` 1 和 2），把新字段做成可选；不要从 `required` 里拿掉旧字段，也不要改掉旧字段的类型。未知字段阅读器会忽略；schema 用 `additionalProperties: false`，所以新字段要先写进 schema，`npm run validate` 才会过。
 
 `schema_version` 2 可以带可选的 `editorial`：`titles` / `summaries` / `notes` / `tags` / `briefs` 按条目 id 覆盖原文，`scores` 是排序用的非负分数，`hidden` 是不显示的条目，`flags` 是续命指数的计分输入，`observation` 是碳基生物观察笔记，`coverage_short` / `limits_short` 是页脚简版说明。引用的 id 必须存在；`hidden` 不能重复；`briefs` 是一句话。这些交叉引用由 `scripts/validate-data.mjs` 检查。`schema_version` 1 不能带 `editorial`。没有 `editorial` 的旧期次仍按原顺序阅读，不必回写。
+
+`schema_version` 1 和 2 都可以带可选的 `hot_list`（24 小时热榜）。它不是栏目，也不进 `editorial` 的 hidden / flags / notes。`window_hours` 固定为 24，`generated_at` 带数字时区偏移，`platforms` 按给出的顺序展示。每个平台的 `platform` 只能是 `hackernews`、`reddit`、`digg`、`x` 之一，同一期不重复；`label` 是显示名（X 用「X 热门新闻」）；`items` 为 3 到 8 条，没有条目的平台不要写，一个平台都没有就整段省略 `hot_list`。条目 `id` 匹配 `hot-[a-z]+-数字`，在整期（含栏目条目）里唯一；`rank` 只在该平台内从 1 连续编号。`title` 和 `https` 的 `url` 必填。`brief` 可选，最多 40 字。`discussion_url` 可选，也必须是 `https`。`heat`、`community`、`published_at` 可选；X 不写 `heat`。各平台只按自己的热度排，阅读器不把分数放在一起比。这些交叉规则在 `scripts/check-hot-list.mjs`，由 `scripts/validate-data.mjs` 调用。没有 `hot_list` 的旧期次照旧校验、照旧显示。
 
 发布器如果在仓库里找到 `data/schema/issue.v2.json` 就只用那一份校验；本仓库不另放这个文件，发布器继续用已经同时接受 1 和 2 的 `issue.v1.json`。
 

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://addressian.github.io/humans-ooo/data/schema/issue.v1.json",
   "title": "人类续命指南 issue v1",
-  "description": "One daily briefing (schema_version 1 or 2; 2 adds the optional editorial block). Fields may be added in later revisions of this schema. Existing fields and required keys stay. Consumers should ignore unknown fields. Producers must not remove or rename a published field.",
+  "description": "One daily briefing (schema_version 1 or 2; 2 adds the optional editorial block). Optional hot_list may appear on either version. Fields may be added in later revisions of this schema. Existing fields and required keys stay. Consumers should ignore unknown fields. Producers must not remove or rename a published field.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,7 +20,7 @@
         1,
         2
       ],
-      "description": "1 = no editorial layer; 2 = may carry `editorial`."
+      "description": "1 = no editorial layer; 2 = may carry `editorial`. Either version may carry optional `hot_list`."
     },
     "issue_id": {
       "type": "string",
@@ -70,6 +70,10 @@
     },
     "editorial": {
       "$ref": "#/$defs/editorial"
+    },
+    "hot_list": {
+      "description": "Optional 24-hour hot list, grouped by platform in the given order. Omit the whole field when no platform has items. Not an editorial section, and not ranked against section items.",
+      "$ref": "#/$defs/hotList"
     }
   },
   "$defs": {
@@ -313,6 +317,108 @@
         },
         "limits_short": {
           "$ref": "#/$defs/trimmedString"
+        }
+      }
+    },
+    "hotList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["window_hours", "generated_at", "platforms"],
+      "properties": {
+        "window_hours": {
+          "type": "integer",
+          "const": 24,
+          "description": "Length of the ranking window. This revision is 24 hours, matching the section title."
+        },
+        "generated_at": {
+          "description": "When this hot list was generated, ISO 8601 with a numeric UTC offset.",
+          "$ref": "#/$defs/offsetDateTime"
+        },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Platforms in display order. Each platform is ranked by its own metric. Drop a platform that has no items.",
+          "items": {
+            "$ref": "#/$defs/hotPlatform"
+          }
+        }
+      }
+    },
+    "hotPlatform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "label", "items"],
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": ["hackernews", "reddit", "digg", "x"]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name, for example Hacker News or X 热门新闻."
+        },
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/hotItem"
+          }
+        }
+      }
+    },
+    "hotItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "rank", "title", "url"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^hot-[a-z]+-\\d+$",
+          "description": "Unique within the issue."
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based rank within this platform only. Items are stored in this order."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Rewritten Chinese title."
+        },
+        "brief": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Optional one-line gloss, at most 40 characters."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Original article or post. Digg items use the original article, not the topic page."
+        },
+        "discussion_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Optional thread: HN item, Reddit post, Digg topic, or X post."
+        },
+        "heat": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional display string for this platform's own metric. Omit for X."
+        },
+        "community": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional community name, such as a subreddit or Digg topic."
+        },
+        "published_at": {
+          "description": "Optional real publication time. Omit when unknown.",
+          "$ref": "#/$defs/offsetDateTime"
         }
       }
     }
