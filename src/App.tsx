@@ -9,7 +9,7 @@ import { resolveDisplay } from './data/editorial'
 import { readIndex, readLastIssue, saveIndex, saveIssue } from './data/issueCache'
 import type { Issue, IssueIndex } from './data/types'
 import { errorMessage, latestIssueId, monthDay } from './format'
-import { routeKey, useHashRoute, type Route } from './route'
+import { issueTabHref, routeKey, useHashRoute, type Route } from './route'
 
 function useOnline(): boolean {
   const [online, setOnline] = useState(() => navigator.onLine)
@@ -151,10 +151,13 @@ export function App({ source }: { source: DataSource }) {
     void loadIndex(false)
   }, [loadIndex])
 
+  const key = routeKey(route)
+
+  // The tab lives on the route but not in the key, so switching 推荐/热榜 does not refetch.
   useEffect(() => {
     if (route.name === 'history') return
     void loadIssue(route, false)
-  }, [loadIssue, route])
+  }, [loadIssue, key])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -180,7 +183,6 @@ export function App({ source }: { source: DataSource }) {
     void loadIssue(route, true)
   }, [loadIndex, loadIssue, route])
 
-  const key = routeKey(route)
   const issueReady = issue !== null && loadedFor === key && route.name !== 'history'
   const showingCache = route.name === 'history' ? indexFromCache : issueFromCache
   const hasContent = route.name === 'history' ? index !== null : issueReady
@@ -198,7 +200,16 @@ export function App({ source }: { source: DataSource }) {
       if (issueReady && issue) {
         const latestId = index ? latestIssueId(index.issues) : null
         const archive = route.name === 'issue' && latestId !== null && latestId !== issue.issue_id
-        body = <IssueView key={issue.issue_id} issue={issue} archive={archive} />
+        body = (
+          <IssueView
+            key={issue.issue_id}
+            issue={issue}
+            archive={archive}
+            tab={route.tab}
+            recommendHref={issueTabHref(route.name, route.name === 'issue' ? route.issueId : undefined, 'recommend')}
+            hotHref={issueTabHref(route.name, route.name === 'issue' ? route.issueId : undefined, 'hot')}
+          />
+        )
       } else if (issueError && loadedFor === key) body = <OfflineStatus onRetry={onRefresh} />
       else body = <p className="loading">正在加载…</p>
       break

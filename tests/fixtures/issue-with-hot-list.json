@@ -55,7 +55,7 @@
           {
             "id": "hot-hn-2",
             "rank": 2,
-            "title": "测试样例：编辑器插件把评审意见收成一张清单",
+            "title": "测试样例：默认密钥改成 ECDSA P-384，全程约 2.5 小时",
             "url": "https://example.com/fixture/hn-review",
             "heat": "146 分 · 38 评论"
           },
@@ -82,7 +82,7 @@
             "brief": "讨论集中在能否复现那份刷写步骤。",
             "url": "https://example.com/fixture/reddit-router",
             "discussion_url": "https://example.com/fixture/reddit-router-thread",
-            "heat": "210 条评论",
+            "heat": "≥1,284 赞 · ≥210 评",
             "community": "r/technology",
             "published_at": "2099-01-14T11:30:00+08:00"
           },
@@ -92,7 +92,7 @@
             "title": "测试样例：摄影论坛在比一张没有后期的夜景",
             "brief": "原帖只是在比一张夜景照片。",
             "url": "https://example.com/fixture/reddit-night",
-            "heat": "88 条评论",
+            "heat": "≥860 赞 · ≥88 评",
             "community": "r/photography",
             "published_at": "2099-01-14T16:00:00+08:00"
           },
@@ -102,7 +102,7 @@
             "title": "测试样例：地方图书馆开始出借无线热点",
             "url": "https://example.com/fixture/reddit-library",
             "discussion_url": "https://example.com/fixture/reddit-library-thread",
-            "heat": "41 条评论",
+            "heat": "≥412 赞 · ≥41 评",
             "community": "r/books"
           }
         ]

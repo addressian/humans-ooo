@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { visibleHotPlatforms } from '../src/data/hotList.ts'
+import { hotTitleParts, visibleHotPlatforms } from '../src/data/hotList.ts'
 import type { HotList } from '../src/data/types.ts'
 
 const hot: HotList = {
@@ -35,4 +35,14 @@ test('visible platforms keep the published order and drop empty groups', () => {
   )
   assert.deepEqual(visibleHotPlatforms(undefined), [])
   assert.deepEqual(visibleHotPlatforms({ ...hot, platforms: [] }), [])
+})
+
+test('latin number tokens in hot titles stay in one piece', () => {
+  assert.deepEqual(hotTitleParts('默认密钥改成 ECDSA P-384，全程约 2.5 小时'), [
+    { text: '默认密钥改成 ECDSA ', keep: false },
+    { text: 'P-384', keep: true },
+    { text: '，全程约 ', keep: false },
+    { text: '2.5', keep: true },
+    { text: ' 小时', keep: false },
+  ])
 })
