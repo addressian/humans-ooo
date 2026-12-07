@@ -35,16 +35,12 @@
               "url": "https://news.ycombinator.com/item?id=50775641"
             },
             {
-              "name": "声明原文",
+              "name": "Anthropic 声明",
               "url": "https://www.anthropic.com/news/joint-statement-cryptography"
             },
             {
-              "name": "HN",
-              "url": "https://news.ycombinator.com/item?id=50772977"
-            },
-            {
-              "name": "提交",
-              "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
+              "name": "OpenAI 声明",
+              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
             },
             {
               "name": "X",
@@ -55,7 +51,7 @@
               "url": "https://www.reddit.com/r/programming/comments/1ydjfb1/"
             }
           ],
-          "published_at": "2026-12-06T00:00:00+08:00"
+          "published_at": "2026-12-05T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-2",
@@ -89,9 +85,17 @@
             {
               "name": "X 转述帖",
               "url": "https://x.com/0xApollo440/status/2129216377344995674"
+            },
+            {
+              "name": "众议院委员会声明",
+              "url": "https://foreignaffairs.house.gov/news/press-releases/chairmen-mast-and-moolenaar-release-complete-transcript-of-jensen-huang-transcribed-interview"
+            },
+            {
+              "name": "Techmeme（The Information）",
+              "url": "https://www.techmeme.com/261205/p1"
             }
           ],
-          "published_at": "2026-12-06T00:00:00+08:00"
+          "published_at": "2026-12-04T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-3",
@@ -115,7 +119,7 @@
               "url": "https://x.com/search?q=%22Wake%20Forest%22"
             }
           ],
-          "published_at": "2026-12-06T00:00:00+08:00"
+          "published_at": "2026-12-05T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-4",
@@ -147,7 +151,7 @@
               "url": "https://x.com/i/trending/2129291987169992950"
             }
           ],
-          "published_at": "2026-12-06T00:00:00+08:00"
+          "published_at": "2026-12-04T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-5",
@@ -199,7 +203,7 @@
               "url": "https://www.talkesport.com/streaming/twitch-ceo-stephen-gillett-donations-fec-records/"
             }
           ],
-          "published_at": "2026-12-06T00:00:00+08:00"
+          "published_at": "2026-12-04T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-7",
@@ -223,7 +227,7 @@
               "url": "https://tornikeo.com/your-attention-costs-100k/"
             }
           ],
-          "published_at": "2026-12-06T00:00:00+08:00"
+          "published_at": "2026-12-05T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-8",
@@ -251,7 +255,7 @@
               "url": "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/"
             }
           ],
-          "published_at": "2026-12-06T00:00:00+08:00"
+          "published_at": "2026-12-02T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-9",
@@ -275,7 +279,7 @@
               "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems"
             }
           ],
-          "published_at": "2026-12-06T00:00:00+08:00"
+          "published_at": "2026-12-05T00:00:00+08:00"
         },
         {
           "id": "2026-12-06-hot-10",
@@ -299,7 +303,7 @@
               "url": "https://calmatters.digitaldemocracy.org/bills/b-29278"
             }
           ],
-          "published_at": "2026-12-06T00:00:00+08:00"
+          "published_at": "2026-09-28T00:00:00+08:00"
         }
       ],
       "note": "入榜要满足两条门槛之一。一是跨平台：至少两个平台都有像样的讨论。二是单平台爆款：HN 300 分或 200 条评论以上，Reddit 5000 赞或 1000 条评论以上，X 单帖 1 万赞以上或进入热门趋势，YouTube 24 小时 50 万播放以上。排序先看跨平台数，再看超过门槛的倍数，X 热门趋势的倍数记为 1。热度是抓取时的实际数字。",
@@ -855,15 +859,15 @@
       "2026-12-06-tech-2": "OpenSSH：默认密钥改成 ECDSA P-384",
       "2026-12-06-tech-3": "给 Git / SSH 开后量子密码时踩的坑",
       "2026-12-06-tech-5": "MI6：呼吁建一条中西 AI「危机热线」",
-      "2026-12-06-tech-6": "Mistral 发布编程 agent「Vibe」，面向大型代码库",
+      "2026-12-06-tech-6": "Mistral 发布「Vibe」：原 Le Chat 与编程 agent 合在一个产品里",
       "2026-12-06-tech-7": "微软 Freehand：只给模型 shell、记忆和用量计量",
       "2026-12-06-tech-8": "MMM-Bench：让 AI 自拟生意并在真实世界比收益",
       "2026-12-06-tech-12": "EFF 提醒：STOP CSAM Act 或随国防授权法案表决，威胁端到端加密",
       "2026-12-06-tech-13": "二手 5G 路由器自带陌生人的 Tailscale 后门",
-      "2026-12-06-tech-14": "G.SKILL 官网据报被黑，软件下载被植入恶意程序（未核实）",
+      "2026-12-06-tech-14": "G.SKILL 官网软件下载链接据报被改向恶意程序",
       "2026-12-06-tech-15": "用剪贴板把免费聊天机器人接成 VS Code「编程 agent」",
       "2026-12-06-tech-16": "LessWrong：Anthropic 未达到其宣称的理想（旧文）",
-      "2026-12-06-tech-17": "Paradox 一款 30 美元 DLC 被指 AI 撰写且未审校",
+      "2026-12-06-tech-17": "Paradox 总监承认《十字军之王 3》DLC 部分文案用了 AI 且未经第二人审校",
       "2026-12-06-tech-18": "GitHub issue：希望 MoE 专家权重可从 SSD 流式加载",
       "2026-12-06-antigravity-1": "Antigravity 周活到 500 万，全员额度再重置一次",
       "2026-12-06-antigravity-2": "官方：优先做移动端 App，希望很快发布",
@@ -871,25 +875,26 @@
       "2026-12-06-antigravity-4": "Antigravity CLI：Windows 上 exebox 回归，GUI 拉不起"
     },
     "summaries": {
-      "2026-12-06-hot-1": "Anthropic 与 OpenAI 联合声明：测试未发布模型时发现现行密码学弱点。非对公众的即时威胁，也不影响 NIST 后量子标准。两家已报告美国政府，并将自身系统迁移提前到 2027 上半年；宜排进升级清单。",
+      "2026-12-06-hot-1": "两家称，测试未发布模型时分别发现保护互联网的部分密码学在底层数学上存在弱点，且一直存在。声明说这不是对公众的即时威胁，也不影响 NIST 后量子标准。两家已报告美国政府，并将自身系统迁移提前到 2027 上半年。",
       "2026-12-06-hot-10": "加州 AB 1609 已于 2026-09-28 签署。内容包括：不得把客服机器人说成真人；营业时间内必须能联系到真人；收到请求后尽量在 15 分钟内接通，或预约回电；限制电话等待时长；由公诉机关执法。",
       "2026-12-06-hot-9": "Google Play Integrity 把 GrapheneOS 等替代系统挡在门外。若应用要求 MEETS_DEVICE_INTEGRITY 或 MEETS_STRONG_INTEGRITY，只能在 Google 认证系统上运行。条目举了大众汽车 App 和欧盟数字身份钱包的例子。",
       "2026-12-06-tech-3": "一位开发者记下了给 Git 和 SSH 切换到后量子算法时踩的坑。原文页面要 JavaScript 才能打开，未能读到正文，这里只列标题和热度。同一天另一篇《Yes, P-256 is probably cooked》也在讨论。",
-      "2026-12-06-tech-14": "r/pcgaming 帖子称，内存厂商 G.SKILL 的网站被入侵，软件下载里被塞进了恶意程序。仅见社区帖标题，厂商公告未能核实。",
-      "2026-12-06-tech-17": "帖子称 Paradox 一款 30 美元 DLC 由 AI 撰写且未经审校。「AI 撰写、未经审校」是发帖人说法，本期未能核实。",
+      "2026-12-06-tech-14": "r/pcgaming 等帖指出，内存厂商 G.SKILL 官网的软件下载被换成恶意安装包。BleepingComputer、CyberInsider 等随后核对，确认 Trident Z 灯光软件和 Ripjaws KM570 键盘软件的下载链接被改到外部域名，安装包带后门。截至这些报道发出时，厂商尚未发表公开说明，相关下载页的安装包后来被撤下。",
+      "2026-12-06-tech-17": "玩家指 Paradox《十字军之王 3》售价约 30 美元的 DLC《Silk & Silver》部分文案像是 AI 写的。游戏总监 Alexander Oltner 已在官方论坛承认，他撰写的少量事件用了 AI 做构思和措辞，且因总监签字即算审过，这些内容没有经过其他人的第二轮审校。工作室表示将重写相关事件。以上据 12-05 的 PC Gamer 等报道。",
       "2026-12-06-tech-5": "据 Bloomberg（经 Techmeme 收录），英国军情六处负责人呼吁西方与中国之间建立 AI 危机热线，并说世界应为「前所未有的危险」做准备。仅见标题摘要，未能核对原文。",
       "2026-12-06-tech-8": "这个基准让各个 AI 自己提出商业点子、实际开店竞争利润。页面上展示的示例店铺大多只有个位数销量，而且处于亏损。",
-      "2026-12-06-tech-6": "Mistral 产品页显示，Vibe 由 Le Chat 改名而来，定位是面向长周期任务、能接入团队知识和工具的 AI agent，面向大型代码库。",
+      "2026-12-06-tech-6": "Mistral 产品页显示，Vibe 是把原来的聊天助手 Le Chat（现称 Vibe for work）和编程 agent（Vibe for code）放在同一个产品里，定位包括长周期任务、接入团队知识和工具；编程侧的口号是面向大型代码库。",
       "2026-12-06-tech-15": "作者把 agent 的循环拆开：框架给提示词加上下文，模型输出结构化指令，框架执行后把结果回传。他的扩展用剪贴板在免费网页聊天机器人和本地之间来回传，省掉 API 费用。",
       "2026-12-06-tech-16": "这是 LessWrong 上 11-19 的文章，作者认为 Anthropic 的做法和领导层自己表达的世界观对不上，并批评其公关「圆滑」。12-05 在 HN 重新冒头。",
       "2026-12-06-antigravity-1": "负责人 Varun Mohan 发帖说 Antigravity 增长很快，周活跃用户刚到 500 万，正在给所有人重置 Gemini 额度。X 新闻随后把它和 Gemini 4 Neon 的用量放在一起报道。12-02 写过的是上一次额度重置，这次是新的一次。",
-      "2026-12-06-antigravity-3": "@antigravity 发帖「Winter theme unlocked」。12-04 简报写过用户看到的飘雪效果，这次是官号正式发布。用户 @shengzheyao 补充说，CLI 里在 /config → Seasonal Theme 打开（二手说法）。"
+      "2026-12-06-antigravity-3": "@antigravity 发帖「Winter theme unlocked」。12-04 简报写过用户看到的飘雪效果，这次是官号正式发布。用户 @shengzheyao 补充说，CLI 里在 /config → Seasonal Theme 打开（二手说法）。",
+      "2026-12-06-hot-2": "众议院两个委员会 12-04 公布了 12-01 对黄仁勋的闭门问询记录，并称他说了 138 次「I do not recall」、122 次「I don't know」。据 The Information 等媒体对记录的报道，黄仁勋说特朗普起初要求 H200 对华销售分成 50%，他提议 15%，双方最后定在 25%。",
+      "2026-12-06-tech-2": "OpenBSD 上游提交把 ssh-keygen 的默认密钥类型改成 ECDSA NISTP384，随后另有提交加入了 ML-DSA-87 与 ECDSA-P384 的复合签名支持。HN 上有人分享了升级时的做法：先备份旧密钥，在最老的服务器上逐台测试，新密钥追加进 authorized_keys 而不是直接删掉旧的。"
     },
     "notes": {
-      "2026-12-06-hot-9": "做 Android 应用的注意：如果要求较高的 Play Integrity 等级，GrapheneOS 等系统上的用户可能打不开。这两个高等级只在 Android 13 及以上提供。",
+      "2026-12-06-hot-9": "这两个较高的完整性等级只在 Android 13 及以上提供。",
       "2026-12-06-hot-2": "热度高，偏政商八卦，与工程排期关系弱。",
-      "2026-12-06-tech-15": "这种接法可能违反各家聊天服务的条款；原文标题也自称是在 exploiting。",
-      "2026-12-06-antigravity-4": "Antigravity 发版后的回归：Windows 上用新版 CLI 可能拉不起图形界面程序。"
+      "2026-12-06-tech-15": "这种接法可能违反各家聊天服务的条款；原文标题也自称是在 exploiting。"
     },
     "tags": {
       "2026-12-06-hot-1": "密码学",
@@ -903,12 +908,51 @@
       "2026-12-06-tech-15": "实践",
       "2026-12-06-tech-7": "工具",
       "2026-12-06-tech-6": "厂商",
-      "2026-12-06-tech-17": "未核实",
+      "2026-12-06-tech-17": "厂商",
       "2026-12-06-hot-7": "平台",
       "2026-12-06-hot-8": "舆论",
-      "2026-12-06-antigravity-1": "本办",
+      "2026-12-06-antigravity-1": "官方",
       "2026-12-06-antigravity-4": "产品"
     },
+    "briefs": {
+      "2026-12-06-hot-1": "联合声明称，测试未发布模型时发现了现行密码学弱点。",
+      "2026-12-06-hot-2": "报道称，黄仁勋在问询记录中说对华芯片分成从 50% 谈到 25%。",
+      "2026-12-06-hot-3": "维克森林 34 比 31 击败迈阿密，夺得 ACC 冠军。",
+      "2026-12-06-hot-4": "布鲁克林一名华裔厨师地铁遇袭后于 12 月 4 日身亡。",
+      "2026-12-06-hot-5": "一名网友发帖称小时候没打疫苗，成年后自己补种。",
+      "2026-12-06-hot-6": "报道称 Twitch 候任 CEO 向 MAGA 阵营捐款逾 16 万美元。",
+      "2026-12-06-hot-7": "有文章称机构可出价 10 万至 20 万美元在 X 上买「自然爆款」。",
+      "2026-12-06-hot-8": "新泽西居民起诉微软等公司，称数据中心昼夜噪音扰民。",
+      "2026-12-06-hot-9": "要求较高完整性等级的应用，在 GrapheneOS 等系统上可能无法运行。",
+      "2026-12-06-hot-10": "加州已立法，要求大公司须能把客服转接给真人。",
+      "2026-12-06-tech-2": "OpenSSH 已将默认密钥类型改成 ECDSA P-384。",
+      "2026-12-06-tech-3": "有开发者记录了给 Git 和 SSH 启用后量子密码时踩的坑。",
+      "2026-12-06-tech-5": "英军情六处负责人呼吁在中西之间建立 AI 危机热线。",
+      "2026-12-06-tech-6": "Mistral 把原聊天产品 Le Chat 与编程 agent 合并为「Vibe」。",
+      "2026-12-06-tech-7": "微软研究院发布 Freehand：只给模型 shell、记忆和计量。",
+      "2026-12-06-tech-8": "新基准让各家 AI 自拟生意，在真实世界比拼收益。",
+      "2026-12-06-tech-12": "EFF 称一项法案或随国防授权案表决，将威胁端到端加密。",
+      "2026-12-06-tech-13": "有用户称二手 5G 路由器里自带陌生人的 Tailscale 后门。",
+      "2026-12-06-tech-14": "多家安全媒体确认，G.SKILL 官网部分下载链接被改到恶意域名。",
+      "2026-12-06-tech-15": "有开发者用剪贴板把免费聊天机器人接成编程 agent。",
+      "2026-12-06-tech-16": "一篇旧文批评 Anthropic 未达到其宣称的理想，再上 HN。",
+      "2026-12-06-tech-17": "总监承认最新 DLC 部分事件由 AI 辅助撰写，且跳过了常规审校。",
+      "2026-12-06-tech-18": "有人提议让 MoE 模型的专家权重可从 SSD 流式加载。",
+      "2026-12-06-antigravity-1": "Antigravity 称周活到 500 万，并再次重置全员额度。",
+      "2026-12-06-antigravity-2": "官方称正优先开发移动端 App，希望很快发布。",
+      "2026-12-06-antigravity-3": "官号宣布冬季主题上线，可在 CLI 的配置里打开。",
+      "2026-12-06-antigravity-4": "有用户称 Windows 上新版 CLI 无法拉起图形界面程序。"
+    },
+    "scores": {},
+    "hidden": [
+      "2026-12-06-tech-1",
+      "2026-12-06-tech-4",
+      "2026-12-06-tech-9",
+      "2026-12-06-tech-10",
+      "2026-12-06-tech-11",
+      "2026-12-06-tech-5",
+      "2026-12-06-tech-3"
+    ],
     "flags": {
       "2026-12-06-hot-1": {
         "ai_capability": true
@@ -922,44 +966,6 @@
     },
     "observation": "碳基生物今天在 HN 上争论现行密码学还能否守住，争了 639 楼。",
     "coverage_short": "时间窗：热榜近 24 小时（北京时间 12-05 09:00 至 12-06 09:00）；科技与厂商动态近 30 天。主要来自英文社区（HN、Reddit、X 等），并会主动核对各家模型厂商的官方动态；微博、知乎等中文平台未覆盖。部分事实未能核对的，文中已标明。",
-    "limits_short": "Reddit 本机直连受限，赞数可能和实时有出入；YouTube 字幕与评论多取不到；TikTok / Instagram / arXiv 未覆盖。热榜基本看不到中文平台。",
-    "scores": {},
-    "hidden": [
-      "2026-12-06-tech-1",
-      "2026-12-06-tech-4",
-      "2026-12-06-tech-9",
-      "2026-12-06-tech-10",
-      "2026-12-06-tech-11",
-      "2026-12-06-tech-5"
-    ],
-    "briefs": {
-      "2026-12-06-hot-1": "联合声明称，测试未发布模型时发现了现行密码学弱点。",
-      "2026-12-06-hot-2": "问询记录称，对华芯片分成从开价五成谈到两成五。",
-      "2026-12-06-hot-3": "维克森林 34 比 31 击败迈阿密，夺得 ACC 冠军。",
-      "2026-12-06-hot-4": "布鲁克林一名华裔厨师地铁遇袭后于 12 月 4 日身亡。",
-      "2026-12-06-hot-5": "一名网友发帖称小时候没打疫苗，成年后自己补种。",
-      "2026-12-06-hot-6": "报道称 Twitch 候任 CEO 向 MAGA 阵营捐款逾 16 万美元。",
-      "2026-12-06-hot-7": "有文章称机构可出价 10 万至 20 万美元在 X 上买「自然爆款」。",
-      "2026-12-06-hot-8": "新泽西居民起诉微软等公司，称数据中心昼夜噪音扰民。",
-      "2026-12-06-hot-9": "Play Integrity 把 GrapheneOS 等替代系统挡在门外。",
-      "2026-12-06-hot-10": "加州已立法，要求大公司须能把客服转接给真人。",
-      "2026-12-06-tech-2": "OpenSSH 已将默认密钥类型改成 ECDSA P-384。",
-      "2026-12-06-tech-3": "有开发者记录了给 Git 和 SSH 启用后量子密码时踩的坑。",
-      "2026-12-06-tech-5": "英军情六处负责人呼吁在中西之间建立 AI 危机热线。",
-      "2026-12-06-tech-6": "Mistral 发布面向大型代码库的编程 agent「Vibe」。",
-      "2026-12-06-tech-7": "微软研究院发布 Freehand：只给模型 shell、记忆和计量。",
-      "2026-12-06-tech-8": "新基准让各家 AI 自拟生意，在真实世界比拼收益。",
-      "2026-12-06-tech-12": "EFF 称一项法案或随国防授权案表决，将威胁端到端加密。",
-      "2026-12-06-tech-13": "有用户称二手 5G 路由器里自带陌生人的 Tailscale 后门。",
-      "2026-12-06-tech-14": "有帖称 G.SKILL 官网被黑，软件下载被植入恶意程序。",
-      "2026-12-06-tech-15": "有开发者用剪贴板把免费聊天机器人接成编程 agent。",
-      "2026-12-06-tech-16": "一篇旧文批评 Anthropic 未达到其宣称的理想，再上 HN。",
-      "2026-12-06-tech-17": "有帖称 Paradox 一款付费 DLC 由 AI 撰写且未经审校。",
-      "2026-12-06-tech-18": "有人提议让 MoE 模型的专家权重可从 SSD 流式加载。",
-      "2026-12-06-antigravity-1": "Antigravity 称周活到 500 万，并再次重置全员额度。",
-      "2026-12-06-antigravity-2": "官方称正优先开发移动端 App，希望很快发布。",
-      "2026-12-06-antigravity-3": "官号宣布冬季主题上线，可在 CLI 的配置里打开。",
-      "2026-12-06-antigravity-4": "有用户称 Windows 上新版 CLI 无法拉起图形界面程序。"
-    }
+    "limits_short": "Reddit 本机直连受限，赞数可能和实时有出入；YouTube 字幕与评论多取不到；TikTok / Instagram / arXiv 未覆盖。热榜基本看不到中文平台。"
   }
 }
