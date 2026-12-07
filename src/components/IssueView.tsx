@@ -2,7 +2,7 @@ import { useMemo, type KeyboardEvent } from 'react'
 import { resolveDisplay, summaryParagraphs, type DisplayItem } from '../data/editorial'
 import { visibleHotPlatforms } from '../data/hotList'
 import type { Issue } from '../data/types'
-import { monthDay, monthDayFromIso } from '../format'
+import { monthDayFromIso } from '../format'
 import { nextIssueTab, type IssueTab } from '../route'
 import { HotList } from './HotList'
 import { jumpTo } from './jumpTo'
@@ -139,10 +139,7 @@ export function IssueView({
           正在查看往期。<a href="#/">回到最新</a>
         </p>
       )}
-      <header className="mast">
-        <h1>{monthDay(issue.issue_id)}</h1>
-        {showHot && <IssueTabs tab={tab} recommendHref={recommendHref} hotHref={hotHref} />}
-      </header>
+      {showHot && <IssueTabs tab={tab} recommendHref={recommendHref} hotHref={hotHref} />}
       {hotTab ? (
         <div className="tab-panel" role="tabpanel" id="panel-hot" aria-labelledby="tab-hot">
           <HotList platforms={hotPlatforms} windowHours={windowHours} />

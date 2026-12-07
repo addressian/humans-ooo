@@ -59,6 +59,7 @@ test('recommend tab is the daily brief and does not link to the hot list', () =>
   assert.match(html, /href="#hot"/)
   assert.match(html, /id="panel-recommend"/)
   assert.equal(html.includes('id="panel-hot"'), false)
+  assert.equal(html.includes('<h1'), false)
   assert.equal(html.includes('→'), false)
   assert.equal(html.includes('24 小时热榜'), false)
   assert.match(html, /id="item-fixture-tech-1"/)

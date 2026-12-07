@@ -230,7 +230,12 @@ export function App({ source }: { source: DataSource }) {
       <a className="skip" href="#content">
         跳到正文
       </a>
-      <Header mode={route.name === 'history' ? 'history' : 'issue'} survival={survival} observation={observation} />
+      <Header
+        mode={route.name === 'history' ? 'history' : 'issue'}
+        survival={survival}
+        observation={observation}
+        issueId={issueReady && issue ? issue.issue_id : null}
+      />
       <PullToRefresh onRefresh={onRefresh} refreshing={refreshing} online={online}>
         <main id="content" aria-busy={refreshing}>
           {hasContent && offlineCopy && (

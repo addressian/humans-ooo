@@ -90,6 +90,29 @@ function dayDiff(later: string, earlier: string): number {
   return Math.round((Date.parse(`${later}T00:00:00Z`) - Date.parse(`${earlier}T00:00:00Z`)) / 864e5)
 }
 
+const CHINESE_MONTHS = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'] as const
+
+export interface HeaderDate {
+  day: string
+  month: string
+  label: string
+}
+
+/** Day number and Chinese month for the app bar. `label` is the full date for assistive tech. */
+export function headerDate(issueId: string): HeaderDate | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(issueId)
+  if (!match?.[1] || !match[2] || !match[3]) return null
+  const monthIndex = Number(match[2]) - 1
+  const day = Number(match[3])
+  const month = CHINESE_MONTHS[monthIndex]
+  if (!month || day < 1 || day > 31) return null
+  return {
+    day: String(day),
+    month,
+    label: `${match[1]}年${monthIndex + 1}月${day}日`,
+  }
+}
+
 export function monthDay(issueId: string): string {
   const [, month, day] = issueId.split('-')
   if (!month || !day) return issueId

@@ -12,7 +12,7 @@
   --link: #0a5aab;
   --top: #f0e8db;
   --max: 40rem;
-  --sticky-top: 52px;
+  --sticky-top: 64px;
   --font: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
     "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
 }
@@ -104,29 +104,68 @@ button { font: inherit; color: inherit; }
 }
 
 .brand {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
   min-height: 44px;
-  min-width: 44px;
-  padding: 0 4px;
+  padding: 0;
   color: var(--fg);
-  font-weight: 750;
+  font-weight: 400;
   font-size: 16px;
   text-decoration: none;
 }
 
 .brand:hover { text-decoration: none; color: var(--fg); }
 
-.brand-mark {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  background: var(--brand);
+.brand-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-height: 36px;
   flex: none;
+  line-height: 1;
+  text-align: center;
 }
 
-.nav { display: flex; gap: 2px; align-items: center; }
+.brand-day {
+  font-size: 23px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--fg);
+}
+
+.brand-month {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--muted);
+}
+
+.brand-rule {
+  width: 1px;
+  height: 28px;
+  flex: none;
+  background: var(--line);
+}
+
+.brand-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nav { display: flex; gap: 2px; align-items: center; flex: none; }
 
 .nav a, .nav button {
   display: inline-flex;
@@ -211,20 +250,10 @@ main {
   line-height: 1.6;
 }
 
-.mast { margin: 4px 0 22px; }
-
-.mast h1 {
-  margin: 0;
-  font-size: 28px;
-  line-height: 1.25;
-  font-weight: 800;
-  letter-spacing: 0;
-}
-
 .tabs {
   display: flex;
   gap: 8px;
-  margin-top: 14px;
+  margin: 2px 0 18px;
 }
 
 .tabs a {
@@ -524,7 +553,6 @@ main {
 @media (min-width: 900px) {
   html, body { font-size: 17px; }
   main { padding-top: 28px; }
-  .mast h1 { font-size: 36px; }
   .story { padding-top: 40px; }
   .story h2 { font-size: 1.5rem; }
   .story .body { font-size: 1.0625rem; }
