@@ -224,6 +224,12 @@ export function App({ source }: { source: DataSource }) {
   const menu = menuIssue ? resolveDisplay(menuIssue) : null
   const survival = menu ? survivalLabel(menu.flags) : ''
   const observation = menu?.observation ?? ''
+  const shownIssueId = route.name === 'issue' ? route.issueId : issue?.issue_id
+  const latestId = index ? latestIssueId(index.issues) : null
+  const titleHref =
+    !shownIssueId || route.name === 'latest' || (latestId !== null && latestId === shownIssueId)
+      ? '#/'
+      : `#/issues/${shownIssueId}`
 
   return (
     <>
@@ -234,7 +240,8 @@ export function App({ source }: { source: DataSource }) {
         mode={route.name === 'history' ? 'history' : 'issue'}
         survival={survival}
         observation={observation}
-        issueId={issueReady && issue ? issue.issue_id : null}
+        issueId={issue?.issue_id ?? null}
+        titleHref={titleHref}
       />
       <PullToRefresh onRefresh={onRefresh} refreshing={refreshing} online={online}>
         <main id="content" aria-busy={refreshing}>
