@@ -75,9 +75,24 @@ if (worker) {
   if (!worker.includes('renleituixiuban-data')) fail('service worker 没有数据缓存 renleituixiuban-data');
   if (!/NetworkFirst|networkFirst/.test(worker)) fail('service worker 没有 NetworkFirst 数据策略');
   if (!/precacheAndRoute|precache/.test(worker)) fail('service worker 没有预缓存应用资源');
+  if (!worker.includes('skipWaiting')) fail('service worker 没有 skipWaiting');
+  if (!worker.includes('clientsClaim')) fail('service worker 没有 clientsClaim');
+  if (!worker.includes('cleanupOutdatedCaches')) fail('service worker 没有 cleanupOutdatedCaches');
+  if (!/networkTimeoutSeconds:\s*3\b/.test(worker)) fail('数据 JSON 的网络超时不是 3 秒');
+  if (!worker.includes('sw-reload.js')) fail('service worker 没有在更新后刷新已打开的页面');
+  if (!existsSync(join(dist, 'sw-reload.js'))) fail('缺少 sw-reload.js');
   if (worker.includes('data/latest.json') || worker.includes('data/issues/')) {
     fail('数据 JSON 被打进了预缓存，刷新看不到新的一期');
   }
+}
+
+const scriptMatch = html.match(/\/assets\/(index-[^"]+\.js)/);
+if (!scriptMatch) fail('index.html 没有应用脚本');
+else {
+  const appJs = read(`assets/${scriptMatch[1]}`);
+  if (appJs && !appJs.includes('updateViaCache')) fail('应用没有用 updateViaCache 注册 service worker');
+  if (appJs && !appJs.includes('visibilitychange')) fail('应用没有在回到前台时检查 service worker 更新');
+  if (appJs && !appJs.includes('controllerchange')) fail('应用没有在新 service worker 接管时刷新');
 }
 
 const banned = `${html}\n${manifestText}\n${worker}`;

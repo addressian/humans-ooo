@@ -7,6 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const dataRoot = resolve(root, 'data')
+const DATA_NETWORK_TIMEOUT_SECONDS = 3
 
 function issueDataPlugin(): Plugin {
   return {
@@ -128,6 +129,9 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // The page registers the worker so it can check for updates on launch and
+      // when the app returns to the foreground, then reload once.
+      injectRegister: false,
       includeAssets: [
         'icons/icon-192.png',
         'icons/icon-512.png',
@@ -181,6 +185,8 @@ export default defineConfig({
         navigateFallback: null,
         skipWaiting: true,
         clientsClaim: true,
+        cleanupOutdatedCaches: true,
+        importScripts: ['sw-reload.js'],
         sourcemap: false,
         runtimeCaching: [
           {
@@ -188,7 +194,10 @@ export default defineConfig({
             handler: 'NetworkFirst',
             options: {
               cacheName: 'renleituixiuban-data',
-              networkTimeoutSeconds: 4,
+              networkTimeoutSeconds: DATA_NETWORK_TIMEOUT_SECONDS,
+              fetchOptions: {
+                cache: 'reload',
+              },
               expiration: {
                 maxEntries: 32,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
