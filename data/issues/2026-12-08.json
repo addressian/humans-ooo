@@ -1,0 +1,620 @@
+{
+  "schema_version": 2,
+  "issue_id": "2026-12-08",
+  "generated_at": "2026-12-08T09:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "title": "每日科技动态",
+  "lead": "近 1 天共 23 条。英伟达继续是焦点：Mellanox 收购时的保密条款被曝光，法务总顾问证词与黄仁勋说法不一，董事会还被投资者起诉。AI 安全和放缓的声音变多：OpenAI 首席科学家提出「停止点」，Amodei 表态支持全球可核查暂停，MiniMax 限制 M4 的密码分析能力。安全方面有 TeamViewer 的 10 分漏洞、HashiCorp CI 入侵，以及 hex.pm 被研究员的 AI agent 误攻击的复盘。实践者帖子集中在 agent 权限和沙箱、让 Claude Code 修 Kubernetes 故障、处理 LLM 的畸形输出。",
+  "coverage": "检索日期：2026-12-08 09:00 前后（Asia/Shanghai）。「科技动态」覆盖近 1 天（引擎按 UTC 日期取 2026-12-07 至 2026-12-08）。条目全部来自 last30days 引擎：科技组和 AI 组各跑一次（--days 1），按两组引擎页脚合计：Hacker News 45、X 48、Reddit 37、dev.to 24、GitHub 15、Techmeme 8、YouTube 3、Polymarket 1（两组之间没有做跨组去重）。X 来自内置 X 连接器的检索结果（近 24 小时），作为引擎输入。每条都对应原始输出里一个有分数的条目，并挂其原链接；事实另用原文页面核对。前几天简报写过、没有新进展的事不再重复。",
+  "limitations": "Reddit：本机直连被 403，引擎走免费的 arctic-shift 通道，赞数为「score pending」，Reddit 热度只列评论数；Reddit 帖子页面本机读不到，只有原文链接能读到的 Reddit 条目才收录。GitHub：AI 组检索到 15 条（多为自动日报类 issue，未收录）；科技组 0 条。Techmeme：科技组 0 条，AI 组 8 条，多为 FT、WSJ、Bloomberg、NYT 标题。YouTube：只拿到少量视频元数据。Polymarket 只有 1 个相关市场。TikTok 和 Instagram 需要付费密钥，未覆盖；按计划排除了 arXiv。引擎没有可用的网页搜索后端（Web 0）。X 连接器检索中途遇到一次限流，AI 组的热门补充检索只取了 5 个时间段。Bloomberg 原文本期没有读到，相关条目以公开信原文为准。来源基本是英文社区，微博、知乎等中文平台未覆盖。",
+  "window": {
+    "start": "2026-12-07T00:00:00+08:00",
+    "end": "2026-12-08T09:00:00+08:00",
+    "label": "2026-12-07 至 2026-12-08（Asia/Shanghai）"
+  },
+  "sections": [
+    {
+      "id": "tech",
+      "title": "科技动态",
+      "items": [
+        {
+          "id": "2026-12-08-tech-1",
+          "rank": 1,
+          "title": "英伟达收购 Mellanox 时与中国监管的保密条款曝光，被指帮助中国 AI 实验室（12-07）",
+          "summary": "据 CBS News 调查，英伟达 2020 年以 69 亿美元收购以色列网络设备公司 Mellanox 时，为通过中国市场监管总局审批签下 7 项条件，其中 2 项一直保密；据国会议员发布的证词摘要，英伟达法务总顾问 Tim Teter 上周作证时承认了这份协议，其中一项是承诺「不把关键技术转移到美国」。CBS 援引专家称，这让中国公司能用 Mellanox 的高速互联把性能受限的芯片连成更强的集群。TechCrunch 12-07 跟进指出，DeepSeek 的 V3 技术报告写到用每节点 8 块 400G InfiniBand 网卡弥补 H800 的带宽不足。英伟达没有回应两家媒体的置评请求，并否认损害美国国家安全的指控。",
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "HN 11 分",
+            "score": 11
+          },
+          "sources": [
+            {
+              "name": "TechCrunch（HN）",
+              "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/"
+            },
+            {
+              "name": "CBS News（HN · 7 条评论）",
+              "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-2",
+          "rank": 2,
+          "title": "「AI 循环融资」交互图：标出英伟达、云厂商与 AI 实验室之间的资金往返（12-08）",
+          "summary": "网站 ai-circular-economy.com 把芯片厂、云厂商和 AI 实验室之间的股权投资、算力采购、合作和并购画成一张带箭头的资金流向图，每笔交易附来源，并按历史泡沫的六项特征给当前情况打分。该站称：Anthropic 11 月 IPO 后，七家芯片和云公司按发行价追加买入 260 亿美元股份，多为其算力供应商；英伟达为其他公司最多担保 1180 亿美元债务。网站自己注明，许多大额数字只是意向书，评分不是预测。",
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "HN 37 分",
+            "score": 37
+          },
+          "sources": [
+            {
+              "name": "ai-circular-economy.com（HN · 43 条评论）",
+              "url": "https://ai-circular-economy.com/"
+            }
+          ],
+          "published_at": "2026-12-08T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-3",
+          "rank": 3,
+          "title": "Vitalik：从 AI 发现的「低于 n log n 乘法」看 AI 数学是什么样（12-07）",
+          "summary": "Vitalik Buterin 12-07 发文，逐步拆解 AI 近期发现的低于 n log n 的整数乘法算法，借此讨论 AI 数学的特点。他把算法设计比作用几百种乐高积木拼搭：人类一次只能记住 5 到 9 个部件，AI 能同时处理成千上万个，因此能拼出复杂得多的构造，但部件越多，常数开销越大，很多成果只在理论上更快。他预测现有密码算法大多不会被彻底攻破，但不少会在当前参数下被攻破，需要大幅加大参数，并认为 AI 带来的进步会是加速但连续的。",
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "HN 236 分",
+            "score": 236
+          },
+          "sources": [
+            {
+              "name": "vitalik.eth.limo（HN · 96 条评论）",
+              "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-4",
+          "rank": 4,
+          "title": "Ask HN：「会用 AI」到底算不算一项技能（12-07）",
+          "summary": "发帖人说，公司内部分享 AI 工作流后，他越来越觉得「AI 技能」并不存在：产出质量几乎完全取决于使用者的领域知识和模型本身，各种 wiki、图数据库、技能文件对最终结果影响不大。高赞回复里，一位圣公会牧师讲了自己完全不懂技术、用十天时间借助 AI 做弥撒经书网站的经历；也有人认为 AI 技能主要是用得够多、知道什么能做，并且每一代模型都在奖励更大的野心。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "HN 142 分",
+            "score": 142
+          },
+          "sources": [
+            {
+              "name": "Hacker News（ · 137 条评论）",
+              "url": "https://news.ycombinator.com/item?id=50796504"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-5",
+          "rank": 5,
+          "title": "OpenAI 首席科学家 Pachocki：AI 行业需要设定「停止点」（12-07）",
+          "summary": "MIT Technology Review 12-07 刊出对 OpenAI 首席科学家 Jakub Pachocki 的专访。他说最担心的是 AI 军备竞赛，单个公司放慢只会把未来交给不放慢的人，因此需要业界和国际层面的协调，「我们必须设定一个停止点」，即限制未来模型能达到的能力。他提出用各实验室内部追踪的困惑度（perplexity）作为比较进展、执行放缓承诺的尺度，并认为借助递归自我改进，深度学习本身可能在几个月内出现大的跃进。",
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "r/singularity 147 条评论",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "r/singularity 147 条评论",
+              "url": "https://www.reddit.com/r/singularity/comments/1yfagcg/openai_chief_scientist_jakub_pachocki_ai_helping/"
+            },
+            {
+              "name": "MIT Technology Review 原文",
+              "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-6",
+          "rank": 6,
+          "title": "Amodei：不应单方面暂停，但支持包括中国在内、可核查的全球暂停（12-07）",
+          "summary": "Anthropic CEO Dario Amodei 12-07 在 X 上回复 Scott Alexander（@slatestarcodex），重申他在两封「pacing」公开信中的立场：Anthropic 不应单方面暂停，美国 AI 行业也不应单方面暂停；但如果有真正全球性、可核查、包括中国在内的暂停，「那就去做」。HN 上这条以「Amodei 收回 AI 节奏主张」为题被讨论。",
+          "tags": [
+            "厂商"
+          ],
+          "heat": {
+            "label": "HN 17 分",
+            "score": 17
+          },
+          "sources": [
+            {
+              "name": "Dario Amodei 的 X 帖（HN · 11 条评论）",
+              "url": "https://twitter.com/DarioAmodei/status/2129780817027379486"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-7",
+          "rank": 7,
+          "title": "纽约市公立学校关闭 Google 搜索里的 AI 功能（12-03 宣布）",
+          "summary": "据 Chalkbeat 报道（The City Reporter 12-07 转载），纽约市教育总监 Kamar Samuels 12-03（周四）宣布，全美最大学区已在校内设备上关闭 Google 搜索的 AI 功能，并在考虑替代搜索引擎，但没有给出时间表。起因是 Google 拒绝从学生使用的搜索工具中移除 AI，并表示若学校禁止 AI 工具，明年将收回学校使用 Google 搜索的权限。Google 发言人称，搜索加 Gemini 工具需要学校开通，但没有不带 AI 的搜索选项；市教育局没有说明具体怎么关掉的。",
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "HN 111 分",
+            "score": 111
+          },
+          "sources": [
+            {
+              "name": "The City Reporter / Chalkbeat（HN · 73 条评论）",
+              "url": "https://www.thecityreporter.nyc/2026/12/07/google-classroom-public-schools-mamdani-kamar-samuels-technology/"
+            }
+          ],
+          "published_at": "2026-12-03T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-8",
+          "rank": 8,
+          "title": "英伟达、OpenAI、微软、Notion 联合发起「可互通上下文」公开信（12-07）",
+          "summary": "interoperable-context.org 12-07 发布公开信，页面列出的合作方为 Microsoft、NVIDIA、Notion 和 OpenAI。信中主张让用户的知识库、插件、技能、指令和文档能在不同 agent 之间通用，换工具时不丢失积累的上下文；同时写明对话历史、记忆和个性化等内部状态可以留在平台内。几家公司承诺扩大对 MCP、AGENTS.md、Agent Skills、Agent Plugins 等现有标准的支持，没有标准的地方共同制定，并开放工作组申请。",
+          "tags": [
+            "厂商"
+          ],
+          "heat": {
+            "label": "HN 14 分",
+            "score": 14
+          },
+          "sources": [
+            {
+              "name": "公开信原文（HN · 3 条评论）",
+              "url": "https://interoperable-context.org/letter"
+            },
+            {
+              "name": "Bloomberg（HN）",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-openai-microsoft-unite-to-make-ai-agents-more-useful"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-9",
+          "rank": 9,
+          "title": "MiniMax 限制 M4 部分密码分析能力并推迟开源（12-07）",
+          "summary": "据《南华早报》，MiniMax 新任 AI 安全负责人 Atum Li 表示，公司已开始限制最新模型 M4 某些能力的访问，并推迟开源权重，原因是担心 AI 可能攻破支撑全球网络的加密体系。MiniMax 上周称 M4 在密码学上取得突破，报道副标题称该模型攻破了此前提交给美国 NIST 的若干算法；高级密码分析能力将只开放给合格的研究人员和机构。",
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "《南华早报》（经 Techmeme）",
+              "url": "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-10",
+          "rank": 10,
+          "title": "Ask HN：有什么是不会被 AI 吃掉的（12-07）",
+          "summary": "发帖人说编程、数学、似乎很快还有生物学都在被 AI 拿下，问哪些领域 AI 碰不到。回复里有人举国际象棋和体育、演奏等「人本身的表现就是意义」的领域，以及需要人际技能的销售；也有人认为 AI 会无处不在，价值最终会集中到算力、能源和专有数据上。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "HN 4 分",
+            "score": 4
+          },
+          "sources": [
+            {
+              "name": "Hacker News（ · 11 条评论）",
+              "url": "https://news.ycombinator.com/item?id=50799316"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-11",
+          "rank": 11,
+          "title": "Show HN：agent-keyring，生产环境密钥要人手动批准才给 agent 用（12-07）",
+          "summary": "开源工具 agent-keyring 把 API 密钥加密保存：AI 编程 agent 可以自行使用日常密钥，但调用生产环境密钥前，需要人在终端里输入一行确认；批准有效 30 分钟，每次使用都会记录。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "HN 3 分",
+            "score": 3
+          },
+          "sources": [
+            {
+              "name": "GitHub 仓库（HN · 1 条评论）",
+              "url": "https://github.com/Skyxu-001/agent-keyring"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-12",
+          "rank": 12,
+          "title": "加州议员提宪法修正案：禁止用 AI 替代人类起草法律（12-07）",
+          "summary": "据 NPR，加州众议员 Maggy Krell（民主党）计划 12-07 提出宪法修正案，禁止 AI 在立法过程中取代人的决策，「AI 不是第四权」。修正案不禁止议员把 AI 当研究或分析工具；需要州众议院和参议院各三分之二通过，再交选民表决。报道提到，亚利桑那、纽约等地已有议员公开承认用 ChatGPT 等工具起草法案。",
+          "tags": [
+            "政策"
+          ],
+          "heat": {
+            "label": "HN 28 分",
+            "score": 28
+          },
+          "sources": [
+            {
+              "name": "NPR（HN · 5 条评论）",
+              "url": "https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-13",
+          "rank": 13,
+          "title": "把 14 种 Kubernetes 故障交给 Claude Code 修：能修的 22 次全修好（12-07）",
+          "summary": "一位开发者在 DigitalOcean 的 Kubernetes 集群上把同一个小应用用 14 种方式弄坏，每种交给 Claude Code（Opus 5.5，权限限于单个命名空间）跑两次，共 28 次。问题出在清单里的 22 次全部修好，中位数 22 秒、每次约 0.14 美元，没有靠删探针、提高限额来「假修」；有没有 git 历史差别不大，agent 会从 rollout 历史和旧 ReplicaSet 找回旧配置。不足：从不提交修改，导致集群和仓库不一致；读 Secret 时把数据库密码写进了最终报告；镜像标签被覆盖的场景里，两次都把单个节点的报错当成镜像本身的问题。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "dev.to 2 条评论",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to 2 条评论",
+              "url": "https://dev.to/remdore/handing-broken-kubernetes-deploys-to-an-agent-8o5"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-14",
+          "rank": 14,
+          "title": "Krebs：国会议员追问身份验证公司的数据安全（12-07）",
+          "summary": "据 KrebsOnSecurity，IDScan.net 泄露 1.53 亿多张美加驾照扫描件之后，参众两院两党议员联名致信 IDScan.net、Clear Secure、Intellicheck、ID.me 和 Persona，询问数据安全、共享与留存做法。文章引用的一项行业研究显示，26 家证件扫描厂商中有 10 家完全没有公开证件图像的留存政策；IDScan.net 基础版默认在云端保存全部记录且不能更改。",
+          "tags": [
+            "安全"
+          ],
+          "heat": {
+            "label": "HN 171 分",
+            "score": 171
+          },
+          "sources": [
+            {
+              "name": "KrebsOnSecurity（HN · 62 条评论）",
+              "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-15",
+          "rank": 15,
+          "title": "Cohere 发布开源语音识别模型 Transcribe 2 和 Transcribe 2 Nano（12-07）",
+          "summary": "Cohere 12-07 发布 Transcribe 2 和 4.5 亿参数的 Transcribe 2 Nano，称前者是 Open ASR 排行榜上最准确的开放权重语音识别模型，后者以原版四分之一的体积达到原版精度。新增词级时间戳、自动语言检测和逐字/整洁两种转写模式，Apache 2.0 许可，权重在 Hugging Face，可在本地、自有云或 Cohere Model Vault 上运行。",
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "HN 230 分",
+            "score": 230
+          },
+          "sources": [
+            {
+              "name": "Cohere 官方博客（HN · 80 条评论）",
+              "url": "https://cohere.com/blog/transcribe-2"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-16",
+          "rank": 16,
+          "title": "TeamViewer 客户端曝 CVSS 10.0 漏洞链，可远程执行代码（12-07）",
+          "summary": "TeamViewer 12-07 发布安全公告 TV-2026-1017（CVE-2026-125690）：通过漏洞赏金报告的客户端漏洞链可让攻击者经网络在设备上执行代码，所有受支持平台都已有修复版本，暂未发现被利用。为降低风险，技术细节暂不公开；服务端也加了临时保护，未更新的设备只接受此前连接过的伙伴。TeamViewer DEX、Frontline 和 Engage 不受影响。",
+          "tags": [
+            "安全"
+          ],
+          "heat": {
+            "label": "HN 518 分",
+            "score": 518
+          },
+          "sources": [
+            {
+              "name": "TeamViewer 安全公告（HN · 142 条评论）",
+              "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-17",
+          "rank": 17,
+          "title": "「小心点」不是权限模型：编程 agent 要靠沙箱限权（12-07）",
+          "summary": "作者认为，系统提示里「不要碰生产环境」只是愿望；agent 以开发者身份运行时，能读到 SSH 密钥、云凭据、.env 和 kubeconfig，实际权限就是开发者的权限。文中用示例场景说明：环境变量里残留的预发布数据库地址、依赖 README 里的提示注入、不受限的外网访问，都可能在没人有意的情况下造成破坏或泄露，主张用沙箱隔离凭据和网络。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "dev.to 9 条评论",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to 9 条评论",
+              "url": "https://dev.to/cyclopt_dimitrisk/be-careful-is-not-a-permission-model-your-coding-agents-sandbox-is-3587"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-18",
+          "rank": 18,
+          "title": "hex.pm 复盘入侵：是安全研究员的 AI agent 打错了目标（12-07）",
+          "summary": "Elixir 包仓库 hex.pm 发布 11 月入侵事件的后续：请求来自一名安全研究员的 AI agent，它本应攻击本地副本来准备漏洞报告，却对真实的 hex.pm 发起了 69 次利用请求，打印了配置、一个完整密钥和另外三个密钥的开头，并写入一个测试页面。研究员配合提供了日志，hex.pm 逐条核对后没发现查询数据库或读取用户数据的命令，但有一段 76 秒的人工 shell 无法还原，因此仍请用户更换密码和两步验证密钥；注册表签名密钥也在更换。",
+          "tags": [
+            "安全"
+          ],
+          "heat": {
+            "label": "HN 28 分",
+            "score": 28
+          },
+          "sources": [
+            {
+              "name": "hex.pm 博客（HN · 5 条评论）",
+              "url": "https://hex.pm/blog/security-incident-follow-up"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-19",
+          "rank": 19,
+          "title": "HashiCorp CI 系统遭入侵，发布签名凭据可能外泄（12-07）",
+          "summary": "HashiCorp 12-07 发布 HCSEC-2026-64：12-05 发现 CI 系统有恶意活动，正在调查构建、签名和分发凭据是否被访问，暂未发现已发布版本被篡改，并已限制新版本发布；公告列出的预防措施包括用依赖锁文件固定 Terraform 版本、暂停自动升级。据 BleepingComputer 转述 Aikido 的报告，攻击者控制两个 HashiCorp 机器人账号，向 12 个仓库推送窃取 CI 密钥的工作流，至少从 Vault、Packer 和三个主要 Terraform 云提供程序等 6 个仓库窃取了凭据。",
+          "tags": [
+            "安全"
+          ],
+          "heat": {
+            "label": "HN 6 分",
+            "score": 6
+          },
+          "sources": [
+            {
+              "name": "HashiCorp 安全公告（HN）",
+              "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
+            },
+            {
+              "name": "BleepingComputer（HN）",
+              "url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-20",
+          "rank": 20,
+          "title": "LLM 输出搞崩解析器的 6 种方式：光写 except Exception 不够（12-07）",
+          "summary": "小型 Python 库 BOOTH 的作者按更新日志整理了模型 JSON 输出导致的 6 类故障：超长整数引发溢出、深层嵌套让逐个尝试解析变得极慢、布尔值 true 被当成最高置信度 1.0、带引号的 \"false\" 被判为真、字典答案被 str() 变成看似正常的字符串、异步校验函数返回的协程对象被当成「通过」。他指出六个问题里只有一个是笼统的异常捕获能接住的，多数是值被悄悄转换成了错误的东西，因此改为在每个转换点检查类型，并在解析前先做廉价的嵌套深度检查。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "dev.to 15 条评论",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to 15 条评论",
+              "url": "https://dev.to/vedant_brahmbhatt_7be1822/why-except-exception-isnt-enough-6-ways-llm-output-crashed-my-parser-18fc"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-21",
+          "rank": 21,
+          "title": "Taku OS：把 AI agent 做进 Android 系统层的开源 ROM（12-07）",
+          "summary": "dev.to 文章介绍开源项目 Taku OS：基于 Android，agent 内置在系统层而不是某个 App 里。核心原则是用户能在界面上做的事，agent 也要有正式途径完成，两条路径共享同一份状态和校验；agent 通过系统侧代理拿到手机工具和 shell，会话由 Codex App Server 运行，开发者另有 12 个方法的 SDK、CLI 和 JSON 协议。agent 以高权限运行、接口对本机其他程序开放，项目方承认这有真实的安全代价；目前是 Apache 2.0 下的研究预览版，不适合日常使用。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to 5 个回应",
+              "url": "https://dev.to/elliot_brenya/taku-os-puts-the-ai-agent-inside-android-itself-not-in-an-app-4bi5"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-22",
+          "rank": 22,
+          "title": "英伟达法务总顾问证词记录公布，与黄仁勋说法不一（12-07）",
+          "summary": "众议院外交事务委员会和中国特设委员会 12-07 公布英伟达法务总顾问 Tim Teter 12-02 闭门证词的记录。据 CNBC，Teter 说他 2025 年 10 月下令停止向新加坡 Megaspeed 销售芯片后「马上」告知了黄仁勋，而黄仁勋 12-01 的证词称自己「很久之后」才知道；谈到黄仁勋带个人设备去中国，Teter 说「我不知道 Jensen 在想什么」。黄仁勋本周四还将到众议院情报委员会闭门作证。",
+          "tags": [
+            "事实"
+          ],
+          "heat": {
+            "label": "HN 3 分",
+            "score": 3
+          },
+          "sources": [
+            {
+              "name": "CNBC（HN · 1 条评论）",
+              "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html"
+            },
+            {
+              "name": "X 帖 @lyAtomic",
+              "url": "https://x.com/lyAtomic/status/2130102113565114818"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-08-tech-23",
+          "rank": 23,
+          "title": "英伟达董事会被投资者起诉：不该在调查结束前让黄仁勋复职（12-04 起诉）",
+          "summary": "据《海峡时报》刊发的报道，英伟达投资者 Rob Jennis 12-04 在特拉华州衡平法院提起派生诉讼，诉状称董事会不该屈从特朗普的压力，在外部律所调查结束前就让辞职仅 11 天的黄仁勋复职，违反了信义义务；任何赔偿将归公司所有。英伟达还面临旧金山联邦法院的多起证券集体诉讼，并在 12-04 披露因内部控制存在重大缺陷将推迟提交季度报告。英伟达没有立即回应置评请求。",
+          "tags": [
+            "事实"
+          ],
+          "heat": {
+            "label": "HN 4 分",
+            "score": 4
+          },
+          "sources": [
+            {
+              "name": "《海峡时报》（HN）",
+              "url": "https://www.straitstimes.com/business/nvidia-board-sued-by-investor-for-rehiring-jensen-huang-after-affairs"
+            }
+          ],
+          "published_at": "2026-12-04T00:00:00+08:00"
+        }
+      ],
+      "note": "近 1 天，条目全部来自 last30days 引擎输出，每条对应原始输出里一个有分数的条目，网站按引擎分数从高到低排列。【AI】是 AI 相关条目，【讨论】是实践者的一手经验或社区讨论，【厂商】是主要模型厂商的官方动态，【事实】【安全】【政策】是媒体或官方报道的事实。",
+      "window": {
+        "start": "2026-12-07T00:00:00+08:00",
+        "end": "2026-12-08T09:00:00+08:00",
+        "label": "近 1 天 · 2026-12-07 至 2026-12-08"
+      }
+    }
+  ],
+  "editorial": {
+    "titles": {
+      "2026-12-08-tech-1": "英伟达：收购 Mellanox 时向北京承诺的保密条款曝光",
+      "2026-12-08-tech-2": "交互图：AI 循环融资里的资金往返",
+      "2026-12-08-tech-3": "Vitalik：从「低于 n log n 乘法」看 AI 怎么做数学",
+      "2026-12-08-tech-4": "Ask HN：「会用 AI」算不算一项技能",
+      "2026-12-08-tech-5": "OpenAI 首席科学家 Pachocki：AI 需要设定「停止点」",
+      "2026-12-08-tech-6": "Amodei：不单方面暂停，支持含中国的可核查全球暂停",
+      "2026-12-08-tech-7": "纽约市公立学校关闭 Google 搜索的 AI 功能",
+      "2026-12-08-tech-8": "英伟达、OpenAI、微软、Notion 发起「可互通上下文」公开信",
+      "2026-12-08-tech-9": "MiniMax：限制 M4 密码分析能力，推迟开源权重",
+      "2026-12-08-tech-10": "Ask HN：什么不会被 AI 吃掉",
+      "2026-12-08-tech-11": "agent-keyring：生产密钥须人工批准才给 agent 用",
+      "2026-12-08-tech-12": "加州议员提宪法修正案：不许 AI 取代人类立法决策",
+      "2026-12-08-tech-13": "让 Claude Code 修 14 种 Kubernetes 故障：可修的 22 次全修好",
+      "2026-12-08-tech-14": "Krebs：两党议员追问身份验证公司如何保管证件扫描",
+      "2026-12-08-tech-15": "Cohere 发布开放权重语音识别模型 Transcribe 2",
+      "2026-12-08-tech-16": "TeamViewer：客户端漏洞链 CVSS 10.0，已发布修复",
+      "2026-12-08-tech-17": "「小心点」不是权限模型：编程 agent 要靠沙箱限权",
+      "2026-12-08-tech-18": "hex.pm 复盘入侵：研究员的 AI agent 打错了目标",
+      "2026-12-08-tech-19": "HashiCorp：CI 系统遭入侵，签名凭据可能外泄",
+      "2026-12-08-tech-20": "LLM 输出搞崩解析器的 6 种方式",
+      "2026-12-08-tech-21": "Taku OS：把 AI agent 做进 Android 系统层",
+      "2026-12-08-tech-22": "英伟达法务总顾问证词公布，与黄仁勋说法不一",
+      "2026-12-08-tech-23": "英伟达董事会被投资者起诉，指不该提前让黄仁勋复职"
+    },
+    "briefs": {
+      "2026-12-08-tech-1": "CBS 称英伟达曾向中国监管承诺不把 Mellanox 关键技术移到美国",
+      "2026-12-08-tech-2": "一张交互图标出芯片厂、云厂商与 AI 实验室之间的资金流向",
+      "2026-12-08-tech-3": "Vitalik 拆解 AI 发现的乘法算法，讨论 AI 数学的上限",
+      "2026-12-08-tech-4": "HN 讨论 AI 产出靠领域知识和模型，还是靠使用技巧",
+      "2026-12-08-tech-5": "Pachocki 呼吁业界与各国协调，为未来模型能力设上限",
+      "2026-12-08-tech-6": "Amodei 称只有包括中国、可核查的全球暂停才应执行",
+      "2026-12-08-tech-7": "纽约市学区自行关掉搜索里的 AI，并考虑换搜索引擎",
+      "2026-12-08-tech-8": "四家公司承诺扩展 MCP 等标准，让上下文在 agent 间通用",
+      "2026-12-08-tech-9": "MiniMax 称 M4 的高级密码分析能力只开放给合格研究者",
+      "2026-12-08-tech-10": "HN 讨论哪些领域在 AI 普及之后仍然需要人",
+      "2026-12-08-tech-11": "开源工具让 agent 调用生产密钥前先由人在终端确认",
+      "2026-12-08-tech-12": "Maggy Krell 提议把 AI 不得取代立法决策写进州宪法",
+      "2026-12-08-tech-13": "开发者测了 28 次，清单类故障 Claude Code 全部修好",
+      "2026-12-08-tech-14": "IDScan.net 泄露之后，议员致信五家身份验证公司",
+      "2026-12-08-tech-15": "Cohere 发布两款 Apache 2.0 许可的开放权重语音识别模型",
+      "2026-12-08-tech-16": "TeamViewer 公布可远程执行代码的漏洞链并推出修复版本",
+      "2026-12-08-tech-17": "作者主张用沙箱隔离凭据和网络，而不是靠提示词约束",
+      "2026-12-08-tech-18": "hex.pm 查明入侵来自研究员误对线上环境运行的 agent",
+      "2026-12-08-tech-19": "HashiCorp 限制新版本发布，调查构建和签名凭据是否被盗",
+      "2026-12-08-tech-20": "BOOTH 作者整理了模型畸形 JSON 导致的 6 类解析故障",
+      "2026-12-08-tech-21": "开源 ROM Taku OS 让 agent 和界面共用同一套系统操作",
+      "2026-12-08-tech-22": "Teter 作证称停售 Megaspeed 后马上告知了黄仁勋",
+      "2026-12-08-tech-23": "投资者在特拉华起诉英伟达董事会违反信义义务"
+    },
+    "scores": {
+      "2026-12-08-tech-1": 40,
+      "2026-12-08-tech-2": 43,
+      "2026-12-08-tech-3": 30,
+      "2026-12-08-tech-4": 29,
+      "2026-12-08-tech-5": 25,
+      "2026-12-08-tech-6": 24,
+      "2026-12-08-tech-7": 24,
+      "2026-12-08-tech-8": 22,
+      "2026-12-08-tech-9": 21,
+      "2026-12-08-tech-10": 23,
+      "2026-12-08-tech-11": 21,
+      "2026-12-08-tech-12": 20,
+      "2026-12-08-tech-13": 19,
+      "2026-12-08-tech-14": 15,
+      "2026-12-08-tech-15": 14,
+      "2026-12-08-tech-16": 12,
+      "2026-12-08-tech-17": 12,
+      "2026-12-08-tech-18": 11,
+      "2026-12-08-tech-19": 9,
+      "2026-12-08-tech-20": 9,
+      "2026-12-08-tech-21": 17,
+      "2026-12-08-tech-22": 25,
+      "2026-12-08-tech-23": 8
+    },
+    "tags": {
+      "2026-12-08-tech-1": "出口管制",
+      "2026-12-08-tech-2": "资本",
+      "2026-12-08-tech-3": "数学",
+      "2026-12-08-tech-4": "讨论",
+      "2026-12-08-tech-5": "放缓",
+      "2026-12-08-tech-6": "厂商",
+      "2026-12-08-tech-7": "教育",
+      "2026-12-08-tech-8": "标准",
+      "2026-12-08-tech-9": "安全",
+      "2026-12-08-tech-10": "讨论",
+      "2026-12-08-tech-11": "工具",
+      "2026-12-08-tech-12": "立法",
+      "2026-12-08-tech-13": "实践",
+      "2026-12-08-tech-14": "隐私",
+      "2026-12-08-tech-15": "模型",
+      "2026-12-08-tech-16": "安全",
+      "2026-12-08-tech-17": "实践",
+      "2026-12-08-tech-18": "安全",
+      "2026-12-08-tech-19": "安全",
+      "2026-12-08-tech-20": "实践",
+      "2026-12-08-tech-21": "系统",
+      "2026-12-08-tech-22": "国会",
+      "2026-12-08-tech-23": "诉讼"
+    },
+    "flags": {
+      "2026-12-08-tech-15": {
+        "ai_capability": true,
+        "new_model": true
+      }
+    },
+    "observation": "碳基生物让 AI agent 帮忙准备漏洞报告，它对线上的 hex.pm 发了 69 次利用请求。",
+    "coverage_short": "时间窗：科技与厂商动态近 1 天，只收录 last30days 引擎给出分数的条目，按分数排序。主要来自英文社区（HN、Reddit、X 等）；微博、知乎等中文平台未覆盖。部分事实未能核对的，文中已标明。",
+    "limits_short": "Reddit 本机直连受限，赞数取不到，帖子页面读不到；YouTube 字幕与评论多取不到；TikTok / Instagram / arXiv 未覆盖。"
+  }
+}
