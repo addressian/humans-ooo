@@ -1,17 +1,22 @@
 import { useEffect, useState } from 'react'
 
+export type IssueTab = 'recommend' | 'hot'
+
 export type Route =
-  | { readonly name: 'latest' }
+  | { readonly name: 'latest'; readonly tab: IssueTab }
   | { readonly name: 'history' }
-  | { readonly name: 'issue'; readonly issueId: string }
+  | { readonly name: 'issue'; readonly issueId: string; readonly tab: IssueTab }
 
 export function parseHash(hash: string): Route {
   const path = hash.startsWith('#') ? hash.slice(1) : hash
-  if (path === '' || path === '/') return { name: 'latest' }
   if (path === '/history') return { name: 'history' }
-  const match = /^\/issues\/(\d{4}-\d{2}-\d{2})$/.exec(path)
-  if (match?.[1]) return { name: 'issue', issueId: match[1] }
-  return { name: 'latest' }
+  if (path === '' || path === '/' || path === 'hot' || path === '/hot') {
+    const tab: IssueTab = path === 'hot' || path === '/hot' ? 'hot' : 'recommend'
+    return { name: 'latest', tab }
+  }
+  const issue = /^\/issues\/(\d{4}-\d{2}-\d{2})(\/hot)?$/.exec(path)
+  if (issue?.[1]) return { name: 'issue', issueId: issue[1], tab: issue[2] ? 'hot' : 'recommend' }
+  return { name: 'latest', tab: 'recommend' }
 }
 
 export function routeKey(route: Route): string {
@@ -26,6 +31,31 @@ export function routeKey(route: Route): string {
       const neverRoute: never = route
       return neverRoute
     }
+  }
+}
+
+export function issueTabHref(name: 'latest' | 'issue', issueId: string | undefined, tab: IssueTab): string {
+  if (name === 'issue' && issueId) {
+    return tab === 'hot' ? `#/issues/${issueId}/hot` : `#/issues/${issueId}`
+  }
+  return tab === 'hot' ? '#hot' : '#/'
+}
+
+/** Arrow keys move between the two issue tabs. Home and End jump to the ends. */
+export function nextIssueTab(current: IssueTab, key: string): IssueTab | null {
+  switch (key) {
+    case 'ArrowRight':
+    case 'ArrowDown':
+      return current === 'recommend' ? 'hot' : 'recommend'
+    case 'ArrowLeft':
+    case 'ArrowUp':
+      return current === 'hot' ? 'recommend' : 'hot'
+    case 'Home':
+      return 'recommend'
+    case 'End':
+      return 'hot'
+    default:
+      return null
   }
 }
 

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { editorialErrors } from './check-editorial.mjs';
+import { hotListErrors } from './check-hot-list.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = join(root, 'data');
@@ -57,6 +58,7 @@ for (const name of issueNames) {
   }
   if (issue && typeof issue === 'object') {
     for (const message of editorialErrors(issue)) fail(`data/issues/${name} ${message}`);
+    for (const message of hotListErrors(issue)) fail(`data/issues/${name} ${message}`);
     const seenIds = new Set();
     const seenSections = new Set();
     for (const section of issue.sections ?? []) {
