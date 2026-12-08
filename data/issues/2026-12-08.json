@@ -616,5 +616,220 @@
     "observation": "碳基生物让 AI agent 帮忙准备漏洞报告，它对线上的 hex.pm 发了 69 次利用请求。",
     "coverage_short": "时间窗：科技与厂商动态近 1 天，只收录 last30days 引擎给出分数的条目，按分数排序。主要来自英文社区（HN、Reddit、X 等）；微博、知乎等中文平台未覆盖。部分事实未能核对的，文中已标明。",
     "limits_short": "Reddit 本机直连受限，赞数取不到，帖子页面读不到；YouTube 字幕与评论多取不到；TikTok / Instagram / arXiv 未覆盖。"
+  },
+  "hot_list": {
+    "window_hours": 24,
+    "generated_at": "2026-12-08T09:19:54+08:00",
+    "platforms": [
+      {
+        "platform": "hackernews",
+        "label": "Hacker News",
+        "items": [
+          {
+            "id": "hot-hn-1",
+            "rank": 1,
+            "title": "TeamViewer 客户端出现可远程执行代码的严重漏洞链",
+            "brief": "官方称暂无被利用迹象，各平台已有修复版本。",
+            "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+            "discussion_url": "https://news.ycombinator.com/item?id=50793983",
+            "heat": "519 分 · 143 评论",
+            "published_at": "2026-12-07T19:35:17+08:00"
+          },
+          {
+            "id": "hot-hn-2",
+            "rank": 2,
+            "title": "Ask HN：有人称先从 HIBP 得知 DoorDash 泄露，没收到官方通知",
+            "brief": "发帖人称查过邮箱，没找到 DoorDash 的通知。",
+            "url": "https://news.ycombinator.com/item?id=50795410",
+            "heat": "517 分 · 151 评论",
+            "published_at": "2026-12-07T22:06:55+08:00"
+          },
+          {
+            "id": "hot-hn-3",
+            "rank": 3,
+            "title": "AI 写的开源 Adobe 替代品，让作者觉得软件正在变免费",
+            "brief": "作者试用开源 Lightroom 替代品，称不少功能已很接近。",
+            "url": "https://matduggan.com/so-all-software-is-free-as-in-money-now/",
+            "discussion_url": "https://news.ycombinator.com/item?id=50792816",
+            "heat": "493 分 · 406 评论",
+            "published_at": "2026-12-07T16:43:46+08:00"
+          }
+        ]
+      },
+      {
+        "platform": "reddit",
+        "label": "Reddit",
+        "items": [
+          {
+            "id": "hot-reddit-1",
+            "rank": 1,
+            "title": "芬兰 Yle：俄罗斯经中间商买到约 1.04 亿美元英伟达芯片",
+            "brief": "依据海关记录，涉及阿联酋、泰国、中国、塞尔维亚的 300 多家公司。",
+            "url": "https://www.aol.com/articles/putin-secretly-bought-104m-nvidia-172500000.html",
+            "discussion_url": "https://www.reddit.com/r/technology/comments/1yf68zp/putin_secretly_bought_104m_in_nvidia_ai_chips_as/",
+            "heat": "≥23010 赞 · ≥856 评论",
+            "community": "r/technology",
+            "published_at": "2026-12-07T23:38:16+08:00"
+          },
+          {
+            "id": "hot-reddit-2",
+            "rank": 2,
+            "title": "台湾检方起诉英伟达台湾员工等 8 人，涉嫌走私 AI 服务器",
+            "brief": "Kyodo 称，74 台搭载 B300 的服务器被运往中国。",
+            "url": "https://www.koreajoongangdaily.com/world/nvidia-employees-in-taiwan-indicted-over-alleged-ai-server-smuggling-to-china/13009705",
+            "discussion_url": "https://www.reddit.com/r/technology/comments/1yf78pn/nvidia_employees_in_taiwan_indicted_over_alleged/",
+            "heat": "≥2707 赞 · ≥101 评论",
+            "community": "r/technology",
+            "published_at": "2026-12-08T00:17:30+08:00"
+          },
+          {
+            "id": "hot-reddit-3",
+            "rank": 3,
+            "title": "DoorDash 泄露逾 2.73 亿用户的姓名、电话和送餐地址",
+            "brief": "DoorDash 称黑客用了 AI 工具，已封堵并修补受影响系统。",
+            "url": "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/",
+            "discussion_url": "https://www.reddit.com/r/technology/comments/1yf50zy/doordash_data_breach_leaks_over_273m_users/",
+            "heat": "≥2093 赞 · ≥260 评论",
+            "community": "r/technology",
+            "published_at": "2026-12-07T22:48:34+08:00"
+          },
+          {
+            "id": "hot-reddit-4",
+            "rank": 4,
+            "title": "TechEquity 调查：近八成在职科技从业者称 AI 增加了压力",
+            "brief": "调查了 373 名科技从业者，59% 的在职者说工作量变大。",
+            "url": "https://www.theregister.com/ai-and-ml/2026/12/07/tech-workers-say-ai-means-more-work-more-stress/5314817",
+            "discussion_url": "https://www.reddit.com/r/technology/comments/1yffbl1/tech_workers_say_ai_means_more_work_more_stress/",
+            "heat": "≥1161 赞 · ≥167 评论",
+            "community": "r/technology",
+            "published_at": "2026-12-08T05:34:24+08:00"
+          },
+          {
+            "id": "hot-reddit-5",
+            "rank": 5,
+            "title": "加州河滨市 311 热线：约 93.5% 的来电选择人工而非 AI",
+            "brief": "AI 助手 Rivy 每年约 5 万美元，已接了 8919 通电话。",
+            "url": "https://www.techspot.com/news/114850-california-city-optional-50000-year-ai-service-sees.html",
+            "discussion_url": "https://www.reddit.com/r/technology/comments/1yf3fvq/california_citys_optional_50000ayear_ai_service/",
+            "heat": "≥907 赞 · ≥102 评论",
+            "community": "r/technology",
+            "published_at": "2026-12-07T21:40:43+08:00"
+          },
+          {
+            "id": "hot-reddit-6",
+            "rank": 6,
+            "title": "Epic 的 Sweeney：公司「全面押注 AI」",
+            "brief": "IGN 称，Fortnite 里具体用了多少 AI 目前并不清楚。",
+            "url": "https://www.ign.com/articles/tim-sweeney-says-epic-is-all-in-on-ai-as-accusations-over-its-use-in-fortnite-intensify",
+            "discussion_url": "https://www.reddit.com/r/technology/comments/1yfbm0r/tim_sweeney_says_epic_is_all_in_on_ai_as/",
+            "heat": "811 赞 · 274 评论",
+            "community": "r/technology",
+            "published_at": "2026-12-08T03:05:51+08:00"
+          },
+          {
+            "id": "hot-reddit-7",
+            "rank": 7,
+            "title": "古尔曼：费德里吉在内部反对从根本上重做 iOS",
+            "brief": "据 Bloomberg，苹果今年起讨论如何应对 AI 智能体。",
+            "url": "https://www.macrumors.com/2026/12/06/apple-not-fundamentally-rebuilding-ios/",
+            "discussion_url": "https://www.reddit.com/r/apple/comments/1yexk29/craig_federighi_has_pushed_back_on_fundamentally/",
+            "heat": "≥790 赞 · ≥342 评论",
+            "community": "r/apple",
+            "published_at": "2026-12-07T15:56:38+08:00"
+          },
+          {
+            "id": "hot-reddit-8",
+            "rank": 8,
+            "title": "古尔曼：拥抱 AI 智能体，苹果每年可能损失 400 亿美元以上营收",
+            "brief": "该文称 App Store 超 200 亿，谷歌搜索协议约 200 亿美元。",
+            "url": "https://www.macobserver.com/news/apple-could-lose-40-billion-in-annual-revenue-by-embracing-ai-agents-says-gurman/",
+            "discussion_url": "https://www.reddit.com/r/apple/comments/1yeymc2/apple_could_lose_40_billion_in_annual_revenue_by/",
+            "heat": "≥574 赞 · ≥280 评论",
+            "community": "r/apple",
+            "published_at": "2026-12-07T17:05:11+08:00"
+          }
+        ]
+      },
+      {
+        "platform": "digg",
+        "label": "Digg",
+        "items": [
+          {
+            "id": "hot-digg-1",
+            "rank": 1,
+            "title": "特斯拉与 SpaceX 终止合并谈判",
+            "brief": "据监管披露，双方未能就估值等条款达成一致。",
+            "url": "https://www.axios.com/2026/12/07/spacex-tesla-merger",
+            "discussion_url": "https://digg.com/tech/yy7cyjga",
+            "heat": "Digg 分 333 · 42 条帖子",
+            "community": "tech"
+          },
+          {
+            "id": "hot-digg-2",
+            "rank": 2,
+            "title": "Meta 的 Muse 智能体应用上架欧盟 App Store",
+            "brief": "欧盟委员会称 Muse 目前不是 DMA 指定的核心平台服务。",
+            "url": "https://www.macrumors.com/2026/12/07/meta-muse-ai-agent-ios-app-eu/",
+            "discussion_url": "https://digg.com/tech/07253ttm",
+            "heat": "Digg 分 211 · 22 条帖子",
+            "community": "tech"
+          },
+          {
+            "id": "hot-digg-3",
+            "rank": 3,
+            "title": "OpenAI、微软、英伟达、Notion 联合承诺推进「可互操作上下文」",
+            "brief": "承诺沿用并扩展 MCP、AGENTS.md 等现有标准。",
+            "url": "https://interoperable-context.org/",
+            "discussion_url": "https://digg.com/ai/fkglk4mb",
+            "heat": "Digg 分 178 · 32 条帖子",
+            "community": "ai"
+          },
+          {
+            "id": "hot-digg-4",
+            "rank": 4,
+            "title": "Cohere 发布开放权重语音识别模型 Transcribe 2 与 Nano",
+            "brief": "Apache 2.0 许可，支持 14 种语言，称英文错误少 30%。",
+            "url": "https://docs.cohere.com/changelog/transcribe-2",
+            "discussion_url": "https://digg.com/ai/3mnxgmk0",
+            "heat": "Digg 分 136 · 26 条帖子",
+            "community": "ai"
+          }
+        ]
+      },
+      {
+        "platform": "x",
+        "label": "X 热门新闻",
+        "items": [
+          {
+            "id": "hot-x-1",
+            "rank": 1,
+            "title": "DeepMind 论文：100 个 AI 智能体能自行撤回造假证明、驱逐作弊者",
+            "brief": "arXiv 预印本，实验任务是证明形式化数学题。",
+            "url": "https://x.com/i/trending/2130080042277552588"
+          },
+          {
+            "id": "hot-x-2",
+            "rank": 2,
+            "title": "纳德拉发文谈 AI 的「成本到结果」前沿",
+            "brief": "Fortune 称他认为日常办公任务，现有模型已绰绰有余。",
+            "url": "https://x.com/i/trending/2129618067395412287"
+          },
+          {
+            "id": "hot-x-3",
+            "rank": 3,
+            "title": "研究员称 GPT-6.2 Astra 手写的检索向量胜过 BM25、DPR 和 CDE",
+            "brief": "AI Primer 称实验用过多次基准反馈，并非完全盲测。",
+            "url": "https://x.com/i/trending/2129788834455966033"
+          },
+          {
+            "id": "hot-x-4",
+            "rank": 4,
+            "title": "斯坦福「实时模仿」：机器人从随机权重起步，最快约 20 分钟学会任务",
+            "brief": "项目页称，人类可在机器人运行时随时介入纠正。",
+            "url": "https://x.com/i/trending/2130080039907856416"
+          }
+        ]
+      }
+    ]
   }
 }
