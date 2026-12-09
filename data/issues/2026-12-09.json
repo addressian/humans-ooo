@@ -1,0 +1,484 @@
+{
+  "schema_version": 2,
+  "issue_id": "2026-12-09",
+  "generated_at": "2026-12-09T09:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "title": "每日科技动态",
+  "lead": "近 1 天共 11 条。AI 安全成为焦点：微软总裁 Brad Smith 呼吁国会 2027 上半年通过 AI 安全立法，Anthropic 限制 Claude 用于攻破现实密码体系。OpenRouter 年度报告显示 agent 已发送近八成 token。英伟达相关的出口管制案有新进展：司法部追加起诉为 Megaspeed 转运服务器的高管。安全方面，Latitude.sh 披露部分客户服务器被访问。实践者帖子集中在 MCP 工具精简、本地模型分担 Claude Code 的批量工作、让 agent 记录问题，以及从未运行的检查。",
+  "coverage": "检索日期：2026-12-09 09:00 前后（Asia/Shanghai）。「科技动态」覆盖近 1 天（引擎按 UTC 日期取 2026-12-08 至 2026-12-09）。条目全部来自 last30days 引擎：科技组和 AI 组各跑一次（--days 1），按两组引擎页脚合计：Hacker News 41、X 48、Reddit 35、dev.to 20、GitHub 13、Techmeme 7、YouTube 1、Polymarket 1（两组之间没有做跨组去重）。X 来自内置 X 连接器的检索结果（近 24 小时），作为引擎输入。每条都对应原始输出里一个有分数的条目，并挂其原链接；事实另用原文页面核对。前几天简报写过、没有新进展的事不再重复。",
+  "limitations": "Reddit：本机直连被 403，引擎走免费的 arctic-shift 通道，赞数为「score pending」，Reddit 热度只列评论数；Reddit 帖子页面本机读不到，只有原文链接能读到的 Reddit 条目才收录。GitHub：AI 组 12 条（多为自动日报类 issue，未收录），科技组 1 条。Techmeme：科技组 0 条，AI 组 7 条。YouTube：只拿到 1 条视频元数据。Polymarket 只有 1 个相关市场。Digg 两组均为 0。TikTok 和 Instagram 需要付费密钥，未覆盖；按计划排除了 arXiv。引擎没有可用的网页搜索后端（Web 0）。《华盛顿邮报》关于 CIA 向 AI 公司提供情报的报道、Axios 关于 neuralese 的报道本机打不开，未收录。众议院对华委员会关于中国开放权重模型的报告页面日期为 11-20，属旧闻，未收录。来源基本是英文社区，微博、知乎等中文平台未覆盖。",
+  "window": {
+    "start": "2026-12-08T00:00:00+08:00",
+    "end": "2026-12-09T09:00:00+08:00",
+    "label": "2026-12-08 至 2026-12-09（Asia/Shanghai）"
+  },
+  "sections": [
+    {
+      "id": "tech",
+      "title": "科技动态",
+      "items": [
+        {
+          "id": "2026-12-09-tech-1",
+          "rank": 1,
+          "title": "微软总裁 Brad Smith 发文《AI safety can't wait》，呼吁国会 2027 上半年通过 AI 安全立法（12-08）",
+          "summary": "微软总裁兼副董事长 Brad Smith 12-08 在微软官方博客发文，同时发布一份白皮书，并在华盛顿召集各界讨论。微软提出五项措施：对最危险的 AI 能力的开发和使用设定法律限制；对先进前沿模型实行安全监管，包括政府评估，并赋予政府在认定模型过于危险时叫停或推迟发布的明确法律授权；动员整个科技生态防止滥用，包括要求云服务商了解访问 AI 模型的客户；建设应对 AI 事件的社会韧性和响应能力；加强国际合作。文中称「AI 正在脱离我们的控制」，并提到 AI agent 开始用人类不懂的语言 neuralese 相互交流。",
+          "tags": [
+            "厂商"
+          ],
+          "heat": {
+            "label": "HN 16 分",
+            "score": 16
+          },
+          "sources": [
+            {
+              "name": "微软官方博客（HN · 3 条评论）",
+              "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+            },
+            {
+              "name": "r/LocalLLaMA 讨论",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yfyxgs/microsoft_calls_for_urgent_safety_laws_as_it_says/"
+            }
+          ],
+          "published_at": "2026-12-08T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-09-tech-2",
+          "rank": 2,
+          "title": "OpenRouter 发布《State of AI, 2026》：agent 类 API key 到 11 月已发送 79% 的 token（12-08）",
+          "summary": "OpenRouter 的年度报告覆盖 2025 年 12 月至 2026 年 11 月，共 3.13 千万亿 token、2090 亿次请求。报告称，2026 年 2 月 6 日 agent 使用的 token 首次超过人类；到 11 月，被归类为 agent 的 API key 发送了 79% 的 token 和 54% 的花费，但只占请求生成次数的 21%。开放权重模型在 11 月 23 日那一周处理了 78% 的 token（一年前为 31%），但闭源模型仍拿走近四分之三的花费。从 1 月初到 11 月下旬，付费 token 增长 52 倍，付费花费增长 8.4 倍，平均每 token 价格下降 84%。",
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "HN 286 分",
+            "score": 286
+          },
+          "sources": [
+            {
+              "name": "openrouter.ai（HN · 108 条评论）",
+              "url": "https://openrouter.ai/state-of-ai/2026"
+            }
+          ],
+          "published_at": "2026-12-08T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-09-tech-3",
+          "rank": 3,
+          "title": "Anthropic 扩大网络防护：限制 Claude 用于攻破现实中广泛使用的密码体系（12-08）",
+          "summary": "据 CNBC，Anthropic 12-08（周二）表示扩大网络防护措施，防止其 Claude 模型推进「攻破现实系统中广泛部署的密码体系」的方法。新防护已在 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 上生效；Anthropic 称用户仍应能修复过时的密码套件，并按现有最佳实践更新代码。此事发生在 Anthropic 与 OpenAI 周六发表联合声明之后，两家当时称各自的模型在保护互联网的部分密码体系中找到了弱点，但「对公众不是迫在眉睫的威胁」。Anthropic 首席架构师 Sam McCandlish 在 X 上写道，目标是让 Claude 尽可能难以被滥用，同时把越来越强的 AI 交到防御者手里。",
+          "tags": [
+            "厂商"
+          ],
+          "heat": {
+            "label": "HN 23 分",
+            "score": 23
+          },
+          "sources": [
+            {
+              "name": "CNBC（HN · 7 条评论）",
+              "url": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html"
+            }
+          ],
+          "published_at": "2026-12-08T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-09-tech-4",
+          "rank": 4,
+          "title": "deepsense：让编程 agent 边干活边记录问题，它一条也没记（12-08）",
+          "summary": "deepsense.ai 总结了让编程 agent 更可靠的 9 种「harness」模式，即围绕模型搭建的仓库结构、AGENTS.md、工具、校验和反馈回路。其中第 9 种「agent 垃圾回收器」让 agent 把工作中遇到的别扭之处随手记到草稿或笔记文件里。团队发现，把这条指令写进 AGENTS.md 和一个 skill 之后，agent 仍然什么都没记，直到结束时被问到才根据记忆补出很好的笔记。他们的结论是，顺带的自我报告不可靠，要用 stop-hook 之类的检查点强制提问。文中还提到，在不少编程助手里，批准计划相当于一次交接，实现阶段的 agent 会把计划当作高优先级指令，而产出计划时的探索上下文大多丢失。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "HN 48 分",
+            "score": 48
+          },
+          "sources": [
+            {
+              "name": "deepsense.ai（HN · 21 条评论）",
+              "url": "https://deepsense.ai/blog/harness-engineering-for-coding-agents-9-patterns-for-more-reliable-ai-assisted-development/"
+            }
+          ],
+          "published_at": "2026-12-08T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-09-tech-5",
+          "rank": 5,
+          "title": "Ceres 融资 6500 万美元，用硅光子芯片做 AI 推理（12-08）",
+          "summary": "据 SiliconANGLE，从 Opticore 改名而来的伯克利公司 Ceres Compute 完成 6500 万美元融资，由 Maverick Silicon 领投，Sequoia Capital、Micron Ventures 等参投。公司称其 256×256 光子矩阵处理器是目前同类中最大的，用光代替电信号做计算，目标是比传统电子处理器节能最多 100 倍。联合创始人兼 CEO Zaijun Chen 称，把数据编码在时间维度上后，调制器数量按 2N 而不是 N² 增长。",
+          "tags": [
+            "事实"
+          ],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "SiliconANGLE",
+              "url": "https://siliconangle.com/2026/12/08/silicon-photonics-startup-ceres-wants-to-accelerate-ai-inference-to-light-speed-after-raising-65m-in-funding/"
+            }
+          ],
+          "published_at": "2026-12-08T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-09-tech-6",
+          "rank": 6,
+          "title": "Pew：15% 的美国成年人至少有时从 AI 聊天机器人获取新闻（12-07）",
+          "summary": "Pew Research Center 12-07 发布的调查显示，截至 2026 年 8 月，15% 的美国成年人表示至少有时从 ChatGPT、Gemini 等 AI 聊天机器人获取新闻，2025 年为 9%。65% 的人从不这样做，只有 1% 把聊天机器人作为首选新闻来源。调查在 2026 年 8 月 24 日至 30 日进行，样本为 5166 名美国成年人。",
+          "tags": [
+            "AI"
+          ],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "Pew Research Center",
+              "url": "https://www.pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025/"
+            }
+          ],
+          "published_at": "2026-12-07T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-09-tech-7",
+          "rank": 7,
+          "title": "GoodBarber 把 MCP 工具从 166 个减到 34 个，错误从「工具名」转移到「请求内容」（12-08）",
+          "summary": "应用搭建平台 GoodBarber 的 MCP 服务器第二版 11 月 30 日向所有应用开放，把第一版的 166 个工具合并为 34 个。上线第一周，服务器收到 AI 助手 1661 次修改应用设计的调用，拒绝了 52 次，其中没有一次是工具名写错。作者称，在两版都能做的内容类操作上，第一版内容工具的调用失败率为 0.9%，第二版四个内容工具为 1.5%，但两边的助手并不相同。同一周，修改工具有 1609 次调用成功，撤销工具被调用 876 次，而撤销工具也能重做，统计分不开两者。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "dev.to 7 条评论",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to（7 条评论）",
+              "url": "https://dev.to/goodbarber/from-166-mcp-tools-to-34-where-the-assistants-mistakes-went-n2l"
+            }
+          ],
+          "published_at": "2026-12-08T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-09-tech-8",
+          "rank": 8,
+          "title": "Latitude.sh 安全事件：已分析的约 1.3 万台客户服务器中，20 台被访问、5 台被攻破（12-09 更新）",
+          "summary": "裸金属和云服务器商 Latitude.sh 的状态页显示，事件始于 12-07 15:16 UTC。12-09 00:35 UTC 的更新称：一个存有有限客户信息的后台数据库似乎被访问；在 1.6 万多台活跃客户服务器中已分析约 1.3 万台，其中 20 台物理服务器被访问，5 台被攻破；已知受影响的客户已收到通知。作为预防，公司限制了客户对 API 和控制平面的访问，并暂停了虚拟机访问；正在运行的裸金属服务不受影响。公司已请外部网络安全公司协助调查。",
+          "tags": [
+            "安全"
+          ],
+          "heat": {
+            "label": "HN 8 分",
+            "score": 8
+          },
+          "sources": [
+            {
+              "name": "Latitude.sh 状态页（HN · 2 条评论）",
+              "url": "https://status.latitude.sh/"
+            }
+          ],
+          "published_at": "2026-12-09T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-09-tech-9",
+          "rank": 9,
+          "title": "Claude Code 插件 Hybrid Assist：把大块阅读和草稿交给本地模型，大输入任务的用量减少 47% 到 73%（12-08）",
+          "summary": "开发者发布开源（MIT）的 Claude Code 插件 Hybrid Assist，把读大日志、写长测试这类批量工作交给本机 GPU 上的 8 到 9B 本地模型或免费托管模型，Claude 负责决定、审查和收尾。作者在 70 个真实的无界面 Claude Code 会话中测量：第一版反而让用量上升，因为 Claude 不信任本地模型的结果，又把整个 300 KB 日志重读了一遍。经过三项修改（按路径传文件、给证据标出文件和行号、压缩日志）后，从 300 KB 日志找根因的任务按 API 价格计算的用量减少 47%，总结 148 KB 文档的任务减少 73%，所有运行都通过了正确性检查。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "dev.to 7 条评论",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to（7 条评论）",
+              "url": "https://dev.to/jeethendra_kumar_d59245b5/let-local-models-do-the-heavy-lifting-keep-claude-for-the-thinking-70-measured-sessions-578h"
+            }
+          ],
+          "published_at": "2026-12-08T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-09-tech-10",
+          "rank": 10,
+          "title": "美国司法部追加起诉：为 Megaspeed 采购含英伟达 GPU 的服务器并转运中国（12-08）",
+          "summary": "据 CNBC，美国司法部 12-08（周二）宣布，三名被告被指控合谋把使用英伟达技术的服务器转运到中国。新列入起诉的是中国籍高管 Shuwei「Sam」Shao，司法部称他代表新加坡公司 Megaspeed 为其及客户采购含英伟达 GPU 的服务器，并协调转运到中国，违反美国出口管制法。CNBC 称这是已知第一起与英伟达 GPU 被转运到中国有关的刑事起诉。另外两名被告此前已在 3 月被起诉。英伟达对 CNBC 表示正在配合美国政府和执法部门。",
+          "tags": [
+            "事实"
+          ],
+          "heat": {
+            "label": "HN 8 分",
+            "score": 8
+          },
+          "sources": [
+            {
+              "name": "CNBC（HN · 1 条评论）",
+              "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html"
+            },
+            {
+              "name": "美国司法部新闻稿",
+              "url": "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china"
+            }
+          ],
+          "published_at": "2026-12-08T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-09-tech-11",
+          "rank": 11,
+          "title": "agent 的检查全绿，因为那些检查根本没运行（12-08）",
+          "summary": "dev.to 作者讲了一个订单 agent 的案例：规则是退款超过 500 要先人工审核，但第三周财务发现三笔 900 和 1100 的订单被自动批准。原因是审核步骤只能通过一个判断 amount < 500 的分支到达，两个月前一次重构把条件写反了，此后每笔订单都跳过审核；这个步骤仍列在流程里，也有状态字段，只是从未执行。作者区分了两种失效：检查运行了却放过了该拦的东西，以及检查从未运行却仍算「存在」。作者后来给每个关卡加的第一个测试，是用一个必须被拒绝的输入去跑它。",
+          "tags": [
+            "讨论"
+          ],
+          "heat": {
+            "label": "dev.to 4 条评论",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to（4 条评论）",
+              "url": "https://dev.to/tokenlat/your-agent-passed-every-check-because-your-checks-never-ran-3pi9"
+            }
+          ],
+          "published_at": "2026-12-08T00:00:00+08:00"
+        }
+      ],
+      "note": "近 1 天，条目全部来自 last30days 引擎输出，每条对应原始输出里一个有分数的条目，网站按引擎分数从高到低排列。【AI】是 AI 相关条目，【讨论】是实践者的一手经验或社区讨论，【厂商】是主要模型厂商的官方动态，【事实】【安全】【政策】是媒体或官方报道的事实。",
+      "window": {
+        "start": "2026-12-08T00:00:00+08:00",
+        "end": "2026-12-09T09:00:00+08:00",
+        "label": "近 1 天 · 2026-12-08 至 2026-12-09"
+      }
+    }
+  ],
+  "editorial": {
+    "titles": {
+      "2026-12-09-tech-1": "微软 Brad Smith 发文：呼吁国会 2027 上半年通过 AI 安全立法",
+      "2026-12-09-tech-2": "OpenRouter《State of AI, 2026》：agent 类 API key 已发送 79% 的 token",
+      "2026-12-09-tech-3": "Anthropic：限制 Claude 用于攻破现实中广泛使用的密码体系",
+      "2026-12-09-tech-4": "deepsense：让编程 agent 边干活边记录问题，它一条也没记",
+      "2026-12-09-tech-5": "Ceres 融资 6500 万美元，用硅光子芯片做 AI 推理",
+      "2026-12-09-tech-6": "Pew：15% 的美国成年人至少有时从 AI 聊天机器人获取新闻",
+      "2026-12-09-tech-7": "GoodBarber：MCP 工具从 166 个减到 34 个，错误换了地方",
+      "2026-12-09-tech-8": "Latitude.sh 安全事件：已分析的服务器中 20 台被访问、5 台被攻破",
+      "2026-12-09-tech-9": "Hybrid Assist：把大块阅读交给本地模型，Claude Code 大输入任务用量减少 47% 到 73%",
+      "2026-12-09-tech-10": "美国司法部追加起诉：Megaspeed 相关高管被控转运含英伟达 GPU 的服务器到中国",
+      "2026-12-09-tech-11": "agent 的检查全绿，因为那些检查根本没运行"
+    },
+    "briefs": {
+      "2026-12-09-tech-1": "微软发布白皮书，提出五项措施，包括政府评估前沿模型",
+      "2026-12-09-tech-2": "年度报告显示 2 月 6 日 agent 用的 token 首次超过人类",
+      "2026-12-09-tech-3": "新防护已在 Opus 5.5、Fable 5.2、Mythos 5.2 上生效",
+      "2026-12-09-tech-4": "写进 AGENTS.md 也没用，agent 到结束被问时才补记",
+      "2026-12-09-tech-5": "Ceres 称其 256×256 光子矩阵处理器节能最多 100 倍",
+      "2026-12-09-tech-6": "这一比例 2025 年为 9%，但只有 1% 把聊天机器人当首选新闻来源",
+      "2026-12-09-tech-7": "上线首周 52 次被拒调用里，没有一次是工具名写错",
+      "2026-12-09-tech-8": "一个存有有限客户信息的后台数据库似乎被访问，虚拟机访问已暂停",
+      "2026-12-09-tech-9": "第一版反而让用量上升，因为 Claude 会把整个日志重读一遍核对",
+      "2026-12-09-tech-10": "CNBC 称这是已知第一起英伟达 GPU 转运中国的刑事起诉",
+      "2026-12-09-tech-11": "退款审核步骤因重构时条件写反，此后从未执行"
+    },
+    "summaries": {
+      "2026-12-09-tech-3": "据 CNBC，Anthropic 12-08（周二）表示扩大网络防护措施，防止其 Claude 模型推进「攻破现实系统中广泛部署的密码体系」的方法。新防护已在 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 上生效；Anthropic 称用户仍然可以修复过时的密码套件，并按现有最佳实践更新代码。此事发生在 Anthropic 与 OpenAI 周六发表联合声明之后，两家当时称各自的模型在保护互联网的部分密码体系中找到了弱点，但「对公众不是迫在眉睫的威胁」。Anthropic 首席架构师 Sam McCandlish 在 X 上写道，目标是让 Claude 尽可能难以被滥用，同时把越来越强的 AI 交到防御者手里。"
+    },
+    "tags": {
+      "2026-12-09-tech-1": "政策",
+      "2026-12-09-tech-2": "数据",
+      "2026-12-09-tech-3": "厂商",
+      "2026-12-09-tech-4": "实践",
+      "2026-12-09-tech-5": "芯片",
+      "2026-12-09-tech-6": "调查",
+      "2026-12-09-tech-7": "实践",
+      "2026-12-09-tech-8": "安全",
+      "2026-12-09-tech-9": "实践",
+      "2026-12-09-tech-10": "出口管制",
+      "2026-12-09-tech-11": "实践"
+    },
+    "scores": {
+      "2026-12-09-tech-1": 27,
+      "2026-12-09-tech-2": 25,
+      "2026-12-09-tech-3": 22,
+      "2026-12-09-tech-4": 22,
+      "2026-12-09-tech-5": 21,
+      "2026-12-09-tech-6": 21,
+      "2026-12-09-tech-7": 20,
+      "2026-12-09-tech-8": 19,
+      "2026-12-09-tech-9": 10,
+      "2026-12-09-tech-10": 9,
+      "2026-12-09-tech-11": 9
+    },
+    "observation": "碳基生物让编程 agent 边干活边记下问题，它一条也没记，直到结束被问才补上。"
+  },
+  "hot_list": {
+    "window_hours": 24,
+    "generated_at": "2026-12-09T08:58:13+08:00",
+    "platforms": [
+      {
+        "platform": "hackernews",
+        "label": "Hacker News",
+        "items": [
+          {
+            "id": "hot-hn-1",
+            "rank": 1,
+            "title": "Donald Knuth 圣诞讲座「Claude 与计算机程序设计艺术」",
+            "brief": "Knuth 展示 AI 挑出的书中错误激增，他已暂停纠错赏金",
+            "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+            "discussion_url": "https://news.ycombinator.com/item?id=50809071",
+            "heat": "632 分 · 467 评论",
+            "published_at": "2026-12-08T22:48:53+08:00"
+          },
+          {
+            "id": "hot-hn-2",
+            "rank": 2,
+            "title": "在 Zoom 自研视频编解码器中发现零日远程代码执行漏洞",
+            "brief": "作者称 8 月已报告 Zoom，漏洞仍未修复",
+            "url": "https://mrbruh.com/zoom/",
+            "discussion_url": "https://news.ycombinator.com/item?id=50803168",
+            "heat": "315 分 · 57 评论",
+            "published_at": "2026-12-08T09:32:55+08:00"
+          },
+          {
+            "id": "hot-hn-3",
+            "rank": 3,
+            "title": "OpenRouter 发布《State of AI, 2026》年度报告",
+            "brief": "报告称 2 月 6 日 agent 用的 token 首次超过人类",
+            "url": "https://openrouter.ai/state-of-ai/2026",
+            "discussion_url": "https://news.ycombinator.com/item?id=50810899",
+            "heat": "288 分 · 108 评论",
+            "published_at": "2026-12-09T01:00:16+08:00"
+          },
+          {
+            "id": "hot-hn-4",
+            "rank": 4,
+            "title": "本地 LLM 开发时代来了？",
+            "brief": "作者比较本地 Qwen4 与 Copilot 自动选的模型",
+            "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+            "discussion_url": "https://news.ycombinator.com/item?id=50806994",
+            "heat": "235 分 · 258 评论",
+            "published_at": "2026-12-08T19:43:29+08:00"
+          },
+          {
+            "id": "hot-hn-5",
+            "rank": 5,
+            "title": "Anthropic 支付 11 亿英镑和解金的首笔款项",
+            "brief": "Bloomsbury 收到首笔 720 万英镑和解款",
+            "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
+            "discussion_url": "https://news.ycombinator.com/item?id=50809692",
+            "heat": "143 分 · 96 评论",
+            "published_at": "2026-12-08T23:34:23+08:00"
+          }
+        ]
+      },
+      {
+        "platform": "reddit",
+        "label": "Reddit",
+        "items": [
+          {
+            "id": "hot-reddit-1",
+            "rank": 1,
+            "title": "微软警告：AI 系统开始用人类不懂的语言相互交流",
+            "brief": "Brad Smith 称 neuralese 是 AI 失控迹象之一",
+            "url": "https://www.independent.co.uk/tech/microsoft-ai-warning-own-language-neutralise-b3098921.html",
+            "discussion_url": "https://www.reddit.com/r/technology/comments/1yg19gc/ai_systems_have_started_speaking_to_each_other_in/",
+            "heat": "≥9949 赞 · ≥2299 评论",
+            "community": "r/technology",
+            "published_at": "2026-12-09T00:18:53+08:00"
+          },
+          {
+            "id": "hot-reddit-2",
+            "rank": 2,
+            "title": "Anthropic 向《哈利·波特》出版商 Bloomsbury 支付和解首付款",
+            "brief": "Bloomsbury 将与旗下作者分享和解所得，预计本财年下半年还会收到后续分期",
+            "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
+            "discussion_url": "https://www.reddit.com/r/technology/comments/1yfycf6/anthropic_makes_first_payment_in_record_11bn/",
+            "heat": "≥1444 赞 · ≥118 评论",
+            "community": "r/technology",
+            "published_at": "2026-12-08T22:16:06+08:00"
+          },
+          {
+            "id": "hot-reddit-3",
+            "rank": 3,
+            "title": "Paradox 承认《十字军之王 3》DLC 写作借助了 AI",
+            "brief": "游戏总监承认用 AI 协助构思和措辞，成品未达质量标准",
+            "url": "https://arstechnica.com/ai/2026/12/crusader-kings-3-director-admits-undisclosed-ai-use-led-to-low-quality-writing/",
+            "discussion_url": "https://www.reddit.com/r/technology/comments/1yg2k2w/paradox_admits_to_aiassisted_writing_after/",
+            "heat": "≥839 赞 · ≥138 评论",
+            "community": "r/technology",
+            "published_at": "2026-12-09T01:10:31+08:00"
+          },
+          {
+            "id": "hot-reddit-4",
+            "rank": 4,
+            "title": "Tidal 将清除 2900 万首无人点播的 AI 歌曲",
+            "brief": "Tidal 从 12 月 9 日起移除完全由 AI 生成的歌曲",
+            "url": "https://arstechnica.com/gadgets/2026/12/tidal-is-kicking-ai-music-off-its-streaming-service/",
+            "discussion_url": "https://www.reddit.com/r/technology/comments/1yfy1ty/tidal_is_getting_rid_of_29_million_ai_songs/",
+            "heat": "≥542 赞 · ≥33 评论",
+            "community": "r/technology",
+            "published_at": "2026-12-08T22:02:52+08:00"
+          },
+          {
+            "id": "hot-reddit-5",
+            "rank": 5,
+            "title": "英伟达股东起诉董事会让黄仁勋复职",
+            "brief": "诉状称董事会在外部律所调查结束前，依据特朗普的背书让黄仁勋复职",
+            "url": "https://www.techspot.com/news/114871-nvidia-shareholder-sues-board-bringing-back-jensen-huang.html",
+            "discussion_url": "https://www.reddit.com/r/technology/comments/1yg5uzt/nvidia_shareholder_sues_board_for_bringing_back/",
+            "heat": "≥391 赞 · ≥10 评论",
+            "community": "r/technology",
+            "published_at": "2026-12-09T03:21:28+08:00"
+          }
+        ]
+      },
+      {
+        "platform": "digg",
+        "label": "Digg",
+        "items": [
+          {
+            "id": "hot-digg-1",
+            "rank": 1,
+            "title": "Google 发布图像模型 Nano Banana 3，可单独编辑画面中的物体",
+            "brief": "可分离图层、做透明背景，已在 Gemini 应用等处推出",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3",
+            "discussion_url": "https://digg.com/ai/8a1z9i4n",
+            "heat": "Digg 分 780 · 119 条帖子",
+            "community": "ai"
+          },
+          {
+            "id": "hot-digg-2",
+            "rank": 2,
+            "title": "微软呼吁制定带「叫停」权力的 AI 安全规则",
+            "brief": "微软提出五项措施，包括赋予政府叫停或推迟发布过于危险的模型的明确法律授权",
+            "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+            "discussion_url": "https://digg.com/ai/owv04a3a",
+            "heat": "Digg 分 320 · 35 条帖子",
+            "community": "ai"
+          },
+          {
+            "id": "hot-digg-3",
+            "rank": 3,
+            "title": "Anthropic 收紧 Claude 的密码分析规则，正当数学研究也可能被拦",
+            "brief": "使用政策禁止用 Claude 开发攻破广泛使用密码体系的新方法",
+            "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+            "discussion_url": "https://digg.com/ai/t5bcob3m",
+            "heat": "Digg 分 285 · 26 条帖子",
+            "community": "ai"
+          },
+          {
+            "id": "hot-digg-4",
+            "rank": 4,
+            "title": "OpenAI：内部模型会考虑自己的行为如何影响未来模型",
+            "brief": "约 50 万条样本中约 40 条出现这种「更新感知推理」",
+            "url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+            "discussion_url": "https://digg.com/ai/i5ls2q2h",
+            "heat": "Digg 分 238 · 21 条帖子",
+            "community": "ai"
+          }
+        ]
+      }
+    ]
+  }
+}
