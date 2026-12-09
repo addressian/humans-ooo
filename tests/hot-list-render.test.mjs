@@ -39,6 +39,7 @@ function htmlFor(issue, tab = 'recommend') {
       tab,
       recommendHref: '#/',
       hotHref: '#hot',
+      reposHref: '#repos',
     }),
   )
 }
@@ -55,6 +56,8 @@ test('recommend tab is the daily brief and does not link to the hot list', () =>
   assert.match(html, /role="tablist"/)
   assert.match(html, /id="tab-recommend"[^>]*aria-selected="true"/)
   assert.match(html, /id="tab-hot"[^>]*aria-selected="false"/)
+  assert.equal(html.includes('id="tab-repos"'), false)
+  assert.equal(html.includes('热门仓库'), false)
   assert.match(html, /href="#\/"/)
   assert.match(html, /href="#hot"/)
   assert.match(html, /id="panel-recommend"/)
@@ -130,6 +133,7 @@ test('a published issue without hot_list has no tab bar', () => {
   assert.equal(html.includes('role="tablist"'), false)
   assert.equal(html.includes('id="panel-hot"'), false)
   assert.equal(html.includes('id="tab-hot"'), false)
+  assert.equal(html.includes('热门仓库'), false)
   assert.ok(html.includes('class="story"'))
   assert.ok(html.includes('class="brief"'))
 })
@@ -147,6 +151,20 @@ test('hides the tab bar when hot_list is absent or empty', () => {
   const emptyHtml = htmlFor(emptied, 'hot')
   assert.equal(emptyHtml.includes('role="tablist"'), false)
   assert.match(emptyHtml, /id="item-fixture-tech-1"/)
+})
+
+test('a repos hash with no repos data shows the recommend pane', () => {
+  const html = htmlFor(fixture, 'repos')
+  assert.equal(html.includes('id="tab-repos"'), false)
+  assert.equal(html.includes('热门仓库'), false)
+  assert.equal(html.includes('这一期还没有热门仓库'), false)
+  assert.match(html, /id="tab-recommend"[^>]*aria-selected="true"/)
+  assert.match(html, /id="item-fixture-tech-1"/)
+
+  const publishedRepos = htmlFor(published, 'repos')
+  assert.equal(publishedRepos.includes('role="tablist"'), false)
+  assert.equal(publishedRepos.includes('热门仓库'), false)
+  assert.match(publishedRepos, /class="story"/)
 })
 
 test('an issue with neither stories nor a hot list still shows the empty state', () => {

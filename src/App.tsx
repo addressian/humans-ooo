@@ -208,6 +208,7 @@ export function App({ source }: { source: DataSource }) {
             tab={route.tab}
             recommendHref={issueTabHref(route.name, route.name === 'issue' ? route.issueId : undefined, 'recommend')}
             hotHref={issueTabHref(route.name, route.name === 'issue' ? route.issueId : undefined, 'hot')}
+            reposHref={issueTabHref(route.name, route.name === 'issue' ? route.issueId : undefined, 'repos')}
           />
         )
       } else if (issueError && loadedFor === key) body = <OfflineStatus onRetry={onRefresh} />

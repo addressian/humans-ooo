@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://addressian.github.io/humans-ooo/data/schema/issue.v1.json",
   "title": "人类续命指南 issue v1",
-  "description": "One daily briefing (schema_version 1 or 2; 2 adds the optional editorial block). Optional hot_list may appear on either version. Fields may be added in later revisions of this schema. Existing fields and required keys stay. Consumers should ignore unknown fields. Producers must not remove or rename a published field.",
+  "description": "One daily briefing (schema_version 1 or 2; 2 adds the optional editorial block). Optional hot_list and repos may appear on either version. Fields may be added in later revisions of this schema. Existing fields and required keys stay. Consumers should ignore unknown fields. Producers must not remove or rename a published field.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,7 +20,7 @@
         1,
         2
       ],
-      "description": "1 = no editorial layer; 2 = may carry `editorial`. Either version may carry optional `hot_list`."
+      "description": "1 = no editorial layer; 2 = may carry `editorial`. Either version may carry optional `hot_list` and optional `repos`."
     },
     "issue_id": {
       "type": "string",
@@ -74,6 +74,9 @@
     "hot_list": {
       "description": "Optional 24-hour hot list, grouped by platform in the given order. Omit the whole field when no platform has items. Not an editorial section, and not ranked against section items.",
       "$ref": "#/$defs/hotList"
+    },
+    "repos": {
+      "$ref": "#/$defs/repos"
     }
   },
   "$defs": {
@@ -421,6 +424,250 @@
           "$ref": "#/$defs/offsetDateTime"
         }
       }
-    }
+    },
+      "reposDate": {
+        "type": "string",
+        "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$"
+      },
+      "reposOffsetDateTime": {
+        "type": "string",
+        "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9][+-](?:0[0-9]|1[0-4]):[0-5][0-9]$"
+      },
+      "reposList": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "period",
+          "as_of",
+          "sources",
+          "items"
+        ],
+        "properties": {
+          "period": {
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly"
+            ]
+          },
+          "as_of": {
+            "$ref": "#/$defs/reposDate"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/reposSource"
+            }
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 40,
+            "items": {
+              "$ref": "#/$defs/reposRepo"
+            }
+          }
+        }
+      },
+      "reposSource": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "url",
+          "status",
+          "stale",
+          "list_date"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,30}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "failed"
+            ],
+            "description": "failed = page could not be read; the source has no items."
+          },
+          "stale": {
+            "type": "boolean",
+            "description": "true when the page's own list date is older than as_of."
+          },
+          "list_date": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/reposDate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Date printed on the source page; null if it prints none."
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "reposRepo": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "full_name",
+          "owner",
+          "name",
+          "url",
+          "description",
+          "description_origin",
+          "language",
+          "home_source",
+          "entries"
+        ],
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "description": "Chinese gloss of the repo's About (or README summary). Reader clamps to 3 lines."
+          },
+          "description_origin": {
+            "enum": [
+              "about",
+              "readme"
+            ]
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "home_source": {
+            "type": "string",
+            "description": "Source id the repo is listed under; must be one of its entries' sources. Fresh sources win over stale ones."
+          },
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/reposEntry"
+            }
+          }
+        }
+      },
+      "reposEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "rank",
+          "stars_total",
+          "stars_approx",
+          "delta",
+          "delta_approx"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "stars_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stars_approx": {
+            "type": "boolean",
+            "description": "true when the source printed a rounded figure such as 9.8k."
+          },
+          "delta": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Stars gained in the list's period (today / this week / this month); null if the source gives none."
+          },
+          "delta_approx": {
+            "type": "boolean"
+          }
+        }
+      },
+      "repos": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "as_of",
+          "generated_at",
+          "carried_over",
+          "lists"
+        ],
+        "properties": {
+          "as_of": {
+            "$ref": "#/$defs/reposDate",
+            "description": "The workday (Asia/Shanghai) the lists belong to. Equals issue_id on a normal weekday; the previous workday on a weekend."
+          },
+          "generated_at": {
+            "$ref": "#/$defs/reposOffsetDateTime",
+            "description": "When the digest was generated."
+          },
+          "carried_over": {
+            "type": "boolean",
+            "description": "true when as_of != issue_id (weekend issue shows the last workday's lists)."
+          },
+          "lists": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "$ref": "#/$defs/reposList"
+            }
+          }
+        },
+        "description": "Hot GitHub repos (top 10 of GitHub Trending / OSS Today / GitTrend per period). Optional; schema_version 2."
+      }
   }
 }

@@ -1,21 +1,34 @@
 import { useEffect, useState } from 'react'
 
-export type IssueTab = 'recommend' | 'hot'
+export type IssueTab = 'recommend' | 'hot' | 'repos'
+
+const ISSUE_TABS: readonly IssueTab[] = ['recommend', 'hot', 'repos']
 
 export type Route =
   | { readonly name: 'latest'; readonly tab: IssueTab }
   | { readonly name: 'history' }
   | { readonly name: 'issue'; readonly issueId: string; readonly tab: IssueTab }
 
+function tabFromSegment(segment: string | undefined): IssueTab {
+  switch (segment) {
+    case 'hot':
+      return 'hot'
+    case 'repos':
+      return 'repos'
+    default:
+      return 'recommend'
+  }
+}
+
 export function parseHash(hash: string): Route {
   const path = hash.startsWith('#') ? hash.slice(1) : hash
   if (path === '/history') return { name: 'history' }
-  if (path === '' || path === '/' || path === 'hot' || path === '/hot') {
-    const tab: IssueTab = path === 'hot' || path === '/hot' ? 'hot' : 'recommend'
-    return { name: 'latest', tab }
+  if (path === '' || path === '/' || path === 'hot' || path === '/hot' || path === 'repos' || path === '/repos') {
+    const segment = path === '/hot' ? 'hot' : path === '/repos' ? 'repos' : path
+    return { name: 'latest', tab: tabFromSegment(segment === '/' || segment === '' ? undefined : segment) }
   }
-  const issue = /^\/issues\/(\d{4}-\d{2}-\d{2})(\/hot)?$/.exec(path)
-  if (issue?.[1]) return { name: 'issue', issueId: issue[1], tab: issue[2] ? 'hot' : 'recommend' }
+  const issue = /^\/issues\/(\d{4}-\d{2}-\d{2})(?:\/(hot|repos))?$/.exec(path)
+  if (issue?.[1]) return { name: 'issue', issueId: issue[1], tab: tabFromSegment(issue[2]) }
   return { name: 'latest', tab: 'recommend' }
 }
 
@@ -36,24 +49,49 @@ export function routeKey(route: Route): string {
 
 export function issueTabHref(name: 'latest' | 'issue', issueId: string | undefined, tab: IssueTab): string {
   if (name === 'issue' && issueId) {
-    return tab === 'hot' ? `#/issues/${issueId}/hot` : `#/issues/${issueId}`
+    switch (tab) {
+      case 'recommend':
+        return `#/issues/${issueId}`
+      case 'hot':
+        return `#/issues/${issueId}/hot`
+      case 'repos':
+        return `#/issues/${issueId}/repos`
+      default: {
+        const neverTab: never = tab
+        return neverTab
+      }
+    }
   }
-  return tab === 'hot' ? '#hot' : '#/'
+  switch (tab) {
+    case 'recommend':
+      return '#/'
+    case 'hot':
+      return '#hot'
+    case 'repos':
+      return '#repos'
+    default: {
+      const neverTab: never = tab
+      return neverTab
+    }
+  }
 }
 
-/** Arrow keys move between the two issue tabs. Home and End jump to the ends. */
-export function nextIssueTab(current: IssueTab, key: string): IssueTab | null {
+/** Arrow keys move between the visible issue tabs. Home and End jump to the ends. */
+export function nextIssueTab(current: IssueTab, key: string, tabs: readonly IssueTab[] = ISSUE_TABS): IssueTab | null {
+  if (tabs.length === 0) return null
+  const index = tabs.indexOf(current)
+  const at = index >= 0 ? index : 0
   switch (key) {
     case 'ArrowRight':
     case 'ArrowDown':
-      return current === 'recommend' ? 'hot' : 'recommend'
+      return tabs[(at + 1) % tabs.length] ?? null
     case 'ArrowLeft':
     case 'ArrowUp':
-      return current === 'hot' ? 'recommend' : 'hot'
+      return tabs[(at - 1 + tabs.length) % tabs.length] ?? null
     case 'Home':
-      return 'recommend'
+      return tabs[0] ?? null
     case 'End':
-      return 'hot'
+      return tabs[tabs.length - 1] ?? null
     default:
       return null
   }

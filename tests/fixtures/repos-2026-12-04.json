@@ -1,0 +1,968 @@
+{
+ "as_of": "2026-12-04",
+ "generated_at": "2026-12-04T09:16:00+08:00",
+ "carried_over": false,
+ "lists": [
+  {
+   "period": "daily",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "id": "github-trending",
+     "label": "GitHub Trending",
+     "url": "https://github.com/trending?since=daily",
+     "status": "ok",
+     "stale": false,
+     "list_date": "2026-12-04"
+    },
+    {
+     "id": "oss-today",
+     "label": "OSS Today",
+     "url": "https://osstoday.dev/",
+     "status": "ok",
+     "stale": false,
+     "list_date": "2026-12-04"
+    },
+    {
+     "id": "gittrend",
+     "label": "GitTrend",
+     "url": "https://gittrend.io/",
+     "status": "ok",
+     "stale": true,
+     "list_date": "2026-12-02",
+     "note": "来源页面的榜单日期是 2026-12-02，不是 2026-12-04 的榜，仅供参考"
+    }
+   ],
+   "items": [
+    {
+     "full_name": "elementalsouls/Claude-BugHunter",
+     "owner": "elementalsouls",
+     "name": "Claude-BugHunter",
+     "url": "https://github.com/elementalsouls/Claude-BugHunter",
+     "description": "面向漏洞挖掘与外部红队工作的 Claude Code 技能包：85 个技能、16 个斜杠命令、涵盖 24 类核心漏洞的 681 条已披露报告模式，以及企业身份与基础设施攻击矩阵。",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 1,
+       "stars_total": 34479,
+       "stars_approx": false,
+       "delta": 1422,
+       "delta_approx": false
+      },
+      {
+       "source": "oss-today",
+       "rank": 5,
+       "stars_total": 34400,
+       "stars_approx": true,
+       "delta": 1300,
+       "delta_approx": true
+      },
+      {
+       "source": "gittrend",
+       "rank": 3,
+       "stars_total": 33900,
+       "stars_approx": true,
+       "delta": 1400,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "obra/superpowers",
+     "owner": "obra",
+     "name": "superpowers",
+     "url": "https://github.com/obra/superpowers",
+     "description": "一个行之有效的智能体技能框架与软件开发方法论。",
+     "description_origin": "about",
+     "language": "Shell",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 2,
+       "stars_total": 332269,
+       "stars_approx": false,
+       "delta": 904,
+       "delta_approx": false
+      },
+      {
+       "source": "oss-today",
+       "rank": 10,
+       "stars_total": 332200,
+       "stars_approx": true,
+       "delta": 872,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "HKUDS/CLI-Anything",
+     "owner": "HKUDS",
+     "name": "CLI-Anything",
+     "url": "https://github.com/HKUDS/CLI-Anything",
+     "description": "“CLI-Anything：让所有软件都成为智能体原生”——CLI-Hub：https://clianything.cc/",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 3,
+       "stars_total": 70559,
+       "stars_approx": false,
+       "delta": 585,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "jingyaogong/minimind",
+     "owner": "jingyaogong",
+     "name": "minimind",
+     "url": "https://github.com/jingyaogong/minimind",
+     "description": "🧠 两小时从 0 训出你的 64M 大模型。",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 4,
+       "stars_total": 75290,
+       "stars_approx": false,
+       "delta": 513,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "cursor/plugins",
+     "owner": "cursor",
+     "name": "plugins",
+     "url": "https://github.com/cursor/plugins",
+     "description": "Cursor 插件规范与官方插件。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 5,
+       "stars_total": 21379,
+       "stars_approx": false,
+       "delta": 290,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "firecrawl/firecrawl",
+     "owner": "firecrawl",
+     "name": "firecrawl",
+     "url": "https://github.com/firecrawl/firecrawl",
+     "description": "Firecrawl 是让你的智能体更聪明的知识基础设施：把智能体连接到网络，以及我们的“亚历山大图书馆”（Alexandria，包罗万象的资料库）。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 6,
+       "stars_total": 216270,
+       "stars_approx": false,
+       "delta": 966,
+       "delta_approx": false
+      },
+      {
+       "source": "oss-today",
+       "rank": 9,
+       "stars_total": 216200,
+       "stars_approx": true,
+       "delta": 876,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "nginx/nginx",
+     "owner": "nginx",
+     "name": "nginx",
+     "url": "https://github.com/nginx/nginx",
+     "description": "NGINX 官方开源仓库。",
+     "description_origin": "about",
+     "language": "C",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 7,
+       "stars_total": 34358,
+       "stars_approx": false,
+       "delta": 119,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "openvinotoolkit/openvino",
+     "owner": "openvinotoolkit",
+     "name": "openvino",
+     "url": "https://github.com/openvinotoolkit/openvino",
+     "description": "OpenVINO™ 是用于优化和部署 AI 推理的开源工具包。",
+     "description_origin": "about",
+     "language": "C++",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 8,
+       "stars_total": 13745,
+       "stars_approx": false,
+       "delta": 126,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "cathrynlavery/diagram-design",
+     "owner": "cathrynlavery",
+     "name": "diagram-design",
+     "url": "https://github.com/cathrynlavery/diagram-design",
+     "description": "面向 Claude Code、Codex、GitHub Copilot、Cursor、Factory Droid、Qoder 和 Pi 的编辑级图表设计：54 种图表类型，自包含 HTML + SVG，无阴影，无 Mermaid 式粗糙感。",
+     "description_origin": "about",
+     "language": "HTML",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 9,
+       "stars_total": 78589,
+       "stars_approx": false,
+       "delta": 759,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "mvanhorn/last30days-skill",
+     "owner": "mvanhorn",
+     "name": "last30days-skill",
+     "url": "https://github.com/mvanhorn/last30days-skill",
+     "description": "“排名第一”的智能体社交搜索引擎。AI 智能体技能，可跨 Reddit、X、YouTube、TikTok、HN、Polymarket 等 15+ 来源研究任意主题。",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 10,
+       "stars_total": 80236,
+       "stars_approx": false,
+       "delta": 689,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "wrong-nebula/forma",
+     "owner": "wrong-nebula",
+     "name": "forma",
+     "url": "https://github.com/wrong-nebula/forma",
+     "description": "用纯 Rust 重写的无头 Blender，仅 1.2 MB，专为 AI 智能体打造——3D B-rep 建模引擎、命令行工具和 MCP 服务器。",
+     "description_origin": "about",
+     "language": "Rust",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 1,
+       "stars_total": 5000,
+       "stars_approx": true,
+       "delta": 3400,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "stablyai/orca",
+     "owner": "stablyai",
+     "name": "orca",
+     "url": "https://github.com/stablyai/orca",
+     "description": "Orca 让你用自己的订阅（如 Claude Code、Grok、Agy、Codex）运行一整队机器人。支持桌面端、移动端和远程运行时。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 2,
+       "stars_total": 154200,
+       "stars_approx": true,
+       "delta": 2700,
+       "delta_approx": true
+      },
+      {
+       "source": "gittrend",
+       "rank": 1,
+       "stars_total": 153500,
+       "stars_approx": true,
+       "delta": 2300,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "mxhm11cr/WSM",
+     "owner": "mxhm11cr",
+     "name": "WSM",
+     "url": "https://github.com/mxhm11cr/WSM",
+     "description": "在 Windows 桌面上运行 macOS 应用，带后台运行时和集成的应用窗口。",
+     "description_origin": "about",
+     "language": "C++",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 3,
+       "stars_total": 2200,
+       "stars_approx": true,
+       "delta": 1500,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "BaaRai/ARTEX",
+     "owner": "BaaRai",
+     "name": "ARTEX",
+     "url": "https://github.com/BaaRai/ARTEX",
+     "description": "ARTEX：AI 自主渗透测试系统。可自托管、与模型无关、结论有证据支撑。是 Autumn-27/ARTEX 的社区延续版本，AGPL-3.0 许可。",
+     "description_origin": "about",
+     "language": "Go",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 4,
+       "stars_total": 31200,
+       "stars_approx": true,
+       "delta": 1400,
+       "delta_approx": true
+      },
+      {
+       "source": "gittrend",
+       "rank": 4,
+       "stars_total": 30600,
+       "stars_approx": true,
+       "delta": 1400,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "morluto/rea",
+     "owner": "morluto",
+     "name": "rea",
+     "url": "https://github.com/morluto/rea",
+     "description": "借助智能体逆向一切：从应用行为到原生二进制。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 6,
+       "stars_total": 488500,
+       "stars_approx": true,
+       "delta": 1200,
+       "delta_approx": true
+      },
+      {
+       "source": "gittrend",
+       "rank": 6,
+       "stars_total": 488100,
+       "stars_approx": true,
+       "delta": 1200,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "pingdotgg/t3code",
+     "owner": "pingdotgg",
+     "name": "t3code",
+     "url": "https://github.com/pingdotgg/t3code",
+     "description": "在任意电脑或手机上控制 Claude Code、Codex 等的最佳方式。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 7,
+       "stars_total": 88500,
+       "stars_approx": true,
+       "delta": 1200,
+       "delta_approx": true
+      },
+      {
+       "source": "gittrend",
+       "rank": 7,
+       "stars_total": 88200,
+       "stars_approx": true,
+       "delta": 1100,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "janestreet/agent_skills",
+     "owner": "janestreet",
+     "name": "agent_skills",
+     "url": "https://github.com/janestreet/agent_skills",
+     "description": "智能体技能（Agent skills）。",
+     "description_origin": "about",
+     "language": "来源未标注",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 8,
+       "stars_total": 15300,
+       "stars_approx": true,
+       "delta": 1100,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "QuixiAI/nvdriver",
+     "owner": "QuixiAI",
+     "name": "nvdriver",
+     "url": "https://github.com/QuixiAI/nvdriver",
+     "description": "（仓库无描述）",
+     "description_origin": "about",
+     "language": "Rust",
+     "home_source": "gittrend",
+     "entries": [
+      {
+       "source": "gittrend",
+       "rank": 2,
+       "stars_total": 6100,
+       "stars_approx": true,
+       "delta": 1500,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "laravel/rust",
+     "owner": "laravel",
+     "name": "rust",
+     "url": "https://github.com/laravel/rust",
+     "description": "Laravel Rust 是面向雄心勃勃应用的全栈 Web 框架。",
+     "description_origin": "about",
+     "language": "Rust",
+     "home_source": "gittrend",
+     "entries": [
+      {
+       "source": "gittrend",
+       "rank": 5,
+       "stars_total": 2200,
+       "stars_approx": true,
+       "delta": 1200,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "VoltAgent/awesome-design-md",
+     "owner": "VoltAgent",
+     "name": "awesome-design-md",
+     "url": "https://github.com/VoltAgent/awesome-design-md",
+     "description": "一组依据知名品牌设计系统分析得出的 DESIGN.md 文件集合；放进项目，即可让编码智能体生成风格一致的界面。",
+     "description_origin": "about",
+     "language": "来源未标注",
+     "home_source": "gittrend",
+     "entries": [
+      {
+       "source": "gittrend",
+       "rank": 8,
+       "stars_total": 132000,
+       "stars_approx": true,
+       "delta": 1100,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "Nutlope/hallmark",
+     "owner": "Nutlope",
+     "name": "hallmark",
+     "url": "https://github.com/Nutlope/hallmark",
+     "description": "面向 Claude Code、Cursor 和 Codex 的“反 AI 烂设计”设计技能。",
+     "description_origin": "about",
+     "language": "CSS",
+     "home_source": "gittrend",
+     "entries": [
+      {
+       "source": "gittrend",
+       "rank": 9,
+       "stars_total": 66100,
+       "stars_approx": true,
+       "delta": 907,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "baidu/Unlimited-SVG",
+     "owner": "baidu",
+     "name": "Unlimited-SVG",
+     "url": "https://github.com/baidu/Unlimited-SVG",
+     "description": "Unlimited SVG Works：Trace On——把视觉世界投射为 SVG，万物皆可 SVG。",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "gittrend",
+     "entries": [
+      {
+       "source": "gittrend",
+       "rank": 10,
+       "stars_total": 2400,
+       "stars_approx": true,
+       "delta": 734,
+       "delta_approx": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "period": "weekly",
+   "as_of": "2026-12-04",
+   "sources": [
+    {
+     "id": "github-trending",
+     "label": "GitHub Trending",
+     "url": "https://github.com/trending?since=weekly",
+     "status": "ok",
+     "stale": false,
+     "list_date": "2026-12-04"
+    },
+    {
+     "id": "oss-today",
+     "label": "OSS Today",
+     "url": "https://osstoday.dev/?period=weekly",
+     "status": "ok",
+     "stale": false,
+     "list_date": "2026-12-04"
+    }
+   ],
+   "items": [
+    {
+     "full_name": "backnotprop/plannotator",
+     "owner": "backnotprop",
+     "name": "plannotator",
+     "url": "https://github.com/backnotprop/plannotator",
+     "description": "让你始终掌控智能体的工作区：制定、决策、规划、批注、审查代码、与团队共享，并一键把全部反馈发送给智能体。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 1,
+       "stars_total": 16359,
+       "stars_approx": false,
+       "delta": 1153,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "google-labs-code/stitch-skills",
+     "owner": "google-labs-code",
+     "name": "stitch-skills",
+     "url": "https://github.com/google-labs-code/stitch-skills",
+     "description": "为 Stitch MCP 服务器设计的智能体技能库。每个技能遵循 Agent Skills 开放标准，兼容 Antigravity、Gemini CLI、Claude Code、Cursor 等编码智能体。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 2,
+       "stars_total": 16139,
+       "stars_approx": false,
+       "delta": 2852,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "GoogleChrome/modern-web-guidance-src",
+     "owner": "GoogleChrome",
+     "name": "modern-web-guidance-src",
+     "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
+     "description": "让你的编码智能体及时掌握最新的 Web 最佳实践。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 3,
+       "stars_total": 12513,
+       "stars_approx": false,
+       "delta": 1319,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "n8n-io/nod",
+     "owner": "n8n-io",
+     "name": "nod",
+     "url": "https://github.com/n8n-io/nod",
+     "description": "开源的个人智能体，拥有自己的电脑：在真实网站上帮你追发票、准备通话、取消试用，行动前会先询问你。在你自己的机器上运行，模型可自选。出品方：n8n。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 4,
+       "stars_total": 6568,
+       "stars_approx": false,
+       "delta": 2652,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "alibaba/open-code-review",
+     "owner": "alibaba",
+     "name": "open-code-review",
+     "url": "https://github.com/alibaba/open-code-review",
+     "description": "安全、快速、高效，经过阿里巴巴规模验证。混合架构的代码评审工具：确定性流水线 + LLM 智能体，给出精确到行的评论，内置多语言规则集（空指针、线程安全、XSS、SQL 注入），兼容 OpenAI 与 Anthropic。",
+     "description_origin": "about",
+     "language": "Go",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 5,
+       "stars_total": 58059,
+       "stars_approx": false,
+       "delta": 1511,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "mvanhorn/last30days-skill",
+     "owner": "mvanhorn",
+     "name": "last30days-skill",
+     "url": "https://github.com/mvanhorn/last30days-skill",
+     "description": "“排名第一”的智能体社交搜索引擎。AI 智能体技能，可跨 Reddit、X、YouTube、TikTok、HN、Polymarket 等 15+ 来源研究任意主题。",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 6,
+       "stars_total": 80236,
+       "stars_approx": false,
+       "delta": 4623,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "ChromeDevTools/chrome-devtools-mcp",
+     "owner": "ChromeDevTools",
+     "name": "chrome-devtools-mcp",
+     "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+     "description": "面向编码智能体的 Chrome DevTools。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 7,
+       "stars_total": 60375,
+       "stars_approx": false,
+       "delta": 933,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "tradermonty/claude-trading-skills",
+     "owner": "tradermonty",
+     "name": "claude-trading-skills",
+     "url": "https://github.com/tradermonty/claude-trading-skills",
+     "description": "面向股票投资者和交易者的 Claude Code 技能：市场分析、技术图表、经济日历、选股筛选与交易策略开发。",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 8,
+       "stars_total": 9653,
+       "stars_approx": false,
+       "delta": 1089,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "ag-ui-protocol/ag-ui",
+     "owner": "ag-ui-protocol",
+     "name": "ag-ui",
+     "url": "https://github.com/ag-ui-protocol/ag-ui",
+     "description": "AG-UI：智能体—用户交互协议，把智能体带入前端应用。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 9,
+       "stars_total": 22577,
+       "stars_approx": false,
+       "delta": 753,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "meta/astryx",
+     "owner": "meta",
+     "name": "astryx",
+     "url": "https://github.com/meta/astryx",
+     "description": "开源设计系统，完全可定制，并为智能体做好准备。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 10,
+       "stars_total": 34745,
+       "stars_approx": false,
+       "delta": 1409,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "stablyai/orca",
+     "owner": "stablyai",
+     "name": "orca",
+     "url": "https://github.com/stablyai/orca",
+     "description": "Orca 让你用自己的订阅（如 Claude Code、Grok、Agy、Codex）运行一整队机器人。支持桌面端、移动端和远程运行时。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 1,
+       "stars_total": 154200,
+       "stars_approx": true,
+       "delta": 13900,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "elementalsouls/Claude-BugHunter",
+     "owner": "elementalsouls",
+     "name": "Claude-BugHunter",
+     "url": "https://github.com/elementalsouls/Claude-BugHunter",
+     "description": "面向漏洞挖掘与外部红队工作的 Claude Code 技能包：85 个技能、16 个斜杠命令、涵盖 24 类核心漏洞的 681 条已披露报告模式，以及企业身份与基础设施攻击矩阵。",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 2,
+       "stars_total": 34400,
+       "stars_approx": true,
+       "delta": 10000,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "BaaRai/ARTEX",
+     "owner": "BaaRai",
+     "name": "ARTEX",
+     "url": "https://github.com/BaaRai/ARTEX",
+     "description": "ARTEX：AI 自主渗透测试系统。可自托管、与模型无关、结论有证据支撑。是 Autumn-27/ARTEX 的社区延续版本，AGPL-3.0 许可。",
+     "description_origin": "about",
+     "language": "Go",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 3,
+       "stars_total": 31200,
+       "stars_approx": true,
+       "delta": 9100,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "morluto/rea",
+     "owner": "morluto",
+     "name": "rea",
+     "url": "https://github.com/morluto/rea",
+     "description": "借助智能体逆向一切：从应用行为到原生二进制。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 4,
+       "stars_total": 488500,
+       "stars_approx": true,
+       "delta": 8800,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "pingdotgg/t3code",
+     "owner": "pingdotgg",
+     "name": "t3code",
+     "url": "https://github.com/pingdotgg/t3code",
+     "description": "在任意电脑或手机上控制 Claude Code、Codex 等的最佳方式。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 5,
+       "stars_total": 88500,
+       "stars_approx": true,
+       "delta": 7600,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "QuixiAI/nvdriver",
+     "owner": "QuixiAI",
+     "name": "nvdriver",
+     "url": "https://github.com/QuixiAI/nvdriver",
+     "description": "（仓库无描述）",
+     "description_origin": "about",
+     "language": "Rust",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 6,
+       "stars_total": 6300,
+       "stars_approx": true,
+       "delta": 6300,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "firecrawl/firecrawl",
+     "owner": "firecrawl",
+     "name": "firecrawl",
+     "url": "https://github.com/firecrawl/firecrawl",
+     "description": "Firecrawl 是让你的智能体更聪明的知识基础设施：把智能体连接到网络，以及我们的“亚历山大图书馆”（Alexandria，包罗万象的资料库）。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 7,
+       "stars_total": 216200,
+       "stars_approx": true,
+       "delta": 5400,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "XiaoYouChR/Ghost-Downloader-3",
+     "owner": "XiaoYouChR",
+     "name": "Ghost-Downloader-3",
+     "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+     "description": "你唯一需要的下载器——下载器的集大成者。",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 8,
+       "stars_total": 24200,
+       "stars_approx": true,
+       "delta": 5200,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "mattpocock/skills",
+     "owner": "mattpocock",
+     "name": "skills",
+     "url": "https://github.com/mattpocock/skills",
+     "description": "给真正的工程师用的技能集，直接来自作者的 .agents 目录。",
+     "description_origin": "about",
+     "language": "Shell",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 9,
+       "stars_total": 338600,
+       "stars_approx": true,
+       "delta": 5000,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "wrong-nebula/forma",
+     "owner": "wrong-nebula",
+     "name": "forma",
+     "url": "https://github.com/wrong-nebula/forma",
+     "description": "用纯 Rust 重写的无头 Blender，仅 1.2 MB，专为 AI 智能体打造——3D B-rep 建模引擎、命令行工具和 MCP 服务器。",
+     "description_origin": "about",
+     "language": "Rust",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 10,
+       "stars_total": 5000,
+       "stars_approx": true,
+       "delta": 5000,
+       "delta_approx": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

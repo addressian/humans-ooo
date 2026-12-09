@@ -80,6 +80,57 @@ export interface HotList {
   platforms: HotPlatform[]
 }
 
+export type RepoPeriod = 'daily' | 'weekly' | 'monthly'
+
+export type RepoDescriptionOrigin = 'about' | 'readme'
+
+export type RepoSourceStatus = 'ok' | 'failed'
+
+export interface RepoEntry {
+  source: string
+  rank: number
+  stars_total: number
+  stars_approx: boolean
+  delta: number | null
+  delta_approx: boolean
+}
+
+export interface RepoItem {
+  full_name: string
+  owner: string
+  name: string
+  url: string
+  description: string
+  description_origin: RepoDescriptionOrigin
+  language: string | null
+  home_source: string
+  entries: RepoEntry[]
+}
+
+export interface RepoSource {
+  id: string
+  label: string
+  url: string
+  status: RepoSourceStatus
+  stale: boolean
+  list_date: string | null
+  note?: string
+}
+
+export interface RepoList {
+  period: RepoPeriod
+  as_of: string
+  sources: RepoSource[]
+  items: RepoItem[]
+}
+
+export interface Repos {
+  as_of: string
+  generated_at: string
+  carried_over: boolean
+  lists: RepoList[]
+}
+
 export interface Issue {
   schema_version: number
   issue_id: string
@@ -93,6 +144,7 @@ export interface Issue {
   limitations?: string
   editorial?: Editorial
   hot_list?: HotList
+  repos?: Repos
 }
 
 export interface IndexSection {
