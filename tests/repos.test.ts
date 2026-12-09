@@ -10,7 +10,6 @@ import {
   groupWindowLabel,
   knownLanguage,
   rankChip,
-  repoListDate,
   staleSourceNote,
   visibleRepoLists,
 } from '../src/data/repos.ts'
@@ -68,8 +67,6 @@ test('stars and deltas use exact grouping or a one-decimal compact form', () => 
 })
 
 test('dates, stale chips, and group labels follow the list', () => {
-  assert.equal(repoListDate('2026-12-09'), '12月9日（周三）')
-  assert.equal(repoListDate('2026-12-04'), '12月4日（周五）')
   const gittrend = daily.lists[0]!.sources.find((source) => source.id === 'gittrend')
   const github = daily.lists[0]!.sources.find((source) => source.id === 'github-trending')
   assert.ok(gittrend && github)

@@ -1,13 +1,7 @@
-import { monthDay, weekdayShort } from '../format.ts'
+import { monthDay } from '../format.ts'
 import type { RepoEntry, RepoItem, RepoList, RepoPeriod, RepoSource, Repos } from './types.ts'
 
 const PERIODS: readonly RepoPeriod[] = ['daily', 'weekly', 'monthly']
-
-const PERIOD_TITLE: Record<RepoPeriod, string> = {
-  daily: '今日榜',
-  weekly: '本周榜',
-  monthly: '本月榜',
-}
 
 const PERIOD_SHORT: Record<RepoPeriod, string> = {
   daily: '今日',
@@ -22,10 +16,6 @@ export interface RepoGroup {
 
 export function isRepoPeriod(value: string): value is RepoPeriod {
   return value === 'daily' || value === 'weekly' || value === 'monthly'
-}
-
-export function periodTitle(period: RepoPeriod): string {
-  return PERIOD_TITLE[period]
 }
 
 export function periodShort(period: RepoPeriod): string {
@@ -44,11 +34,6 @@ export function knownLanguage(language: string | null): string | null {
   const trimmed = language.trim()
   if (!trimmed || trimmed === '来源未标注') return null
   return trimmed
-}
-
-/** 12月9日（周三）. */
-export function repoListDate(date: string): string {
-  return `${monthDay(date)}（${weekdayShort(date)}）`
 }
 
 function formatExact(value: number): string {

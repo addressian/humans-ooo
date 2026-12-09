@@ -614,12 +614,6 @@ main {
   text-autospace: normal;
 }
 
-.periods .repo-note {
-  margin: 0 0 0 auto;
-}
-
-.repo-note .hot-window { margin-right: 0.7em; }
-
 .repo-foot {
   margin: 20px 0 0;
   padding-top: 12px;
@@ -644,7 +638,7 @@ main {
   text-autospace: normal;
 }
 
-.repo-note + .repo-group h3,
+.repo-group:first-child h3,
 .periods + .repo-group h3 { margin-top: 18px; }
 
 .repo-group h3 a {

@@ -9,10 +9,8 @@ import {
   knownLanguage,
   otherEntries,
   periodShort,
-  periodTitle,
   rankChip,
   repoDomId,
-  repoListDate,
   staleSourceNote,
   visibleRepoLists,
 } from '../data/repos'
@@ -83,12 +81,10 @@ function RepoCard({ list, item }: { list: RepoListData; item: RepoItem }) {
 function PeriodSwitch({
   periods,
   active,
-  dateLabel,
   onSelect,
 }: {
   periods: readonly RepoPeriod[]
   active: RepoPeriod
-  dateLabel: string
   onSelect: (period: RepoPeriod) => void
 }) {
   return (
@@ -98,7 +94,6 @@ function PeriodSwitch({
           {periodShort(period)}
         </button>
       ))}
-      <span className="repo-note">{dateLabel}</span>
     </nav>
   )
 }
@@ -119,22 +114,10 @@ export function RepoList({
 
   const groups = groupReposBySource(active)
   const failed = failedSourceLabels(active)
-  const dateLabel = repoListDate(active.as_of)
-  const severalPeriods = lists.length > 1
   return (
     <>
-      {severalPeriods ? (
-        <PeriodSwitch
-          periods={lists.map((list) => list.period)}
-          active={active.period}
-          dateLabel={dateLabel}
-          onSelect={setPeriod}
-        />
-      ) : (
-        <p className="repo-note">
-          <span className="hot-window">{periodTitle(active.period)}</span>
-          {dateLabel}
-        </p>
+      {lists.length > 1 && (
+        <PeriodSwitch periods={lists.map((list) => list.period)} active={active.period} onSelect={setPeriod} />
       )}
       {groups.map((group) => (
         <div className="repo-group" key={group.source.id}>
