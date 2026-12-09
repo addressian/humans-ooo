@@ -131,6 +131,12 @@ export function weekdayLong(issueId: string): string {
   return `星期${WEEKDAY[index] ?? ''}`
 }
 
+/** Short weekday, for example 周三. The date is a calendar day, read in UTC so the zone cannot shift it. */
+export function weekdayShort(issueId: string): string {
+  const index = new Date(`${issueId}T00:00:00Z`).getUTCDay()
+  return `周${WEEKDAY[index] ?? ''}`
+}
+
 /** 折叠行上的时间：今天 / 昨天 / 前天 / M月D日，日期只有日的不带钟点。 */
 export function friendlyTime(iso: string, issueId: string): string {
   const parsed = parseClock(iso)

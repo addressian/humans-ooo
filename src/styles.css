@@ -258,16 +258,20 @@ main {
 
 .tabs {
   display: flex;
-  gap: 22px;
-  margin: 0 0 14px;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0 0 6px -8px;
 }
 
 .tabs a {
   position: relative;
   display: inline-flex;
+  flex: none;
   align-items: center;
-  height: 36px;
-  padding: 0;
+  justify-content: center;
+  height: 44px;
+  min-width: 48px;
+  padding: 0 8px;
   border-radius: 0;
   background: none;
   color: var(--muted);
@@ -275,6 +279,7 @@ main {
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -290,7 +295,7 @@ main {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 0;
+  bottom: 8px;
   width: 1.35em;
   height: 2px;
   transform: translateX(-50%);
@@ -567,10 +572,192 @@ main {
 
 .pill { color: var(--brand); font-size: 13.5px; font-weight: 700; }
 
+.periods {
+  display: flex;
+  gap: 8px;
+  margin: 2px 0 10px;
+}
+
+.periods button {
+  min-height: 44px;
+  min-width: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.periods button[aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.repo-note {
+  color: var(--muted);
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.repo-note .hot-window { margin-right: 0.7em; }
+
+.repo-group h3 {
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 22px 0 0;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.repo-group h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.repo-group h3 .cnt { font-weight: 600; }
+
+.repo-group .stale-note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.repo {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.repo-group h3 + .repo,
+.repo-group .stale-note + .repo { margin-top: 6px; }
+
+.repo .av {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--top);
+  border: 1px solid var(--line);
+  object-fit: cover;
+  margin-top: 2px;
+}
+
+.repo .rb { min-width: 0; }
+
+.repo h2.rn {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.repo h2.rn a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: -8px;
+  color: var(--fg);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.repo h2.rn a:hover {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.repo .rk {
+  flex: none;
+  min-width: 1.4em;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  font-size: 15px;
+}
+
+.repo .own {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.repo .rd {
+  margin: -4px 0 6px;
+  color: var(--sub);
+  font-size: 15.5px;
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+.repo .rd .from { color: var(--muted); }
+
+.repo .rm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.repo .rm .lang { font-weight: 600; }
+
+.repo .rm .stars { font-variant-numeric: tabular-nums; }
+
+.repo .rm .heat {
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+.repo .rx {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+
+.repo .rx .tag { min-height: 22px; }
+
+.repo .rx .tag.stale,
+.repo-group h3 .tag.stale {
+  background: transparent;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-weight: 600;
+}
+
 @media (min-width: 900px) {
   html, body { font-size: 17px; }
   main { padding-top: 28px; }
   .story { padding-top: 40px; }
   .story h2 { font-size: 1.5rem; }
   .story .body { font-size: 1.0625rem; }
+  .repo h2.rn { font-size: 17.5px; }
 }

@@ -1,0 +1,556 @@
+{
+ "as_of": "2026-12-09",
+ "generated_at": "2026-12-09T09:11:00+08:00",
+ "carried_over": false,
+ "lists": [
+  {
+   "period": "daily",
+   "as_of": "2026-12-09",
+   "sources": [
+    {
+     "id": "github-trending",
+     "label": "GitHub Trending",
+     "url": "https://github.com/trending?since=daily",
+     "status": "ok",
+     "stale": false,
+     "list_date": "2026-12-09"
+    },
+    {
+     "id": "oss-today",
+     "label": "OSS Today",
+     "url": "https://osstoday.dev/",
+     "status": "ok",
+     "stale": false,
+     "list_date": "2026-12-09"
+    },
+    {
+     "id": "gittrend",
+     "label": "GitTrend",
+     "url": "https://gittrend.io/",
+     "status": "ok",
+     "stale": true,
+     "list_date": "2026-12-07",
+     "note": "来源页面的榜单日期是 2026-12-07，不是 2026-12-09 的榜，仅供参考"
+    }
+   ],
+   "items": [
+    {
+     "full_name": "ChromeDevTools/chrome-devtools-mcp",
+     "owner": "ChromeDevTools",
+     "name": "chrome-devtools-mcp",
+     "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+     "description": "面向编程智能体的 Chrome DevTools。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 1,
+       "stars_total": 62251,
+       "stars_approx": false,
+       "delta": 398,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "helm/helm",
+     "owner": "helm",
+     "name": "helm",
+     "url": "https://github.com/helm/helm",
+     "description": "Kubernetes 的包管理器。",
+     "description_origin": "about",
+     "language": "Go",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 2,
+       "stars_total": 30730,
+       "stars_approx": false,
+       "delta": 23,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "RinDig/icm-architect",
+     "owner": "RinDig",
+     "name": "icm-architect",
+     "url": "https://github.com/RinDig/icm-architect",
+     "description": "智能体技能：把任意流程、想法或问题设计成 ICM 工作区（以文件夹结构作为智能体架构），或将现有文件夹重构为 ICM 工作区。",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 3,
+       "stars_total": 10040,
+       "stars_approx": false,
+       "delta": 1709,
+       "delta_approx": false
+      },
+      {
+       "source": "gittrend",
+       "rank": 8,
+       "stars_total": 9800,
+       "stars_approx": true,
+       "delta": 1500,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "ruvnet/ruflo",
+     "owner": "ruvnet",
+     "name": "ruflo",
+     "url": "https://github.com/ruvnet/ruflo",
+     "description": "🌊 最初的智能体框架。可部署智能多玩家集群、协调自主工作流，并构建对话式 AI 系统。具备自适应记忆、自学习智能、联邦、向量 RAG 集成，以及原生集成 Claude Code / Codex / Hermes 等。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 4,
+       "stars_total": 83409,
+       "stars_approx": false,
+       "delta": 129,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "prettier/prettier",
+     "owner": "prettier",
+     "name": "prettier",
+     "url": "https://github.com/prettier/prettier",
+     "description": "Prettier 是一个有主见的代码格式化工具。",
+     "description_origin": "about",
+     "language": "JavaScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 5,
+       "stars_total": 52674,
+       "stars_approx": false,
+       "delta": 19,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "fluxcd/flux2",
+     "owner": "fluxcd",
+     "name": "flux2",
+     "url": "https://github.com/fluxcd/flux2",
+     "description": "面向 Kubernetes 的开放、可扩展持续交付方案。由 GitOps Toolkit 驱动。",
+     "description_origin": "about",
+     "language": "Go",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 6,
+       "stars_total": 8704,
+       "stars_approx": false,
+       "delta": 13,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "rohitg00/ai-engineering-from-scratch",
+     "owner": "rohitg00",
+     "name": "ai-engineering-from-scratch",
+     "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+     "description": "学习 AI 工程！学会它、构建它、交付给他人。",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 7,
+       "stars_total": 82400,
+       "stars_approx": false,
+       "delta": 219,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "thesysdev/openui",
+     "owner": "thesysdev",
+     "name": "openui",
+     "url": "https://github.com/thesysdev/openui",
+     "description": "生成式 UI 的开放标准。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 8,
+       "stars_total": 21557,
+       "stars_approx": false,
+       "delta": 1187,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "elastic/elasticsearch",
+     "owner": "elastic",
+     "name": "elasticsearch",
+     "url": "https://github.com/elastic/elasticsearch",
+     "description": "免费开源的分布式 RESTful 搜索引擎。",
+     "description_origin": "about",
+     "language": "Java",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 9,
+       "stars_total": 79097,
+       "stars_approx": false,
+       "delta": 18,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "nodejs/node",
+     "owner": "nodejs",
+     "name": "node",
+     "url": "https://github.com/nodejs/node",
+     "description": "Node.js JavaScript 运行时 ✨🐢🚀✨",
+     "description_origin": "about",
+     "language": "JavaScript",
+     "home_source": "github-trending",
+     "entries": [
+      {
+       "source": "github-trending",
+       "rank": 10,
+       "stars_total": 123746,
+       "stars_approx": false,
+       "delta": 45,
+       "delta_approx": false
+      }
+     ]
+    },
+    {
+     "full_name": "stablyai/orca",
+     "owner": "stablyai",
+     "name": "orca",
+     "url": "https://github.com/stablyai/orca",
+     "description": "Orca 让你用自己的订阅（如 Claude Code、Grok、Agy、Codex）运行一整队机器人。支持桌面端、移动端和远程运行时。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 1,
+       "stars_total": 166400,
+       "stars_approx": true,
+       "delta": 3300,
+       "delta_approx": true
+      },
+      {
+       "source": "gittrend",
+       "rank": 2,
+       "stars_total": 165700,
+       "stars_approx": true,
+       "delta": 3100,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "larpcity/larp",
+     "owner": "larpcity",
+     "name": "larp",
+     "url": "https://github.com/larpcity/larp",
+     "description": "larp（CNF Build）——采用 GPL-3.0-or-later 的 Xbox Series 到 Windows D3D12 兼容层源码（commit 1c2a608）。不含游戏文件、代码或资源。",
+     "description_origin": "about",
+     "language": "HLSL",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 2,
+       "stars_total": 11900,
+       "stars_approx": true,
+       "delta": 2800,
+       "delta_approx": true
+      },
+      {
+       "source": "gittrend",
+       "rank": 1,
+       "stars_total": 10900,
+       "stars_approx": true,
+       "delta": 3400,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "microsoft/FreeHand",
+     "owner": "microsoft",
+     "name": "FreeHand",
+     "url": "https://github.com/microsoft/FreeHand",
+     "description": "一个把决策权交给模型的智能体框架：一个 bash 工具、约 200 词的提示词、由模型自行管理的上下文，以及上下文、成本和时间的计量。预设工作流有助于较弱模型，但会限制前沿模型；配合前沿模型时，Freehand 比主流框架更好、更便宜、更快。",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 3,
+       "stars_total": 8200,
+       "stars_approx": true,
+       "delta": 2500,
+       "delta_approx": true
+      },
+      {
+       "source": "gittrend",
+       "rank": 3,
+       "stars_total": 7400,
+       "stars_approx": true,
+       "delta": 2400,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "Niko1221/Strata",
+     "owner": "Niko1221",
+     "name": "Strata",
+     "url": "https://github.com/Niko1221/Strata",
+     "description": "让大模型在任意消费级硬件上运行：Windows / Linux / Mac 一键安装。Strata 推理引擎支持所有 Intel、AMD、Nvidia 和 Apple 硬件。",
+     "description_origin": "about",
+     "language": "C++",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 4,
+       "stars_total": 57700,
+       "stars_approx": true,
+       "delta": 1600,
+       "delta_approx": true
+      },
+      {
+       "source": "gittrend",
+       "rank": 4,
+       "stars_total": 57400,
+       "stars_approx": true,
+       "delta": 2300,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "hindsightai/hindsight",
+     "owner": "hindsightai",
+     "name": "hindsight",
+     "url": "https://github.com/hindsightai/hindsight",
+     "description": "Hindsight：会学习的智能体记忆。",
+     "description_origin": "about",
+     "language": "Python",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 5,
+       "stars_total": 66800,
+       "stars_approx": true,
+       "delta": 1500,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "Ray-lea/Argus",
+     "owner": "Ray-lea",
+     "name": "Argus",
+     "url": "https://github.com/Ray-lea/Argus",
+     "description": "现代 Windows 任务管理器 · 使用 Rust 和 GPUI Kit 构建的现代 Windows 任务管理器。",
+     "description_origin": "about",
+     "language": "Rust",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 6,
+       "stars_total": 9600,
+       "stars_approx": true,
+       "delta": 1400,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "magnitudedev/magnitude",
+     "owner": "magnitudedev",
+     "name": "magnitude",
+     "url": "https://github.com/magnitudedev/magnitude",
+     "description": "开源推理引擎，可将模型分布到 GPU、内存和 SSD 上，从而在日常 Mac 和 PC 上运行。支持 Apple Silicon、NVIDIA、AMD、Intel，甚至仅用 CPU。",
+     "description_origin": "about",
+     "language": "Rust",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 7,
+       "stars_total": 13000,
+       "stars_approx": true,
+       "delta": 1300,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "wrong-nebula/sculta",
+     "owner": "wrong-nebula",
+     "name": "sculta",
+     "url": "https://github.com/wrong-nebula/sculta",
+     "description": "一个仅 1.2 MB、面向 AI 智能体的纯 Rust 3D 建模引擎，是无头 Blender 的独立替代方案：支持 B-rep 建模、命令行工具和 MCP 服务器。",
+     "description_origin": "about",
+     "language": "Rust",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 8,
+       "stars_total": 13900,
+       "stars_approx": true,
+       "delta": 1300,
+       "delta_approx": true
+      },
+      {
+       "source": "gittrend",
+       "rank": 9,
+       "stars_total": 13700,
+       "stars_approx": true,
+       "delta": 1500,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "HKUDS/Game-Anything",
+     "owner": "HKUDS",
+     "name": "Game-Anything",
+     "url": "https://github.com/HKUDS/Game-Anything",
+     "description": "Game-Anything：玩游戏，学万物。",
+     "description_origin": "about",
+     "language": "JavaScript",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 9,
+       "stars_total": 3500,
+       "stars_approx": true,
+       "delta": 1300,
+       "delta_approx": true
+      },
+      {
+       "source": "gittrend",
+       "rank": 5,
+       "stars_total": 3400,
+       "stars_approx": true,
+       "delta": 1700,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "pingdotgg/t3code",
+     "owner": "pingdotgg",
+     "name": "t3code",
+     "url": "https://github.com/pingdotgg/t3code",
+     "description": "从任意电脑或手机控制 Claude Code、Codex 等工具的最佳方式。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "oss-today",
+     "entries": [
+      {
+       "source": "oss-today",
+       "rank": 10,
+       "stars_total": 93500,
+       "stars_approx": true,
+       "delta": 1200,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "twobirdsfly/Hentai-Park",
+     "owner": "twobirdsfly",
+     "name": "Hentai-Park",
+     "url": "https://github.com/twobirdsfly/Hentai-Park",
+     "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护。",
+     "description_origin": "about",
+     "language": "TypeScript",
+     "home_source": "gittrend",
+     "entries": [
+      {
+       "source": "gittrend",
+       "rank": 6,
+       "stars_total": 5300,
+       "stars_approx": true,
+       "delta": 1500,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "lukasz-madon/awesome-remote-job",
+     "owner": "lukasz-madon",
+     "name": "awesome-remote-job",
+     "url": "https://github.com/lukasz-madon/awesome-remote-job",
+     "description": "精选远程工作与相关资源清单。灵感来自 https://github.com/vinta/awesome-python",
+     "description_origin": "about",
+     "language": "来源未标注",
+     "home_source": "gittrend",
+     "entries": [
+      {
+       "source": "gittrend",
+       "rank": 7,
+       "stars_total": 55100,
+       "stars_approx": true,
+       "delta": 1700,
+       "delta_approx": true
+      }
+     ]
+    },
+    {
+     "full_name": "MiniMax-AI/MFlashKV",
+     "owner": "MiniMax-AI",
+     "name": "MFlashKV",
+     "url": "https://github.com/MiniMax-AI/MFlashKV",
+     "description": "MFlashKV 让加速器内核在 NVMe SSD 上读写 4 KiB 块。",
+     "description_origin": "readme",
+     "language": "C++",
+     "home_source": "gittrend",
+     "entries": [
+      {
+       "source": "gittrend",
+       "rank": 10,
+       "stars_total": 2300,
+       "stars_approx": true,
+       "delta": 1300,
+       "delta_approx": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

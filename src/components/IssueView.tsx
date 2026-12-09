@@ -1,11 +1,13 @@
-import { useMemo, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, type KeyboardEvent } from 'react'
 import { resolveDisplay, summaryParagraphs, type DisplayItem } from '../data/editorial'
 import { visibleHotPlatforms } from '../data/hotList'
+import { visibleRepoLists } from '../data/repos'
 import type { Issue } from '../data/types'
 import { monthDayFromIso } from '../format'
 import { nextIssueTab, type IssueTab } from '../route'
 import { HotList } from './HotList'
 import { jumpTo } from './jumpTo'
+import { RepoList } from './RepoList'
 
 function Story({ item }: { item: DisplayItem }) {
   return (
@@ -68,20 +70,56 @@ function RecommendPane({ items }: { items: DisplayItem[] }) {
   )
 }
 
+const TAB_LABEL: Record<IssueTab, string> = {
+  recommend: '推荐',
+  hot: '热榜',
+  repos: '热门仓库',
+}
+
+function tabDomId(tab: IssueTab): string {
+  switch (tab) {
+    case 'recommend':
+      return 'tab-recommend'
+    case 'hot':
+      return 'tab-hot'
+    case 'repos':
+      return 'tab-repos'
+    default: {
+      const neverTab: never = tab
+      return neverTab
+    }
+  }
+}
+
+function panelDomId(tab: IssueTab): string {
+  switch (tab) {
+    case 'recommend':
+      return 'panel-recommend'
+    case 'hot':
+      return 'panel-hot'
+    case 'repos':
+      return 'panel-repos'
+    default: {
+      const neverTab: never = tab
+      return neverTab
+    }
+  }
+}
+
 function IssueTabs({
   tab,
-  recommendHref,
-  hotHref,
+  tabs,
+  hrefs,
 }: {
   tab: IssueTab
-  recommendHref: string
-  hotHref: string
+  tabs: readonly IssueTab[]
+  hrefs: Record<IssueTab, string>
 }) {
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    const next = nextIssueTab(tab, event.key)
+    const next = nextIssueTab(tab, event.key, tabs)
     if (!next) return
     event.preventDefault()
-    const target = document.getElementById(next === 'hot' ? 'tab-hot' : 'tab-recommend')
+    const target = document.getElementById(tabDomId(next))
     if (!(target instanceof HTMLAnchorElement)) return
     target.focus()
     if (next !== tab) target.click()
@@ -89,26 +127,19 @@ function IssueTabs({
 
   return (
     <div className="tabs" role="tablist" aria-label="本期" onKeyDown={onKeyDown}>
-      <a
-        id="tab-recommend"
-        role="tab"
-        href={recommendHref}
-        aria-selected={tab === 'recommend'}
-        aria-controls="panel-recommend"
-        tabIndex={tab === 'recommend' ? 0 : -1}
-      >
-        推荐
-      </a>
-      <a
-        id="tab-hot"
-        role="tab"
-        href={hotHref}
-        aria-selected={tab === 'hot'}
-        aria-controls="panel-hot"
-        tabIndex={tab === 'hot' ? 0 : -1}
-      >
-        热榜
-      </a>
+      {tabs.map((id) => (
+        <a
+          key={id}
+          id={tabDomId(id)}
+          role="tab"
+          href={hrefs[id]}
+          aria-selected={tab === id}
+          aria-controls={panelDomId(id)}
+          tabIndex={tab === id ? 0 : -1}
+        >
+          {TAB_LABEL[id]}
+        </a>
+      ))}
     </div>
   )
 }
@@ -119,18 +150,72 @@ export function IssueView({
   tab,
   recommendHref,
   hotHref,
+  reposHref,
 }: {
   issue: Issue
   archive: boolean
   tab: IssueTab
   recommendHref: string
   hotHref: string
+  reposHref: string
 }) {
   const display = useMemo(() => resolveDisplay(issue), [issue])
   const hotPlatforms = useMemo(() => visibleHotPlatforms(issue.hot_list), [issue])
+  const repoLists = useMemo(() => visibleRepoLists(issue.repos), [issue])
   const showHot = hotPlatforms.length > 0
-  const hotTab = showHot && tab === 'hot'
+  const showRepos = repoLists.length > 0
+  const showTabs = showHot || showRepos
+  const tabs: IssueTab[] = ['recommend']
+  if (showHot) tabs.push('hot')
+  if (showRepos) tabs.push('repos')
+  const active: IssueTab = tab === 'hot' && showHot ? 'hot' : tab === 'repos' && showRepos ? 'repos' : 'recommend'
+
+  useEffect(() => {
+    if (tab !== 'repos' || showRepos) return
+    const current = window.location.hash
+    const already =
+      current === recommendHref || (recommendHref === '#/' && (current === '' || current === '#' || current === '#/'))
+    if (already) return
+    window.location.hash = recommendHref
+  }, [recommendHref, showRepos, tab])
   const windowHours = issue.hot_list?.window_hours ?? 24
+  const hrefs: Record<IssueTab, string> = {
+    recommend: recommendHref,
+    hot: hotHref,
+    repos: reposHref,
+  }
+
+  let panel
+  switch (active) {
+    case 'hot':
+      panel = (
+        <div className="tab-panel" role="tabpanel" id="panel-hot" aria-labelledby="tab-hot">
+          <HotList platforms={hotPlatforms} windowHours={windowHours} />
+        </div>
+      )
+      break
+    case 'repos':
+      panel = (
+        <div className="tab-panel" role="tabpanel" id="panel-repos" aria-labelledby="tab-repos">
+          {issue.repos && <RepoList repos={issue.repos} issueId={issue.issue_id} />}
+        </div>
+      )
+      break
+    case 'recommend':
+      panel = showTabs ? (
+        <div className="tab-panel" role="tabpanel" id="panel-recommend" aria-labelledby="tab-recommend">
+          <RecommendPane items={display.items} />
+        </div>
+      ) : (
+        <RecommendPane items={display.items} />
+      )
+      break
+    default: {
+      const neverTab: never = active
+      panel = neverTab
+      break
+    }
+  }
 
   return (
     <article className="issue">
@@ -139,18 +224,8 @@ export function IssueView({
           正在查看往期。<a href="#/">回到最新</a>
         </p>
       )}
-      {showHot && <IssueTabs tab={tab} recommendHref={recommendHref} hotHref={hotHref} />}
-      {hotTab ? (
-        <div className="tab-panel" role="tabpanel" id="panel-hot" aria-labelledby="tab-hot">
-          <HotList platforms={hotPlatforms} windowHours={windowHours} />
-        </div>
-      ) : showHot ? (
-        <div className="tab-panel" role="tabpanel" id="panel-recommend" aria-labelledby="tab-recommend">
-          <RecommendPane items={display.items} />
-        </div>
-      ) : (
-        <RecommendPane items={display.items} />
-      )}
+      {showTabs && <IssueTabs tab={active} tabs={tabs} hrefs={hrefs} />}
+      {panel}
       {(display.coverage || display.limits) && (
         <footer className="colophon">
           {display.coverage && <p>{display.coverage}</p>}

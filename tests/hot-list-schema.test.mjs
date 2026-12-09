@@ -40,16 +40,18 @@ test('the hot list fixture matches the schema and cross-field rules', () => {
   assert.equal(fixture.hot_list.platforms.some((platform) => platform.platform === 'x' && platform.items.some((item) => item.heat)), false)
 })
 
-test('published issues without hot_list still validate', () => {
+test('published issues validate, including ones that omit hot_list', () => {
   const dir = new URL('../data/issues/', import.meta.url)
   const names = readdirSync(dir).filter((name) => name.endsWith('.json'))
   assert.ok(names.length >= 2)
+  let omitted = 0
   for (const name of names) {
     const issue = JSON.parse(readFileSync(new URL(name, dir), 'utf8'))
-    assert.equal(issue.hot_list, undefined, name)
+    if (issue.hot_list === undefined) omitted += 1
     accept(issue, name)
     assert.deepEqual(editorialErrors(issue), [])
   }
+  assert.ok(omitted >= 1)
 })
 
 test('schema_version 1 may carry hot_list, and omitting it stays valid', () => {
