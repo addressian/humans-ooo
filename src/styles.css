@@ -574,8 +574,10 @@ main {
 
 .periods {
   display: flex;
+  align-items: center;
   gap: 8px;
-  margin: 2px 0 10px;
+  margin: 0 0 6px;
+  text-autospace: normal;
 }
 
 .periods button {
@@ -606,27 +608,53 @@ main {
 
 .repo-note {
   color: var(--muted);
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   font-size: 13.5px;
   line-height: 1.6;
+  text-autospace: normal;
+}
+
+.periods .repo-note {
+  margin: 0 0 0 auto;
 }
 
 .repo-note .hot-window { margin-right: 0.7em; }
 
+.repo-foot {
+  margin: 20px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  text-autospace: normal;
+}
+
 .repo-group h3 {
   letter-spacing: 0.04em;
   color: var(--muted);
-  margin: 22px 0 0;
+  margin: 32px 0 0;
   font-size: 13px;
   font-weight: 800;
   line-height: 1.4;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   gap: 4px 10px;
+  text-autospace: normal;
 }
 
+.repo-note + .repo-group h3,
+.periods + .repo-group h3 { margin-top: 18px; }
+
 .repo-group h3 a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: flex-end;
+  min-height: 40px;
+  margin: -18px 0 0;
+  padding: 0 2px 1px;
   color: inherit;
   text-decoration: none;
 }
@@ -641,30 +669,54 @@ main {
 }
 
 .repo {
+  position: relative;
   display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 12px;
-  padding: 14px 0;
+  grid-template-columns: 40px 1.25rem minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 0;
+  align-items: start;
+  padding: 16px 0;
   border-top: 1px solid var(--line);
+  text-autospace: normal;
 }
 
 .repo-group h3 + .repo,
-.repo-group .stale-note + .repo { margin-top: 6px; }
+.repo-group .stale-note + .repo { margin-top: 8px; }
 
-.repo .av {
+.repo > .av {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  align-self: start;
   display: block;
   width: 40px;
   height: 40px;
+  margin-top: 0;
   border-radius: 8px;
   background: var(--top);
   border: 1px solid var(--line);
   object-fit: cover;
-  margin-top: 2px;
 }
 
-.repo .rb { min-width: 0; }
+.repo > .rk {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  min-width: 0;
+  padding-top: 1px;
+  line-height: calc(17px * 1.4);
+  text-align: right;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  font-size: 15px;
+}
+
+.repo > .rb { display: contents; }
 
 .repo h2.rn {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
   margin: 0;
   font-size: 17px;
   font-weight: 700;
@@ -672,14 +724,18 @@ main {
 }
 
 .repo h2.rn a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin-top: -8px;
+  display: block;
+  margin: 0;
+  padding: 0;
   color: var(--fg);
   text-decoration: none;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+.repo h2.rn a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .repo h2.rn a:hover {
@@ -687,13 +743,16 @@ main {
   text-decoration: none;
 }
 
-.repo .rk {
-  flex: none;
-  min-width: 1.4em;
-  color: var(--brand);
-  font-variant-numeric: tabular-nums;
-  font-weight: 750;
-  font-size: 15px;
+.repo .nm {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.repo .nm > span {
+  max-width: 100%;
+  white-space: nowrap;
 }
 
 .repo .own {
@@ -702,7 +761,8 @@ main {
 }
 
 .repo .rd {
-  margin: -4px 0 6px;
+  grid-column: 3;
+  margin: 4px 0 0;
   color: var(--sub);
   font-size: 15.5px;
   line-height: 1.65;
@@ -712,22 +772,24 @@ main {
   line-clamp: 3;
   overflow: hidden;
   text-overflow: ellipsis;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .repo .rd .from { color: var(--muted); }
 
 .repo .rm {
+  grid-column: 3;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
+  margin-top: 8px;
   color: var(--muted);
   font-size: 13.5px;
   line-height: 1.55;
 }
 
-.repo .rm .lang { font-weight: 600; }
+.repo .rm .lang { font-weight: 400; }
 
 .repo .rm .stars { font-variant-numeric: tabular-nums; }
 
@@ -737,18 +799,25 @@ main {
 }
 
 .repo .rx {
+  grid-column: 3;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 8px 0 0;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.repo .rx .tag { min-height: 22px; }
+.repo .rx .rx-k {
+  color: var(--sub);
+  font-weight: 700;
+}
 
-.repo .rx .tag.stale,
 .repo-group h3 .tag.stale {
   background: transparent;
-  border: 1px dashed var(--line);
+  border: 1px solid var(--muted);
   color: var(--muted);
   font-weight: 600;
 }
@@ -760,4 +829,5 @@ main {
   .story h2 { font-size: 1.5rem; }
   .story .body { font-size: 1.0625rem; }
   .repo h2.rn { font-size: 17.5px; }
+  .repo > .rk { line-height: calc(17.5px * 1.4); }
 }

@@ -15,13 +15,6 @@ const PERIOD_SHORT: Record<RepoPeriod, string> = {
   monthly: '本月',
 }
 
-/** Window words the approved mock prints on each source. Unknown sources use 今日 / 本周 / 本月. */
-const SOURCE_WINDOW: Record<string, Partial<Record<RepoPeriod, string>>> = {
-  'github-trending': { daily: '今日', weekly: '本周', monthly: '本月' },
-  'oss-today': { daily: '24 小时', weekly: '7 天', monthly: '本月' },
-  gittrend: { daily: '当日榜', weekly: '本周', monthly: '本月' },
-}
-
 export interface RepoGroup {
   source: RepoSource
   items: RepoItem[]
@@ -39,8 +32,18 @@ export function periodShort(period: RepoPeriod): string {
   return PERIOD_SHORT[period]
 }
 
-export function sourceWindowLabel(sourceId: string, period: RepoPeriod): string {
-  return SOURCE_WINDOW[sourceId]?.[period] ?? PERIOD_SHORT[period]
+/** Fresh groups say 今日 / 本周 / 本月. A stale group says its own list date instead. */
+export function groupWindowLabel(source: RepoSource, period: RepoPeriod): string {
+  if (source.stale && source.list_date) return `${monthDay(source.list_date)}榜`
+  return PERIOD_SHORT[period]
+}
+
+/** Drop placeholders that would read as a language name. */
+export function knownLanguage(language: string | null): string | null {
+  if (!language) return null
+  const trimmed = language.trim()
+  if (!trimmed || trimmed === '来源未标注') return null
+  return trimmed
 }
 
 /** 12月9日（周三）. */
@@ -71,10 +74,9 @@ export function formatStars(total: number, approx: boolean): string {
   return approx ? `★ ≈${formatCompact(total)}` : `★ ${formatExact(total)}`
 }
 
-export function formatDelta(delta: number | null, approx: boolean, period: RepoPeriod): string | null {
+export function formatDelta(delta: number | null, approx: boolean): string | null {
   if (delta === null) return null
-  const number = approx ? `≈+${formatCompact(delta)}` : `+${formatExact(delta)}`
-  return `${number} ${PERIOD_SHORT[period]}`
+  return approx ? `+≈${formatCompact(delta)}` : `+${formatExact(delta)}`
 }
 
 function text(value: unknown): value is string {
@@ -166,15 +168,15 @@ export function otherEntries(list: RepoList, item: RepoItem): { source: RepoSour
 export function rankChip(source: RepoSource, rank: number): string {
   const base = `${source.label} #${rank}`
   if (!source.stale || !source.list_date) return base
-  return `${base}（${monthDay(source.list_date)}榜）`
+  return `${base} · ${monthDay(source.list_date)}榜`
 }
 
 export function staleSourceNote(source: RepoSource, listAsOf: string, issueId: string): string {
   const compared = listAsOf === issueId ? '今天' : monthDay(listAsOf)
   const dated = source.list_date
-    ? `这个来源的榜单日期是 ${monthDay(source.list_date)}，不是${compared}的榜，仅供参考。`
-    : '这个来源的榜单没有写日期，仅供参考。'
-  return `${dated}下面只列出没有出现在其他来源里的仓库。`
+    ? `榜单日期 ${monthDay(source.list_date)}，不是${compared}的榜，仅供参考。`
+    : '这个来源没有写榜单日期，仅供参考。'
+  return `${dated}只列出其他来源没有的仓库。`
 }
 
 export function repoDomId(fullName: string): string {

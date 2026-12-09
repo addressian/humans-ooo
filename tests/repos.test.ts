@@ -7,9 +7,10 @@ import {
   formatDelta,
   formatStars,
   groupReposBySource,
+  groupWindowLabel,
+  knownLanguage,
   rankChip,
   repoListDate,
-  sourceWindowLabel,
   staleSourceNote,
   visibleRepoLists,
 } from '../src/data/repos.ts'
@@ -60,24 +61,26 @@ test('stars and deltas use exact grouping or a one-decimal compact form', () => 
   assert.equal(formatStars(10000, true), '★ ≈10k')
   assert.equal(formatStars(488100, true), '★ ≈488.1k')
   assert.equal(formatCompact(1500000), '1.5m')
-  assert.equal(formatDelta(1709, false, 'daily'), '+1,709 今日')
-  assert.equal(formatDelta(1500, true, 'daily'), '≈+1.5k 今日')
-  assert.equal(formatDelta(1153, false, 'weekly'), '+1,153 本周')
-  assert.equal(formatDelta(null, false, 'monthly'), null)
+  assert.equal(formatDelta(1709, false), '+1,709')
+  assert.equal(formatDelta(1500, true), '+≈1.5k')
+  assert.equal(formatDelta(1153, false), '+1,153')
+  assert.equal(formatDelta(null, false), null)
 })
 
-test('dates, stale chips, and source window labels follow the list', () => {
+test('dates, stale chips, and group labels follow the list', () => {
   assert.equal(repoListDate('2026-12-09'), '12月9日（周三）')
   assert.equal(repoListDate('2026-12-04'), '12月4日（周五）')
-  assert.equal(sourceWindowLabel('github-trending', 'daily'), '今日')
-  assert.equal(sourceWindowLabel('oss-today', 'daily'), '24 小时')
-  assert.equal(sourceWindowLabel('oss-today', 'weekly'), '7 天')
-  assert.equal(sourceWindowLabel('gittrend', 'daily'), '当日榜')
-  assert.equal(sourceWindowLabel('somewhere-else', 'monthly'), '本月')
   const gittrend = daily.lists[0]!.sources.find((source) => source.id === 'gittrend')
-  assert.ok(gittrend)
-  assert.equal(rankChip(gittrend, 8), 'GitTrend #8（12月7日榜）')
+  const github = daily.lists[0]!.sources.find((source) => source.id === 'github-trending')
+  assert.ok(gittrend && github)
+  assert.equal(groupWindowLabel(github, 'daily'), '今日')
+  assert.equal(groupWindowLabel(github, 'weekly'), '本周')
+  assert.equal(groupWindowLabel(gittrend, 'daily'), '12月7日榜')
+  assert.equal(rankChip(gittrend, 8), 'GitTrend #8 · 12月7日榜')
   assert.equal(rankChip({ ...gittrend, stale: false }, 5), 'GitTrend #5')
+  assert.equal(knownLanguage('TypeScript'), 'TypeScript')
+  assert.equal(knownLanguage('来源未标注'), null)
+  assert.equal(knownLanguage(null), null)
   assert.match(staleSourceNote(gittrend, '2026-12-09', '2026-12-09'), /12月7日/)
   assert.match(staleSourceNote(gittrend, '2026-12-09', '2026-12-09'), /不是今天的榜/)
   assert.match(staleSourceNote(gittrend, '2026-12-04', '2026-12-06'), /不是12月4日的榜/)

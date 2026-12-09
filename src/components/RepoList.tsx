@@ -4,14 +4,15 @@ import {
   formatDelta,
   formatStars,
   groupReposBySource,
+  groupWindowLabel,
   homeEntry,
+  knownLanguage,
   otherEntries,
   periodShort,
   periodTitle,
   rankChip,
   repoDomId,
   repoListDate,
-  sourceWindowLabel,
   staleSourceNote,
   visibleRepoLists,
 } from '../data/repos'
@@ -36,20 +37,22 @@ function RepoAvatar({ owner }: { owner: string }) {
 function RepoCard({ list, item }: { list: RepoListData; item: RepoItem }) {
   const entry = homeEntry(item)
   if (!entry) return null
-  const delta = formatDelta(entry.delta, entry.delta_approx, list.period)
+  const delta = formatDelta(entry.delta, entry.delta_approx)
   const chips = otherEntries(list, item)
+  const language = knownLanguage(item.language)
   return (
     <section className="repo" id={repoDomId(item.full_name)}>
       <RepoAvatar owner={item.owner} />
+      <span className="rk" aria-hidden="true">
+        {entry.rank}
+      </span>
       <div className="rb">
         <h2 className="rn">
           <a href={item.url} target="_blank" rel="noopener noreferrer">
-            <span className="rk" aria-hidden="true">
-              {entry.rank}
-            </span>
-            <span>
+            <span className="sr-only">第{entry.rank}名 </span>
+            <span className="nm">
               <span className="own">{item.owner}/</span>
-              {item.name}
+              <span className="repo-name">{item.name}</span>
             </span>
           </a>
         </h2>
@@ -58,15 +61,15 @@ function RepoCard({ list, item }: { list: RepoListData; item: RepoItem }) {
           {item.description}
         </p>
         <div className="rm">
-          {item.language && <span className="lang">{item.language}</span>}
+          {language && <span className="lang">{language}</span>}
           <span className="stars">{formatStars(entry.stars_total, entry.stars_approx)}</span>
           {delta && <span className="heat">{delta}</span>}
         </div>
         {chips.length > 0 && (
           <p className="rx">
-            <span className="sr-only">也上榜：</span>
+            <span className="rx-k">也上榜</span>
             {chips.map(({ source, entry: chip }) => (
-              <span key={source.id} className={source.stale ? 'tag stale' : 'tag'}>
+              <span key={source.id} className="rx-v">
                 {rankChip(source, chip.rank)}
               </span>
             ))}
@@ -80,10 +83,12 @@ function RepoCard({ list, item }: { list: RepoListData; item: RepoItem }) {
 function PeriodSwitch({
   periods,
   active,
+  dateLabel,
   onSelect,
 }: {
   periods: readonly RepoPeriod[]
   active: RepoPeriod
+  dateLabel: string
   onSelect: (period: RepoPeriod) => void
 }) {
   return (
@@ -93,6 +98,7 @@ function PeriodSwitch({
           {periodShort(period)}
         </button>
       ))}
+      <span className="repo-note">{dateLabel}</span>
     </nav>
   )
 }
@@ -113,18 +119,23 @@ export function RepoList({
 
   const groups = groupReposBySource(active)
   const failed = failedSourceLabels(active)
-  const carried = active.as_of !== issueId
+  const dateLabel = repoListDate(active.as_of)
+  const severalPeriods = lists.length > 1
   return (
     <>
-      {lists.length > 1 && (
-        <PeriodSwitch periods={lists.map((list) => list.period)} active={active.period} onSelect={setPeriod} />
+      {severalPeriods ? (
+        <PeriodSwitch
+          periods={lists.map((list) => list.period)}
+          active={active.period}
+          dateLabel={dateLabel}
+          onSelect={setPeriod}
+        />
+      ) : (
+        <p className="repo-note">
+          <span className="hot-window">{periodTitle(active.period)}</span>
+          {dateLabel}
+        </p>
       )}
-      <p className="repo-note">
-        <span className="hot-window">{periodTitle(active.period)}</span>
-        {repoListDate(active.as_of)}
-        {carried ? ' · 这一期沿用这一天的榜单' : ''}
-        {' · 各来源前 10 名，同一仓库只出现一次，其他来源的排名标在下面'}
-      </p>
       {groups.map((group) => (
         <div className="repo-group" key={group.source.id}>
           <h3>
@@ -132,7 +143,7 @@ export function RepoList({
               {group.source.label}
             </a>
             <span className="cnt">
-              · {sourceWindowLabel(group.source.id, active.period)} · {group.items.length}
+              · {groupWindowLabel(group.source, active.period)} · {group.items.length} 个
             </span>
             {group.source.stale && <span className="tag stale">已过期</span>}
           </h3>
@@ -143,6 +154,7 @@ export function RepoList({
         </div>
       ))}
       {failed.length > 0 && <p className="repo-note">{failed.join('、')}这次没取到。</p>}
+      <p className="repo-foot">各来源前 10 名，同一仓库只出现一次；其他来源的排名以「也上榜」标在该仓库下面。</p>
     </>
   )
 }
