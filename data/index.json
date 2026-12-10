@@ -2,6 +2,20 @@
   "schema_version": 1,
   "issues": [
     {
+      "issue_id": "2026-12-11",
+      "generated_at": "2026-12-11T06:10:00+08:00",
+      "title": "每日科技动态",
+      "timezone": "Asia/Shanghai",
+      "path": "issues/2026-12-11.json",
+      "sections": [
+        {
+          "id": "tech",
+          "title": "科技动态",
+          "item_count": 26
+        }
+      ]
+    },
+    {
       "issue_id": "2026-12-10",
       "generated_at": "2026-12-10T10:05:00+08:00",
       "title": "每日科技动态",
