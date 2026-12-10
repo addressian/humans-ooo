@@ -1,8 +1,8 @@
 import type { IssueIndex } from '../data/types'
-import { monthDay } from '../format'
+import { issuesNewestFirst, monthDay } from '../format'
 
 export function HistoryView({ index }: { index: IssueIndex }) {
-  const entries = [...index.issues].sort((a, b) => b.issue_id.localeCompare(a.issue_id))
+  const entries = issuesNewestFirst(index.issues)
 
   return (
     <section className="history">

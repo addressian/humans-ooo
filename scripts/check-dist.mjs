@@ -1,5 +1,7 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
 
 const dist = join(process.cwd(), 'dist');
 const errors = [];
@@ -26,6 +28,10 @@ const required = [
   'data/issues/2026-12-06.json',
   'data/schema/issue.v1.json',
   'data/schema/index.v1.json',
+  'data/schema/api.issue.v1.json',
+  'data/schema/api.index.v1.json',
+  'data/api/v1/index.json',
+  'data/api/v1/latest.json',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-192.png',
@@ -81,7 +87,7 @@ if (worker) {
   if (!/networkTimeoutSeconds:\s*3\b/.test(worker)) fail('数据 JSON 的网络超时不是 3 秒');
   if (!worker.includes('sw-reload.js')) fail('service worker 没有在更新后刷新已打开的页面');
   if (!existsSync(join(dist, 'sw-reload.js'))) fail('缺少 sw-reload.js');
-  if (worker.includes('data/latest.json') || worker.includes('data/issues/')) {
+  if (worker.includes('data/latest.json') || worker.includes('data/issues/') || worker.includes('data/api/')) {
     fail('数据 JSON 被打进了预缓存，刷新看不到新的一期');
   }
 }
@@ -93,6 +99,76 @@ else {
   if (appJs && !appJs.includes('updateViaCache')) fail('应用没有用 updateViaCache 注册 service worker');
   if (appJs && !appJs.includes('visibilitychange')) fail('应用没有在回到前台时检查 service worker 更新');
   if (appJs && !appJs.includes('controllerchange')) fail('应用没有在新 service worker 接管时刷新');
+}
+
+function readJson(path) {
+  const text = read(path);
+  if (!text) return null;
+  try {
+    return { text, value: JSON.parse(text) };
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    fail(`${path} 不是 JSON：${detail}`);
+    return null;
+  }
+}
+
+function schemaFail(label, validate) {
+  const detail = validate.errors?.map((error) => `${error.instancePath || '/'} ${error.message}`).join('; ');
+  fail(`${label} 不符合 schema${detail ? `：${detail}` : ''}`);
+}
+
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+addFormats(ajv);
+const issueSchema = readJson('data/schema/api.issue.v1.json');
+const indexSchema = readJson('data/schema/api.index.v1.json');
+const archive = readJson('data/index.json');
+const apiIndexFile = readJson('data/api/v1/index.json');
+const apiLatestFile = readJson('data/api/v1/latest.json');
+
+if (issueSchema && indexSchema && archive && apiIndexFile && apiLatestFile) {
+  const validateIssue = ajv.compile(issueSchema.value);
+  const validateIndex = ajv.compile(indexSchema.value);
+  if (!validateIndex(apiIndexFile.value)) schemaFail('data/api/v1/index.json', validateIndex);
+  if (!validateIssue(apiLatestFile.value)) schemaFail('data/api/v1/latest.json', validateIssue);
+
+  const apiIndex = apiIndexFile.value;
+  const archiveIds = (archive.value?.issues ?? []).map((entry) => entry.issue_id);
+  const apiIds = (apiIndex.issues ?? []).map((entry) => entry.issue_id);
+  if (apiIndex.api_version !== 1) fail(`api index api_version 是 ${apiIndex.api_version}`);
+  if (apiIndex.latest !== apiLatestFile.value?.issue_id) {
+    fail(`api index.latest 是 ${apiIndex.latest}，latest.json 是 ${apiLatestFile.value?.issue_id}`);
+  }
+  if (archiveIds.length !== apiIds.length || archiveIds.some((id) => !apiIds.includes(id))) {
+    fail(`api 目录和 data/index.json 的期次不一致：${archiveIds.join(', ')} / ${apiIds.join(', ')}`);
+  }
+
+  const issueDir = join(dist, 'data/api/v1/issues');
+  const issueNames = existsSync(issueDir) ? readdirSync(issueDir).filter((name) => name.endsWith('.json')).sort() : [];
+  if (issueNames.length !== archiveIds.length) {
+    fail(`api/v1/issues 有 ${issueNames.length} 个文件，归档有 ${archiveIds.length} 期`);
+  }
+
+  for (const issueId of archiveIds) {
+    const path = `data/api/v1/issues/${issueId}.json`;
+    const file = readJson(path);
+    if (!file) continue;
+    if (!validateIssue(file.value)) schemaFail(path, validateIssue);
+    if (file.value.api_version !== 1) fail(`${path} api_version 是 ${file.value.api_version}`);
+    if (file.value.issue_id !== issueId) fail(`${path} 的 issue_id 是 ${file.value.issue_id}`);
+    if (!Object.hasOwn(file.value, 'hot') || !Object.hasOwn(file.value, 'repos')) {
+      fail(`${path} 缺少 hot 或 repos`);
+    }
+    const listed = apiIndex.issues?.find((entry) => entry.issue_id === issueId);
+    if (!listed) fail(`api index 没有 ${issueId}`);
+    else if (listed.path !== `issues/${issueId}.json`) fail(`api index ${issueId} 的 path 是 ${listed.path}`);
+    if (issueId === apiIndex.latest && file.text !== apiLatestFile.text) {
+      fail('data/api/v1/latest.json 必须和对应的 issues/<date>.json 逐字节一致');
+    }
+  }
+
+  const legacy = readJson('data/api/v1/issues/2026-12-06.json');
+  if (legacy && legacy.value.legacy_layout !== true) fail('2026-12-06 的 legacy_layout 应该是 true');
 }
 
 const banned = `${html}\n${manifestText}\n${worker}`;

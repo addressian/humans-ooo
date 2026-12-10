@@ -85,7 +85,9 @@ test('the repos tab renders the daily sample and hides itself when repos is abse
   assert.match(html, /README 简述：/)
   assert.match(html, /class="rd"[^>]*>[\s\S]*面向编程智能体的 Chrome DevTools。/)
 
-  const bare = htmlFor(issue, 'recommend')
+  const bareIssue = structuredClone(issue)
+  delete bareIssue.repos
+  const bare = htmlFor(bareIssue, 'recommend')
   assert.equal(bare.includes('id="tab-repos"'), false)
   assert.equal(bare.includes('热门仓库'), false)
   assert.match(bare, /id="tab-hot"/)

@@ -50,6 +50,11 @@ function scoreOf(editorial: Editorial | undefined, id: string): number | undefin
   return value
 }
 
+/** 页面和 API 共用的分数。没有有效分数时是 null，0 分仍保留。 */
+export function itemScore(editorial: Editorial | undefined, id: string): number | null {
+  return scoreOf(editorial, id) ?? null
+}
+
 function scoresPresent(editorial: Editorial | undefined): boolean {
   return editorial?.scores !== undefined && Object.keys(editorial.scores).length > 0
 }
