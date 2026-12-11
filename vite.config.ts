@@ -4,6 +4,7 @@ import { resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { writeApiV1 } from './scripts/build-api.ts'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const dataRoot = resolve(root, 'data')
@@ -56,7 +57,10 @@ function issueDataPlugin(): Plugin {
       })
     },
     closeBundle() {
-      cpSync(dataRoot, resolve(root, 'dist/data'), { recursive: true })
+      const distData = resolve(root, 'dist/data')
+      cpSync(dataRoot, distData, { recursive: true })
+      const api = writeApiV1(dataRoot, resolve(distData, 'api/v1'))
+      console.log(`api v1: ${api.count} issue(s), latest ${api.latest}`)
     },
   }
 }

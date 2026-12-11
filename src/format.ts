@@ -66,9 +66,13 @@ export function formatPublished(iso: string, timeZone: string): string {
   }).format(date)
 }
 
-export function latestIssueId(issues: { issue_id: string }[]): string | null {
-  const sorted = [...issues].sort((a, b) => b.issue_id.localeCompare(a.issue_id))
-  return sorted[0]?.issue_id ?? null
+/** 往期目录的顺序：期号新的在前。页面和 API 目录共用。 */
+export function issuesNewestFirst<T extends { issue_id: string }>(issues: readonly T[]): T[] {
+  return [...issues].sort((a, b) => b.issue_id.localeCompare(a.issue_id))
+}
+
+export function latestIssueId(issues: readonly { issue_id: string }[]): string | null {
+  return issuesNewestFirst(issues)[0]?.issue_id ?? null
 }
 
 const WEEKDAY = '日一二三四五六'

@@ -10,6 +10,7 @@ import {
   otherEntries,
   periodShort,
   rankChip,
+  repoAvatarUrl,
   repoDomId,
   staleSourceNote,
   visibleRepoLists,
@@ -22,7 +23,7 @@ function RepoAvatar({ owner }: { owner: string }) {
   return (
     <img
       className="av"
-      src={`https://github.com/${encodeURIComponent(owner)}.png`}
+      src={repoAvatarUrl(owner)}
       alt=""
       width={40}
       height={40}

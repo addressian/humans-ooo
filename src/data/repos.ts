@@ -164,6 +164,11 @@ export function staleSourceNote(source: RepoSource, listAsOf: string, issueId: s
   return `${dated}只列出其他来源没有的仓库。`
 }
 
+/** 仓库卡片头像。页面和 API 用同一条 URL。 */
+export function repoAvatarUrl(owner: string): string {
+  return `https://github.com/${encodeURIComponent(owner)}.png`
+}
+
 export function repoDomId(fullName: string): string {
   const slug = fullName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
   return `repo-${slug || 'item'}`

@@ -37,6 +37,7 @@ test('sample repos blocks validate inside an issue and stay optional', () => {
   accept(versionOne, 'schema_version 1')
 
   const omitted = structuredClone(issue)
+  delete omitted.repos
   assert.equal(omitted.repos, undefined)
   accept(omitted, 'omitted')
 })
