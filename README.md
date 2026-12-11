@@ -109,4 +109,4 @@ npm run dev
 
 Bubblewrap 的 manifest 地址是 `https://addressian.github.io/humans-ooo/manifest.webmanifest`。Android 包名使用 `renleituixiuban`（建议 `io.github.addressian.renleituixiuban`，以初始化时填写的 applicationId 为准）。`assetlinks.json` 里的 `package_name` 和签名证书 SHA-256 要和那次打包一致，做 TWA 时再填，不要写进这个仓库。
 
-图标是占位图：红底圆章，字是「人类续命指南」。`icon-192.png`、`icon-512.png` 给普通用途，`icon-maskable-*.png` 把字放在中心安全区。需要重画时运行 `python3 scripts/generate-icons.py`（本机要有 Pillow 和中文字体），应用构建本身不依赖它。
+图标源文件是 `public/favicon.svg`：墨黑 `#17161C` 铺满，白机器人用珊瑚红 `#FF3D50` 的扫描光打在小人身上。`icons/icon-192.png` 和 `icons/icon-512.png` 是 manifest 的 `any`，`icons/icon-maskable-*.png` 是 `maskable`（主体已在中心 80% 安全圆内，所以和 `any` 是同一构图，背景仍铺到边缘）。`favicon.ico` 内含 16、32、48，`apple-touch-icon.png` 是 180 的不透明图。启动画面 `background_color` 用 `#17161C`；`theme_color` 仍跟顶栏走，浅色 `#faf7f2`、深色 `#141210`。需要重导时运行 `python3 scripts/generate-icons.py`（需要 `rsvg-convert` 和 Pillow）。应用构建本身不依赖它。仓库里没有 Android 工程，所以没有自适应图标的 foreground / background。

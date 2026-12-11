@@ -133,6 +133,9 @@ export default defineConfig({
       // when the app returns to the foreground, then reload once.
       injectRegister: false,
       includeAssets: [
+        'favicon.svg',
+        'favicon.ico',
+        'apple-touch-icon.png',
         'icons/icon-192.png',
         'icons/icon-512.png',
         'icons/icon-maskable-192.png',
@@ -148,7 +151,9 @@ export default defineConfig({
         start_url: '/humans-ooo/',
         scope: '/humans-ooo/',
         display: 'standalone',
-        background_color: '#faf7f2',
+        // Splash matches the icon ink. theme_color stays on the light top bar;
+        // index.html sets the dark top bar with prefers-color-scheme.
+        background_color: '#17161C',
         theme_color: '#faf7f2',
         icons: [
           {
