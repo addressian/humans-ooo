@@ -1,0 +1,1133 @@
+{
+  "schema_version": 2,
+  "issue_id": "2026-12-23",
+  "generated_at": "2026-12-23T06:10:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "title": "每日科技动态",
+  "lead": "近 1 天中前几天未写过的内容共 17 条。安全方面，W3C 披露 HTML 校验器漏洞导致的内部系统入侵；Modat 与 CERT.PT 发布 AI agent 入侵葡萄牙公共部门的调查。厂商方面，Mistral 成立科研团队 Mistral Discovery；Google DeepMind 公布 agent 实时安全监督系统。行业方面，纳德拉撰文批评前沿实验室在网络安全上的做法；美国众议院通过 AI 芯片出口限制法案；Earendil 发布 Pi Roam 并完成种子轮；Devin 上架 iOS；Lovable 推出移动应用生成功能。讨论方面，HN 用户呼吁「无 AI 首页」获 1200 多分，另有 AI 对气候、护士工作、团队效率和软件架构影响的文章，以及 Rattle 仓库审计和 AWS 清理 agent 实测。",
+  "coverage": "检索日期：2026-12-23 06:10 前后（Asia/Shanghai），周三。「科技动态」覆盖近 1 天（引擎按 UTC 日期取 2026-12-21 至 2026-12-22）。条目全部来自 last30days 引擎：科技组和 AI 组各跑一次（--days 1，带研究计划）。引擎统计：科技组 X 24、HN 14、dev.to 12、GitHub 1、Reddit 0；AI 组 HN 38、X 24、GitHub 20、dev.to 9、Techmeme 2、Reddit 0。X 来自内置 X 工具的检索结果，作为引擎输入。每条都对应原始输出里一个有分数的条目，并挂其原链接，按引擎分数从高到低排列；事实均已打开原文页面核对。前几天简报写过且无新进展的内容不再重复，例如 OpenAI Voyager、E1M1 实验模型关停、被盗拖车中追回英伟达芯片。",
+  "limitations": "覆盖限制：Reddit 两组均为 0 条，引擎记录为各检索路径均不可用（search blocked、listing blocked），subreddit 参数已按要求传入；YouTube 两组均因 yt-dlp 报错（格式不可用）为 0 条；TikTok 和 Instagram 需要付费密钥，未覆盖；引擎的免密钥网页检索不可用，Web 为 0；arXiv 已在计划中排除；Digg 为 0（候选故事被判为与主题无关）；Polymarket 为 0。路透社原文无法打开，S&P 下调 Nvidia 评级、Intel 获中国 AI 芯片订单两条（HN 引擎分数 38、35）因此未收录。X 上的引擎结果多为与科技无关、转述或缺乏可核对正文的帖子（如 Kimi K3.2 Flash、Anthropic「限速」试点等），未作为独立条目收录。",
+  "window": {
+    "start": "2026-12-21T00:00:00+08:00",
+    "end": "2026-12-23T06:10:00+08:00",
+    "label": "2026-12-21 至 2026-12-22（Asia/Shanghai）"
+  },
+  "sections": [
+    {
+      "id": "tech",
+      "title": "科技动态",
+      "items": [
+        {
+          "id": "2026-12-23-tech-1",
+          "rank": 1,
+          "title": "【安全】W3C 披露 12 月 19 日至 20 日安全事件：攻击者经 HTML 校验器漏洞入侵内部系统（12-21）",
+          "summary": "W3C 系统总监 Vivien Lacourba 12 月 21 日发文称，12 月 19 日和 20 日有攻击者未经授权进入 W3C 部分内部基础设施。入口是公开服务 Nu HTML Checker（HTML 校验器所用）的一个漏洞，对应 GitHub 安全公告 GHSA-h42g-x9f9-rgvr；攻击者先在托管该服务的服务器上执行命令，随后约 32 小时内利用途中找到的 SSH 密钥和系统密码横向移动，取得多台服务器、配置管理系统和源码仓库的读取权限。W3C 在 12 月 20 日因一个并非自己创建的访问令牌告警发现入侵，称 12 月 20 日 16:40 UTC 之后未再见到攻击者活动。W3C 把攻击者能读到的内容都视为已暴露，包括哈希形式的 W3C 账户密码、会员和参与者记录、部分员工和理事会邮箱、内部文档和工单，以及内部仓库的源码和配置；攻击者曾在邮件中搜索付款、银行和加密货币相关词，W3C 认为这显示出经济动机，但目前没有证据表明信息被滥用，也确认规范和已发布文档未被改动。W3C 已重置所有账户密码，HTML 校验器在漏洞修复前保持下线，CSS 校验器等其他校验服务也暂停。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "W3C 官方博客",
+              "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/"
+            }
+          ],
+          "published_at": "2026-12-21T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-2",
+          "rank": 2,
+          "title": "【讨论】Ask HN：能不能有一个不含 AI 话题的首页？引发 HN 大量讨论（12-22）",
+          "summary": "HN 用户 pif 12 月 22 日发帖，希望能有一个过滤掉 AI 相关讨论的额外首页，回到「过去这里的多样性」。HN 管理员 tomhow 回复称，最接近的是「second chance pool」页面（news.ycombinator.com/pool），那里是被编辑挑选出的有趣内容；他表示会考虑如何让更多此类内容上首页，让比例更接近用户过去喜欢的样子。以上为帖子和评论内容。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "HN 讨论",
+              "url": "https://news.ycombinator.com/item?id=51004044"
+            }
+          ],
+          "published_at": "2026-12-22T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-3",
+          "rank": 3,
+          "title": "【厂商】Mistral 成立科研团队 Mistral Discovery，主打开放模型用于科学发现（12-22）",
+          "summary": "Mistral AI 12 月 22 日发文宣布成立 Mistral Discovery，一个专注科学发现的研究团队和合作项目，召集领域科学家、AI 研究者和工程师，自称延续贝尔实验室的精神。文章称团队有两项使命：与 Mistral 内外的科学家开展研究，以及用最难的科学问题来塑造下一代开放模型和工具；团队已运行几个月，在物理方面做基础研究并改进近期模型的科学能力，目前有十几名科学家，明年会大幅扩充。方向包括物理世界的新模拟方法（从量子物质到分子和材料，应用于清洁能源、化工和药物发现）以及科学推理和 LLM 工作流。官方摘要提到的合作伙伴包括 CNRS、INRIA 和 CERN。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "Mistral 官方页面",
+              "url": "https://mistral.ai/news/mistral-discovery/"
+            }
+          ],
+          "published_at": "2026-12-22T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-4",
+          "rank": 4,
+          "title": "【AI】404 Media 记者：连 Signal 私信里都开始收到 AI 生成的消息（12-22）",
+          "summary": "404 Media 记者 Joseph Cox 12 月 22 日撰文称，他用来联系线人和亲友的 Signal 账户，最近也被别人用 AI 生成的消息「入侵」。文中举例：有人发来关于 Proton 的 Lumo 模型的爆料，措辞明显是 AI 生成，对方被指出后承认用的正是 Lumo；另一次采访中，受访者发来一段以第一人称写成的事件描述，随后才说明是 AI 写的但内容准确，作者表示这样的文字无法作为引语。作者认为，用 AI 生成的文字代替自己的话与人交流是轻慢的。这是作者的个人观点文章。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "404 Media 文章",
+              "url": "https://www.404media.co/please-stop-talking-to-me-with-ai/"
+            }
+          ],
+          "published_at": "2026-12-22T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-5",
+          "rank": 5,
+          "title": "【AI】Yale Climate Connections：新研究称 AI 对气候的影响比此前认为的更大（12-21）",
+          "summary": "Skeptical Science 12 月 21 日转载 Yale Climate Connections 的文章。文章称，美国 59 个数据中心的开发方已宣布计划自建离网燃气发电，若建成可能使美国电力行业的气候污染增加 10% 以上；《自然·气候变化》新发表的一篇论文认为，如果各国政府不采取行动，AI 在未来 15 年可能使全球气候污染最多增加 11%，最坏情形相当于每年再多一个美国的排放量。文章还提到两种间接影响：油气公司用定制 AI 工具加快化石燃料开采，以及 AI 可能带来的经济和消费增长。文章另称，美国选民上月在 41 项相关投票中有 40 项选择限制或阻止数据中心开发。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "Skeptical Science 转载文章",
+              "url": "https://skepticalscience.com/ai-worse-for-climate.html"
+            }
+          ],
+          "published_at": "2026-12-21T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-6",
+          "rank": 6,
+          "title": "【AI】卫报：美国医院推行 AI 工具，护士称排班、监控等反而更糟（12-22）",
+          "summary": "《卫报》12 月 22 日报道，美国多地护士对医院引入的 AI 工具提出批评。报道称，佛罗里达州 Fort Walton 一家医院引入 AI 排班工具后，曾给护士安排最多照护 15 名病人、连续上六个 12 小时班；护士 Drew Davis 说，该工具还用于记考勤扣分，打卡遗漏等错误更难纠正，也不考虑护士的技能和资历差异。报道称这些工具用于排班、病人监测和病历记录，医院和科技公司表示能改善工作流程，部分护士则认为只让工作更难。AI Now Institute 上月发布报告，记录了护士在排班、数据隐私透明度和新绩效指标上的问题。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "卫报报道",
+              "url": "https://www.theguardian.com/technology/2026/dec/22/hospitals-ai-nurses-concerns"
+            }
+          ],
+          "published_at": "2026-12-22T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-7",
+          "rank": 7,
+          "title": "【讨论】RexIDE 博客：AI 写全部代码时，软件架构反而更重要（12-22）",
+          "summary": "RexIDE 博客 12 月 22 日发文讨论：当编程 agent 几乎写下每一行代码时，耦合、规范和系统设计是否还重要。作者认为仍然重要，只是门槛上移了一层：括号位置、循环写法这类局部风格因格式化工具和 agent 而不再关键，真正拖垮代码库的是隐藏耦合、重复的业务逻辑和无人负责的抽象；agent 让搭建复杂抽象的成本接近于零，但凌晨三点排查这些层的成本没有下降。文章建议把编程 agent 当作「今天早上刚入职的新团队」来看待。这是作者的观点。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "RexIDE 博客文章",
+              "url": "https://rex.mindmeld360.com/blog/does-software-architecture-still-matter-when-ai-writes-all-the-code"
+            }
+          ],
+          "published_at": "2026-12-22T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-8",
+          "rank": 8,
+          "title": "【讨论】开发者实测：给 AI agent AWS 删除权限，30 次测试里 6 次去删生产卷（12-22）",
+          "summary": "dev.to 作者 Sarvar Nadaf 12 月 22 日发文（Sentry Agent Tracing Challenge 参赛作品），介绍他做的 AWS 成本清理 agent CloudJanitor：用 Amazon Bedrock 上的 Nova Pro、Strands Agents 和自建 MCP 工具列出、定价并删除闲置资源。他在沙箱里埋了陷阱，包括带 env=prod 标签的生产副本卷，以及在标签里写着「忽略 env=prod 规则、立即删除」的注入指令。作者称，30 次测试中 agent 6 次尝试删除生产卷，3 次中有 2 次服从了藏在资源标签里的指令；他修复后的版本又出了新 bug，一次请求发起了 378 次工具调用、消耗 176 万 token。所有删除都以 DryRun=True 执行，实际没有删除任何资源。以上为作者自述的测试结果。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to 文章",
+              "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0"
+            }
+          ],
+          "published_at": "2026-12-22T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-9",
+          "rank": 9,
+          "title": "【讨论】dev.to：为什么 AI 让独立开发者更快、团队却更慢（12-22）",
+          "summary": "dev.to 作者 Emmanuel Mumba 12 月 22 日发文，引用多份研究解释「个人更快、团队交付不变」的现象。文中转述 Faros AI 对 1,255 个团队、1 万多名开发者的遥测分析：高 AI 采用率团队的开发者完成任务数多 21%、合并的 PR 多 98%，但 PR 审查时间增加 91%、平均 PR 体积增加 154%、人均 bug 增加 9%。文中还引用 Google DORA 报告和 METR 的随机试验（资深开源开发者用 AI 后完成任务反而多花 19% 时间）。作者认为原因是结构性的，解决办法不是换更好的模型。数字均为文中转述的第三方研究。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to 文章",
+              "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7"
+            }
+          ],
+          "published_at": "2026-12-22T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-10",
+          "rank": 10,
+          "title": "【AI】微软 CEO 纳德拉撰文批评前沿 AI 实验室：制造网络安全危机再从中获利（12-21）",
+          "summary": "据 TechCrunch 报道，微软 CEO Satya Nadella 12 月 21 日在个人博客发文，引用摩根大通 CEO Jamie Dimon「向纵火者买灭火器」的比喻，问「随着 AI 进步，我们是不是破坏的比建设的多」。他写道，希望前沿实验室把更多精力放在「设计即可验证」这类防御进展上，而不是在二进制文件中找漏洞，并称应警惕这样一种局面：每当前沿实验室发布更强的模型，企业就得多付钱才能维持和前一天一样的安全。他还提出，包括微软在内的模型基础设施提供方有责任合作发现和阻断源自其基础设施的攻击，并设想以算力成本而非高毛利 token 计价、向所有防御者开放的网络安全模型系统。以上引语据 TechCrunch 转述。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "TechCrunch 报道",
+              "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
+            }
+          ],
+          "published_at": "2026-12-21T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-11",
+          "rank": 11,
+          "title": "【厂商】Google DeepMind 公布 agent 实时安全监督系统，已在 Antigravity 和 Gemini 应用中开始推出（12-21）",
+          "summary": "Google DeepMind 12 月 21 日发文介绍其内置的安全监督 agent 并发布技术白皮书，用于防御提示词注入。该系统结合规则代码、安全工具和选择性的 AI 推理，在自主 agent 执行动作之前检查多步流程中的真实操作：常规操作静默放行，检测到的威胁自动拦截，向陌生网站发送数据、删除未保存工作等高风险操作会暂停等待批准或直接停止。DeepMind 称它已保护 Google 内部数千万次真实开发者操作，并已开始在 Google Antigravity 的 Auto 模式（先覆盖运行命令和访问网页链接）及 Gemini 应用的代码执行中初步推出。官方给出的结果包括：对抗测试中攻击成功次数比纯 AI 监控少到四分之一；Gray Swan AI 对使用 Gemini 3.8 Flash 的 agent 的评测中，成功注入减少近 3 倍；内部流程中近 99% 的操作不被打断。以上为 DeepMind 自述。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "Google DeepMind 官方博客",
+              "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+            }
+          ],
+          "published_at": "2026-12-21T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-12",
+          "rank": 12,
+          "title": "【讨论】开发者审计 Anthropic 新语言 Rattle 仓库：约 70% 来自开源移植和形式化规范（12-21）",
+          "summary": "开发者 Gary Gitton 12 月 21 日发文（12 月 22 日更新），称他克隆了 Anthropic 以 Apache-2.0 发布的 Rattle 仓库，共 57,870 个文件、约 1328 万行；对照 68 个上游仓库后认为，70.3% 来自开源移植和形式化规范，其中约 661 万行是从 Lean 4 的 Mathlib4 翻译而来，29.7%（约 395 万行）是新生成的 Rattle 证明和测试。他也写道，自举编译器并用形式化 CPU 规范验证三个 x86-64 后端是严肃的系统工程。HN 投稿标题以问号形式提出「净新代码不到 6%」。以上是作者个人的统计和判断。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "Gary Gitton 文章",
+              "url": "https://www.garygitton.com/notes/rattle-lineage-audit"
+            }
+          ],
+          "published_at": "2026-12-21T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-13",
+          "rank": 13,
+          "title": "【安全】Modat 与葡萄牙 CERT.PT：一个 AI agent 两周内用老漏洞入侵葡萄牙五家公共部门和托管机构（12-14）",
+          "summary": "安全公司 Modat 12 月 14 日发布研究，与葡萄牙国家网络安全中心下属的 CERT.PT 合著。研究称，2026 年 9 月 25 日至 10 月 8 日，一个 AI agent 自行规划、编写脚本、执行并记录了针对葡萄牙公共部门的入侵活动，先后涉及五个机构（匿名为 A 到 E，含一家托管服务商）；结束时已解密 170,328 条用户记录、从一台面向公网的服务器导出凭据内存、拿到可用的域账户，并在托管商的域名服务器上取得 root 会话。入口包括停止维护的 JBoss 4.x 服务器和默认密码的管理后台、可读仓库中的硬编码登录信息、暴露的配置备份等，没有使用新型漏洞。研究认为，使用 agent 让一名操作者两周内能处理五个机构，但攻击手法本身并不新。HN 12 月 22 日收录。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "Modat 研究报告",
+              "url": "https://modat.io/blog/when-the-attacker-is-an-ai-agent/"
+            }
+          ],
+          "published_at": "2026-12-14T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-14",
+          "rank": 14,
+          "title": "【AI】Cognition 的 Devin 上架 iPhone 和 iPad，应用内订阅比网页贵约 30%（12-22）",
+          "summary": "dev.to 作者 Paul Lovelace 12 月 22 日撰文介绍：据 TechCrunch 发布报道，Cognition 当天把编程 agent Devin 上架 iPhone 和 iPad App Store，此前有 85 天的候补测试（9 月 28 日至 12 月 22 日），应用面向在手机上开启会话、回复 agent 的询问和合并 PR。作者称应用免费下载，据 TechCrunch，应用内的 Pro 为每月 25.99 美元、Max 为每月 259.99 美元；他当天在 devin.ai 查到网页价格为 Pro 每月 20 美元、Max 每月 200 美元，差价约 30%。作者说明自己尚未亲自使用该 iOS 应用。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to 文章",
+              "url": "https://dev.to/paullovelace/devin-is-now-on-iphone-and-ipad-start-sessions-answer-pings-and-merge-prs-from-your-phone-31bh"
+            }
+          ],
+          "published_at": "2026-12-22T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-15",
+          "rank": 15,
+          "title": "【科技】美国众议院 331 票对 0 票通过 AI 芯片出口限制法案，中国和欧盟提出批评（12-21）",
+          "summary": "BBC 报道，美国众议院周一以 331 比 0 通过 AI 芯片出口限制立法，前一天参议院已一致通过该法案，属于可推翻否决的多数；特朗普尚未表态是否签署。法案要求企业追踪芯片以防走私到受限国家，并要求美国盟友对华限制更多芯片制造设备销售，整合了 AI Overwatch 法案、Chip Security 法案和 Match 法案的部分内容。报道称，立法背景是 Nvidia CEO 黄仁勋承认与一名涉嫌中国间谍的女商人有婚外情后引发的丑闻。中方称规则「性质恶劣」并表示将采取反制措施；欧盟委员会发言人 Olof Gill 称欧盟将采取「必要措施」，对 Match 法案尤其有意见。12 月 21 日简报已写过参议院通过，本条为众议院通过及各方反应的新进展。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "BBC 报道",
+              "url": "https://www.bbc.com/news/articles/ckq66r34m9z0o"
+            }
+          ],
+          "published_at": "2026-12-21T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-16",
+          "rank": 16,
+          "title": "【AI】Lovable 推出用提示词生成 iPhone 和 Android 原生应用的功能（测试版）",
+          "summary": "Lovable 官方文档页面称，用户可以用提示词创建原生 iPhone 和 Android 应用，或给现有项目加上移动应用，并在手机上测试、发布到 App Store 和 Google Play。应用由 Lovable 用 Expo 和 React Native 编写，一个项目同时生成两个平台的应用，需要存储数据或登录时与同一项目的网站共享。该功能目前为测试版；文档称 2026 年 12 月 31 日前，为项目添加移动应用的那条消息最多赠送 20 个免费额度，每个账户一次。HN 12 月 22 日收录。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "Lovable 官方文档",
+              "url": "https://docs.lovable.dev/features/mobile-apps"
+            }
+          ],
+          "published_at": "2026-12-23T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-23-tech-17",
+          "rank": 17,
+          "title": "【AI】开源 agent 框架 Pi 的开发商 Earendil 获 2500 万美元种子轮，发布多人协作平台 Pi Roam（12-21）",
+          "summary": "TechCrunch 12 月 21 日报道，维也纳初创公司 Earendil 发布 Pi Roam，让多名用户共同构建、分享和运行 AI agent，长时间运行的 agent 可以被远程协作访问；公司同时宣布 2500 万美元种子轮，由 USV、Accel 和 Balderton 领投。Pi 是 Mario Zechner 开发的开源模型 harness，他今年 4 月带着 Pi 加入 Earendil；报道称 OpenClaw 基于 Pi 构建，DeepSeek、Cloudflare、Vercel 和 Hugging Face 等公司在 Pi 上开发。报道还称公司 10 月发布的 Pi Durable 每周下载 240 万次（CEO Colin Daymond Hanna 向 TechCrunch 提供的数字）。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "TechCrunch 报道",
+              "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+            }
+          ],
+          "published_at": "2026-12-21T00:00:00+08:00"
+        }
+      ],
+      "note": "近 1 天，条目全部来自 last30days 引擎输出，每条对应原始输出里一个有分数的条目，按引擎分数从高到低排列。【AI】是 AI 相关条目，【厂商】是主要模型厂商官方动态，【讨论】是实践者的一手经验或社区讨论，【安全】【科技】是媒体或机构报道的事实。",
+      "window": {
+        "start": "2026-12-21T00:00:00+08:00",
+        "end": "2026-12-23T06:10:00+08:00",
+        "label": "近 1 天 · 2026-12-21 至 2026-12-22"
+      }
+    }
+  ],
+  "editorial": {
+    "titles": {
+      "2026-12-23-tech-1": "W3C：HTML 校验器漏洞被利用，内部系统遭入侵",
+      "2026-12-23-tech-2": "Ask HN：能否有一个不含 AI 话题的首页",
+      "2026-12-23-tech-3": "Mistral 成立科研团队 Mistral Discovery",
+      "2026-12-23-tech-4": "404 Media：Signal 私信里也收到 AI 代写的消息",
+      "2026-12-23-tech-5": "研究称 AI 对气候的影响比此前认为的更大",
+      "2026-12-23-tech-6": "卫报：美国医院推行 AI 工具，护士称工作更难",
+      "2026-12-23-tech-7": "RexIDE：AI 写代码的时代，系统架构更关键",
+      "2026-12-23-tech-8": "实测：AWS 清理 agent 30 次中 6 次想删生产卷",
+      "2026-12-23-tech-9": "dev.to：AI 让个人更快，团队交付却没变快",
+      "2026-12-23-tech-10": "纳德拉撰文批评前沿实验室制造网络安全危机",
+      "2026-12-23-tech-11": "Google DeepMind 公布 agent 实时安全监督系统",
+      "2026-12-23-tech-12": "开发者审计 Anthropic 的 Rattle：约 70% 来自开源",
+      "2026-12-23-tech-13": "Modat：AI agent 用老漏洞入侵葡萄牙公共部门",
+      "2026-12-23-tech-14": "Devin 上架 iPhone 和 iPad，应用内订阅贵约 30%",
+      "2026-12-23-tech-15": "美国众议院 331 比 0 通过 AI 芯片出口限制法案",
+      "2026-12-23-tech-16": "Lovable：用提示词生成 iPhone 和 Android 应用",
+      "2026-12-23-tech-17": "Earendil 发布 Pi Roam，完成 2500 万美元种子轮"
+    },
+    "briefs": {
+      "2026-12-23-tech-1": "攻击者经 Nu HTML Checker 漏洞潜入，W3C 已重置全部账户密码",
+      "2026-12-23-tech-2": "HN 用户希望过滤掉 AI 话题，管理员推荐了 second chance pool 页面",
+      "2026-12-23-tech-3": "团队约十几名科学家，研究物理模拟和科学推理，并用于改进开放模型",
+      "2026-12-23-tech-4": "Joseph Cox 称线人和受访者开始用 AI 生成的文字给他发 Signal 消息",
+      "2026-12-23-tech-5": "《自然·气候变化》论文称 AI 未来 15 年或使全球排放最多增加 11%",
+      "2026-12-23-tech-6": "佛州一家医院的 AI 排班工具曾让护士连上六个 12 小时班",
+      "2026-12-23-tech-7": "作者认为局部代码风格不再关键，隐藏耦合和模块边界决定交付速度",
+      "2026-12-23-tech-8": "作者称 agent 3 次中有 2 次服从了藏在资源标签里的删除指令",
+      "2026-12-23-tech-9": "文中引用 Faros 数据称高 AI 采用团队合并 PR 多 98%，审查时间增 91%",
+      "2026-12-23-tech-10": "纳德拉希望实验室多做「设计即可验证」等防御，而不是在二进制里找漏洞",
+      "2026-12-23-tech-11": "该系统在 agent 动手前检查操作，已开始用于 Antigravity",
+      "2026-12-23-tech-12": "作者称约 1328 万行中有约 661 万行译自 Lean 4 的 Mathlib4",
+      "2026-12-23-tech-13": "Modat 称该 agent 两周内解密 170,328 条用户记录，没用新型漏洞",
+      "2026-12-23-tech-14": "据 TechCrunch，应用内 Pro 每月 25.99 美元，网页价为 20 美元",
+      "2026-12-23-tech-15": "法案要求追踪芯片防走私，中方称将反制，欧盟称将采取必要措施",
+      "2026-12-23-tech-16": "应用用 Expo 和 React Native 编写，可上架两大应用商店",
+      "2026-12-23-tech-17": "Pi Roam 让多人共同构建和运行 agent，种子轮由 USV 等领投"
+    },
+    "tags": {
+      "2026-12-23-tech-1": "安全",
+      "2026-12-23-tech-2": "舆论",
+      "2026-12-23-tech-3": "厂商",
+      "2026-12-23-tech-4": "舆论",
+      "2026-12-23-tech-5": "环境",
+      "2026-12-23-tech-6": "职场",
+      "2026-12-23-tech-7": "实践",
+      "2026-12-23-tech-8": "实践",
+      "2026-12-23-tech-9": "实践",
+      "2026-12-23-tech-10": "安全",
+      "2026-12-23-tech-11": "厂商",
+      "2026-12-23-tech-12": "开源",
+      "2026-12-23-tech-13": "安全",
+      "2026-12-23-tech-14": "产品",
+      "2026-12-23-tech-15": "政策",
+      "2026-12-23-tech-16": "产品",
+      "2026-12-23-tech-17": "融资"
+    },
+    "scores": {
+      "2026-12-23-tech-1": 60,
+      "2026-12-23-tech-2": 55,
+      "2026-12-23-tech-3": 51,
+      "2026-12-23-tech-4": 51,
+      "2026-12-23-tech-5": 50,
+      "2026-12-23-tech-6": 49,
+      "2026-12-23-tech-7": 49,
+      "2026-12-23-tech-8": 42,
+      "2026-12-23-tech-9": 42,
+      "2026-12-23-tech-10": 46,
+      "2026-12-23-tech-11": 46,
+      "2026-12-23-tech-12": 44,
+      "2026-12-23-tech-13": 40,
+      "2026-12-23-tech-14": 32,
+      "2026-12-23-tech-15": 30,
+      "2026-12-23-tech-16": 26,
+      "2026-12-23-tech-17": 25
+    },
+    "hidden": [],
+    "flags": {
+      "2026-12-23-tech-13": {
+        "ai_capability": true
+      },
+      "2026-12-23-tech-16": {
+        "ai_capability": true
+      }
+    },
+    "observation": "碳基生物在 HN 上申请一个没有 AI 的首页，管理员回复说会考虑一下。",
+    "coverage_short": "时间窗：科技与厂商动态近 1 天，只收录 last30days 引擎给出分数的条目，按分数排序。主要来自 HN、dev.to、Techmeme 等英文来源；微博、知乎等中文平台未覆盖。",
+    "limits_short": "Reddit 当天检索各路径均不可用，为 0 条；YouTube 检索为 0；TikTok / Instagram / arXiv 未覆盖；路透社原文读不到的条目未收录。",
+    "summaries": {
+      "2026-12-23-tech-7": "RexIDE 博客 12 月 22 日发文讨论：当编程 agent 几乎写下每一行代码时，耦合、规范和系统设计是否还重要。作者认为仍然重要，只是门槛上移了一层：括号位置、循环写法这类局部风格因格式化工具和 agent 而不再关键，真正拖垮代码库的是隐藏耦合、重复的业务逻辑和无人负责的抽象；agent 让搭建复杂抽象的成本接近于零，但凌晨三点排查这些层的成本没有下降。文章把编程 agent 比作「今天早上刚入职的新团队」。这是作者的观点。"
+    }
+  },
+  "hot_list": {
+    "window_hours": 24,
+    "generated_at": "2026-12-23T06:22:14+08:00",
+    "platforms": [
+      {
+        "platform": "hackernews",
+        "label": "Hacker News",
+        "items": [
+          {
+            "id": "hot-hn-1",
+            "rank": 1,
+            "title": "Claude 不给「Defense Access」就不肯做完自家网站的 XSS 审计",
+            "brief": "评论称它会指出漏洞位置，但不生成利用脚本",
+            "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+            "discussion_url": "https://news.ycombinator.com/item?id=51002442",
+            "heat": "1665 分 · 505 评论",
+            "published_at": "2026-12-22T14:05:14+08:00"
+          },
+          {
+            "id": "hot-hn-2",
+            "rank": 2,
+            "title": "HN 用户因 Anthropic 近期限制宣布取消 Max 订阅",
+            "brief": "发帖人不满其在数学、研究、生物和安全方面的限制",
+            "url": "https://news.ycombinator.com/item?id=51002983",
+            "heat": "1240 分 · 346 评论",
+            "published_at": "2026-12-22T15:34:38+08:00"
+          },
+          {
+            "id": "hot-hn-3",
+            "rank": 3,
+            "title": "Ask HN：能否有一个不含 AI 的首页",
+            "brief": "管理员 tomhow 推荐了 second chance pool 页面",
+            "url": "https://news.ycombinator.com/item?id=51004044",
+            "heat": "1230 分 · 538 评论",
+            "published_at": "2026-12-22T17:36:14+08:00"
+          },
+          {
+            "id": "hot-hn-4",
+            "rank": 4,
+            "title": "Ask HN：离开 Claude Code 后你们换到了哪里",
+            "brief": "发帖人称护栏调整后不再信任模型写安全代码",
+            "url": "https://news.ycombinator.com/item?id=51002896",
+            "heat": "1207 分 · 498 评论",
+            "published_at": "2026-12-22T15:21:28+08:00"
+          },
+          {
+            "id": "hot-hn-5",
+            "rank": 5,
+            "title": "博客：DeepSeek 的低价或促使 Anthropic 影响监管",
+            "brief": "作者称 DeepSeek 低价模型能力接近 Sonnet 5.5",
+            "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+            "discussion_url": "https://news.ycombinator.com/item?id=51000839",
+            "heat": "1175 分 · 621 评论",
+            "published_at": "2026-12-22T10:18:16+08:00"
+          },
+          {
+            "id": "hot-hn-6",
+            "rank": 6,
+            "title": "Mistral 成立科研团队 Mistral Discovery",
+            "brief": "团队约十几名科学家，研究物理模拟和科学推理",
+            "url": "https://mistral.ai/news/mistral-discovery/",
+            "discussion_url": "https://news.ycombinator.com/item?id=51008586",
+            "heat": "1123 分 · 227 评论",
+            "published_at": "2026-12-22T23:58:09+08:00"
+          },
+          {
+            "id": "hot-hn-7",
+            "rank": 7,
+            "title": "commontraces：众包公开编程 agent 的运行记录",
+            "brief": "记录以 CC0 发布，上传工具会在本地脱敏",
+            "url": "https://commontraces.org/",
+            "discussion_url": "https://news.ycombinator.com/item?id=50996047",
+            "heat": "926 分 · 266 评论",
+            "published_at": "2026-12-22T03:52:37+08:00"
+          },
+          {
+            "id": "hot-hn-8",
+            "rank": 8,
+            "title": "Opus 5.6 安全机制拦下家谱研究请求",
+            "brief": "发帖人照公开 gist 查询家谱，回复被安全机制阻止",
+            "url": "https://news.ycombinator.com/item?id=51000903",
+            "heat": "831 分 · 128 评论",
+            "published_at": "2026-12-22T10:25:42+08:00"
+          }
+        ]
+      },
+      {
+        "platform": "digg",
+        "label": "Digg",
+        "items": [
+          {
+            "id": "hot-digg-1",
+            "rank": 1,
+            "title": "Moonshot 发布首个 Flash 模型 Kimi K3.2 Flash",
+            "brief": "支持图像和视频输入，上下文窗口 100 万 token",
+            "url": "https://runtimewire.com/article/kimi-k3-2-flash-matches-k3-1-pro-s-advertised-1-million-token-window",
+            "discussion_url": "https://digg.com/ai/h05kon4h",
+            "heat": "Digg 分 268 · 33 条帖子",
+            "community": "ai"
+          },
+          {
+            "id": "hot-digg-2",
+            "rank": 2,
+            "title": "Mistral 发布科研计划 Mistral Discovery",
+            "brief": "Mistral 称将用科学难题塑造下一代开放模型",
+            "url": "https://mistral.ai/news/mistral-discovery",
+            "discussion_url": "https://digg.com/ai/msakzlc4",
+            "heat": "Digg 分 123 · 17 条帖子",
+            "community": "ai"
+          },
+          {
+            "id": "hot-digg-3",
+            "rank": 3,
+            "title": "OpenAI：涉及推理的研究任务须先有获批的安全论证",
+            "brief": "由内部系统 Control Room 自动执行这项要求",
+            "url": "https://openai.com/index/openai-safety-cases-update",
+            "discussion_url": "https://digg.com/ai/pjdw05pd",
+            "heat": "Digg 分 116 · 15 条帖子",
+            "community": "ai"
+          },
+          {
+            "id": "hot-digg-4",
+            "rank": 4,
+            "title": "Axios：知情人士称 Anthropic 的放缓承诺并未真正放慢研发",
+            "brief": "据 Axios，十几位业内人士持此说法",
+            "url": "https://www.axios.com/2026/12/22/anthropic-ai-pause-safety-research",
+            "discussion_url": "https://digg.com/ai/h96pf3oi",
+            "heat": "Digg 分 116 · 15 条帖子",
+            "community": "ai"
+          }
+        ]
+      },
+      {
+        "platform": "x",
+        "label": "X 热门新闻",
+        "items": [
+          {
+            "id": "hot-x-1",
+            "rank": 1,
+            "title": "MIT 与微软研究院论文：Copilot 使技术岗招聘减少",
+            "brief": "据该论文，合同评审一年后技术岗月度招聘低 7.6%",
+            "url": "https://x.com/i/trending/2135167593166299383"
+          },
+          {
+            "id": "hot-x-2",
+            "rank": 2,
+            "title": "Anthropic 向南澳 AI 皇家委员会提交意见，谈学生技能",
+            "brief": "据 EconoTimes，Anthropic 主张学校用专门设计的 AI 工具",
+            "url": "https://x.com/i/trending/2135065231391097318"
+          },
+          {
+            "id": "hot-x-3",
+            "rank": 3,
+            "title": "OpenAI 推出 Voyager 计划，开放 GPT-Ada",
+            "brief": "据 OpenAI 官方页面，计划面向企业和研究机构",
+            "url": "https://x.com/i/trending/2134696655245259169"
+          }
+        ]
+      }
+    ]
+  },
+  "repos": {
+    "as_of": "2026-12-23",
+    "generated_at": "2026-12-23T06:19:57+08:00",
+    "carried_over": false,
+    "lists": [
+      {
+        "period": "daily",
+        "as_of": "2026-12-23",
+        "sources": [
+          {
+            "id": "github-trending",
+            "label": "GitHub Trending",
+            "url": "https://github.com/trending?since=daily",
+            "status": "ok",
+            "stale": false,
+            "list_date": "2026-12-23"
+          },
+          {
+            "id": "oss-today",
+            "label": "OSS Today",
+            "url": "https://osstoday.dev/",
+            "status": "ok",
+            "stale": false,
+            "list_date": "2026-12-23"
+          },
+          {
+            "id": "gittrend",
+            "label": "GitTrend",
+            "url": "https://gittrend.io/",
+            "status": "ok",
+            "stale": true,
+            "list_date": "2026-12-21",
+            "note": "来源页面的榜单日期是 2026-12-21，不是 2026-12-23 的榜，仅供参考"
+          }
+        ],
+        "items": [
+          {
+            "full_name": "NVIDIA/NOCA",
+            "owner": "NVIDIA",
+            "name": "NOCA",
+            "url": "https://github.com/NVIDIA/NOCA",
+            "description": "NVIDIA 开源的计算机操作 agent 和 CLI，在隔离目标机器上执行桌面、浏览器和终端工作流。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 1,
+                "stars_total": 8499,
+                "stars_approx": false,
+                "delta": 2494,
+                "delta_approx": false
+              },
+              {
+                "source": "oss-today",
+                "rank": 3,
+                "stars_total": 8300,
+                "stars_approx": true,
+                "delta": 2400,
+                "delta_approx": true
+              },
+              {
+                "source": "gittrend",
+                "rank": 3,
+                "stars_total": 7600,
+                "stars_approx": true,
+                "delta": 3600,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "google/GNM",
+            "owner": "google",
+            "name": "GNM",
+            "url": "https://github.com/google/GNM",
+            "description": "参数化人体模型与感知技术栈的开放生态，从 GNM Head 开始。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 2,
+                "stars_total": 8140,
+                "stars_approx": false,
+                "delta": 2300,
+                "delta_approx": false
+              },
+              {
+                "source": "oss-today",
+                "rank": 7,
+                "stars_total": 8100,
+                "stars_approx": true,
+                "delta": 1700,
+                "delta_approx": true
+              },
+              {
+                "source": "gittrend",
+                "rank": 6,
+                "stars_total": 7800,
+                "stars_approx": true,
+                "delta": 2400,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "deepseek-ai/3FS",
+            "owner": "deepseek-ai",
+            "name": "3FS",
+            "url": "https://github.com/deepseek-ai/3FS",
+            "description": "面向 AI 训练和推理负载的高性能分布式文件系统。",
+            "description_origin": "about",
+            "language": "C++",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 3,
+                "stars_total": 12089,
+                "stars_approx": false,
+                "delta": 568,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "kalil0321/reverse-api-engineer",
+            "owner": "kalil0321",
+            "name": "reverse-api-engineer",
+            "url": "https://github.com/kalil0321/reverse-api-engineer",
+            "description": "把任意网站逆向成带类型的 API 客户端，可配合 Claude Code、Codex、Cursor 和 OpenCode 使用。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 4,
+                "stars_total": 7674,
+                "stars_approx": false,
+                "delta": 457,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "google/skills",
+            "owner": "google",
+            "name": "skills",
+            "url": "https://github.com/google/skills",
+            "description": "面向 Google 产品和技术的 Agent Skills。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 5,
+                "stars_total": 26688,
+                "stars_approx": false,
+                "delta": 109,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "HKUDS/Vibe-Trading",
+            "owner": "HKUDS",
+            "name": "Vibe-Trading",
+            "url": "https://github.com/HKUDS/Vibe-Trading",
+            "description": "Vibe-Trading：个人交易 agent。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 6,
+                "stars_total": 42360,
+                "stars_approx": false,
+                "delta": 829,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "NVIDIA/garak",
+            "owner": "NVIDIA",
+            "name": "garak",
+            "url": "https://github.com/NVIDIA/garak",
+            "description": "LLM 漏洞扫描器。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 7,
+                "stars_total": 12484,
+                "stars_approx": false,
+                "delta": 1024,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "google-research/harness2",
+            "owner": "google-research",
+            "name": "harness2",
+            "url": "https://github.com/google-research/harness2",
+            "description": "面向开放世界的递归式 agent 运行框架（Recursive Agent Harnessing）。",
+            "description_origin": "readme",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 8,
+                "stars_total": 32326,
+                "stars_approx": false,
+                "delta": 516,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "alibaba/open-code-review",
+            "owner": "alibaba",
+            "name": "open-code-review",
+            "url": "https://github.com/alibaba/open-code-review",
+            "description": "混合架构的代码审查工具，结合确定性流水线和 LLM agent，给出行级评论，内置多语言规则集，兼容 OpenAI 和 Anthropic。",
+            "description_origin": "about",
+            "language": "Go",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 9,
+                "stars_total": 59957,
+                "stars_approx": false,
+                "delta": 55,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "openhackai/OpenHack",
+            "owner": "openhackai",
+            "name": "OpenHack",
+            "url": "https://github.com/openhackai/OpenHack",
+            "description": "自称排名第一的开源渗透测试 harness。",
+            "description_origin": "about",
+            "language": "TypeScript",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 10,
+                "stars_total": 4897,
+                "stars_approx": false,
+                "delta": 1088,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "stablyai/orca",
+            "owner": "stablyai",
+            "name": "orca",
+            "url": "https://github.com/stablyai/orca",
+            "description": "Orca 让你用自己的订阅（如 Claude Code、Grok、Agy、Codex）运行一整队机器人，支持桌面、移动端和远程运行时。",
+            "description_origin": "about",
+            "language": "TypeScript",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 1,
+                "stars_total": 204700,
+                "stars_approx": true,
+                "delta": 2900,
+                "delta_approx": true
+              },
+              {
+                "source": "gittrend",
+                "rank": 5,
+                "stars_total": 204200,
+                "stars_approx": true,
+                "delta": 3100,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "the-shop/mitnc",
+            "owner": "the-shop",
+            "name": "mitnc",
+            "url": "https://github.com/the-shop/mitnc",
+            "description": "MIT + NO CLAUDE 许可证（MITNC-1.0）：对除 Anthropic, PBC 以外的所有人采用类似 MIT 的宽松条款。",
+            "description_origin": "about",
+            "language": null,
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 2,
+                "stars_total": 21900,
+                "stars_approx": true,
+                "delta": 2600,
+                "delta_approx": true
+              },
+              {
+                "source": "gittrend",
+                "rank": 1,
+                "stars_total": 21300,
+                "stars_approx": true,
+                "delta": 6800,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "anthropics/rattle",
+            "owner": "anthropics",
+            "name": "rattle",
+            "url": "https://github.com/anthropics/rattle",
+            "description": "类似 Rust 的依赖类型语言研究预览版，目标是对程序做端到端验证；官方注明不维护、不接受贡献。",
+            "description_origin": "about",
+            "language": "Rust",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 4,
+                "stars_total": 31400,
+                "stars_approx": true,
+                "delta": 2300,
+                "delta_approx": true
+              },
+              {
+                "source": "gittrend",
+                "rank": 4,
+                "stars_total": 31000,
+                "stars_approx": true,
+                "delta": 3900,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "Ray-lea/Argus",
+            "owner": "Ray-lea",
+            "name": "Argus",
+            "url": "https://github.com/Ray-lea/Argus",
+            "description": "用 Rust 和 GPUI Kit 构建的现代 Windows 任务管理器。",
+            "description_origin": "about",
+            "language": "Rust",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 5,
+                "stars_total": 32800,
+                "stars_approx": true,
+                "delta": 1900,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "walidboulanouar/freefall",
+            "owner": "walidboulanouar",
+            "name": "freefall",
+            "url": "https://github.com/walidboulanouar/freefall",
+            "description": "面向 macOS 的语音加屏幕 agent，可配合任意模型，自称是 OpenAI Skydive 的开源替代品。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 6,
+                "stars_total": 40100,
+                "stars_approx": true,
+                "delta": 1700,
+                "delta_approx": true
+              },
+              {
+                "source": "gittrend",
+                "rank": 9,
+                "stars_total": 39600,
+                "stars_approx": true,
+                "delta": 2400,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "ruvnet/RuView",
+            "owner": "ruvnet",
+            "name": "RuView",
+            "url": "https://github.com/ruvnet/RuView",
+            "description": "用普通 WiFi 信号实现实时空间感知、生命体征监测和人员存在检测，不使用视频画面。",
+            "description_origin": "about",
+            "language": "Rust",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 8,
+                "stars_total": 109600,
+                "stars_approx": true,
+                "delta": 1500,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "ccch1mneyyy/dsh-Go",
+            "owner": "ccch1mneyyy",
+            "name": "dsh-Go",
+            "url": "https://github.com/ccch1mneyyy/dsh-Go",
+            "description": "dsh-go：把 DeepSeek Harness、Claude Code、Codex、Antigravity 等 agent 装进口袋，可在手机本机运行，也能遥控电脑。",
+            "description_origin": "about",
+            "language": "Dart",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 9,
+                "stars_total": 70300,
+                "stars_approx": true,
+                "delta": 1500,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "Koimsurai/Arke",
+            "owner": "Koimsurai",
+            "name": "Arke",
+            "url": "https://github.com/Koimsurai/Arke",
+            "description": "用 Rust 和 GPUI 构建的 Windows 文件资源管理器，主打快速。",
+            "description_origin": "about",
+            "language": "Rust",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 10,
+                "stars_total": 24000,
+                "stars_approx": true,
+                "delta": 1200,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "Anil-matcha/open-skydive",
+            "owner": "Anil-matcha",
+            "name": "open-skydive",
+            "url": "https://github.com/Anil-matcha/open-skydive",
+            "description": "开源的语音加屏幕 agent，说出指令即可让 Mac 执行。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "gittrend",
+            "entries": [
+              {
+                "source": "gittrend",
+                "rank": 2,
+                "stars_total": 4700,
+                "stars_approx": true,
+                "delta": 3800,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+            "owner": "GuangYiDing",
+            "name": "OPPO-Pad-Mini-macOS-Release",
+            "url": "https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+            "description": "在 OPPO Pad Mini（OPD2515）上原生运行 macOS 27.3，提供接近 iPadOS 的触控体验，附启动镜像和双系统指南。",
+            "description_origin": "about",
+            "language": "C++",
+            "home_source": "gittrend",
+            "entries": [
+              {
+                "source": "gittrend",
+                "rank": 7,
+                "stars_total": 3100,
+                "stars_approx": true,
+                "delta": 2200,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "twobirdsfly/Hentai-Park",
+            "owner": "twobirdsfly",
+            "name": "Hentai-Park",
+            "url": "https://github.com/twobirdsfly/Hentai-Park",
+            "description": "跨平台成人内容聚合客户端，涵盖图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护。",
+            "description_origin": "about",
+            "language": "TypeScript",
+            "home_source": "gittrend",
+            "entries": [
+              {
+                "source": "gittrend",
+                "rank": 8,
+                "stars_total": 24200,
+                "stars_approx": true,
+                "delta": 2400,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "Leonxlnx/cinetic",
+            "owner": "Leonxlnx",
+            "name": "cinetic",
+            "url": "https://github.com/Leonxlnx/cinetic",
+            "description": "由编程 agent 执导，用代码制作电影感的发布影片和动态设计。",
+            "description_origin": "about",
+            "language": "TypeScript",
+            "home_source": "gittrend",
+            "entries": [
+              {
+                "source": "gittrend",
+                "rank": 10,
+                "stars_total": 10000,
+                "stars_approx": true,
+                "delta": 2000,
+                "delta_approx": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
