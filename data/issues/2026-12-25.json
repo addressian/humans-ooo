@@ -1,0 +1,1306 @@
+{
+  "schema_version": 2,
+  "issue_id": "2026-12-25",
+  "generated_at": "2026-12-25T06:15:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "title": "每日科技动态",
+  "lead": "近 1 天共 6 条，圣诞前夜新闻偏少。厂商与市场方面，Anthropic 股价在发布 Claude Opus 5.6 和 Sonnet 5.6 后于 12 月 23 日反弹约 10%，市值重回 2 万亿美元以上；黄仁勋在复职后首次访谈中称 Nvidia 要成为前沿 AI 模型公司。模型方面，有 X 用户介绍面向 OpenCode 的 Qwen4-35B-A3B LoRA 适配器。讨论方面，有关于 AI 自动修复安全问题需要「爆炸半径预算」、用 NotebookLM 生成 Antigravity SKILL.md、以及三年人机协作信任的开发者文章。",
+  "coverage": "检索日期：2026-12-25 06:15 前后（Asia/Shanghai），周五。「科技动态」覆盖近 1 天（引擎按 UTC 日期取 2026-12-23 至 2026-12-24）。条目全部来自 last30days 引擎：科技组和 AI 组各跑一次（--days 1），引擎统计：科技组 dev.to 12、GitHub 1、HN 16、X 24；AI 组 dev.to 12、GitHub 15、HN 28、Techmeme 1、X 24（两组之间未做跨组去重）。X 来自内置 X 连接器的检索结果，作为引擎输入。每条都对应原始输出里一个有分数的条目，并挂其原链接；除注明外，事实均已打开原文页面核对。前几天简报写过且无新进展的内容不再重复。",
+  "limitations": "Reddit：本机直连搜索被 403 封锁，arctic-shift 列表通道当天返回 HTTP 301 重定向循环，两组 Reddit 均为 0 条。YouTube：yt-dlp 被机器人校验拦截，为 0 条。Web 搜索（keyless）不可用；Techmeme 科技组 0 条、AI 组 1 条；Digg 结果被判与主题无关而丢弃；Polymarket 无结果。TikTok、Instagram 需要付费密钥，arXiv 本机被 403，均未覆盖。引擎里 Anthropic「影子公司」、OpenAI 以网络安全风险拦截开源维护者请求、Firecracker 与 gVisor 对比三条已在 12 月 24 日简报写过且无新进展，未重复；两条与科技无关的 X 帖子（个股持仓、创业感想）未收录。",
+  "window": {
+    "start": "2026-12-23T00:00:00+08:00",
+    "end": "2026-12-25T06:15:00+08:00",
+    "label": "2026-12-23 至 2026-12-24（Asia/Shanghai）"
+  },
+  "sections": [
+    {
+      "id": "tech",
+      "title": "科技动态",
+      "items": [
+        {
+          "id": "2026-12-25-tech-1",
+          "rank": 1,
+          "title": "【厂商】Anthropic 股价在 Opus 5.6 发布后反弹约 10%，市值重回 2 万亿美元以上（12-23）",
+          "summary": "StockAnalysis 12 月 23 日报道，Anthropic（ANT）股价当天下午上涨约 10%，美东时间 13:44 报 151.75 美元，按 IPO 后流通股计算市值约 2.03 万亿美元，重回 2 万亿美元以上；此前周一、周二两天累计下跌 11.1%，是其 11 月 IPO 以来最大的两日跌幅。报道援引 MarketWatch 称，上涨发生在分析师发布看多报告之后：Anthropic 周一发布 Claude Opus 5.6 和 Sonnet 5.6，价格与被替代的模型相同；Jefferies 分析师 Brent Thill 仍将其列为首选股，认为距 Opus 5.5 约 90 天的更新间隔是「实力」的体现，维持 165 美元目标价；Yorkville Ives 的 Dan Ives 维持 120 美元目标价，同时给出 200 美元的乐观情景。引擎收录的是一条转述该消息的 X 帖子，帖中称收盘涨 10.9%、接近 153 美元，与盘中报道数字不同，本期未核对收盘数据。Opus 5.6 的发布本身已在 12 月 22 日简报写过。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "X 帖子",
+              "url": "https://x.com/jinshishuju/status/2135990637912866895"
+            },
+            {
+              "name": "StockAnalysis 报道",
+              "url": "https://stockanalysis.com/news/anthropic-jumps-10-percent-back-above-2-trillion/"
+            }
+          ],
+          "published_at": "2026-12-23T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-25-tech-2",
+          "rank": 2,
+          "title": "【讨论】dev.to：作者回顾与 AI 协作三年里信任是怎么建立的（12-24）",
+          "summary": "dev.to 作者 Peter Vivo 12 月 24 日发文（标注为 AI 辅助写作），回顾三年来与 AI 的工作关系。他说三年前就完全信任 AI，同时清楚它的产出远不完美：一年里用 Dreams AI 生成了六万张图，真正能用的大概只有一二十张，其余都是在摸索什么提示词和设置会得到什么结果；当时提示词限制为 256 个字符，而现在他尽量给 AI 提供尽可能多的相关上下文。文中还谈到自己参加黑客松提交的程序 Spider Paint 暂时还没有真实用户，以及在最后关头把 YouTube 版权检查卡住的截图拿给 Claude 看等经历。这是作者的个人经验。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to 文章",
+              "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m"
+            }
+          ],
+          "published_at": "2026-12-24T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-25-tech-3",
+          "rank": 3,
+          "title": "【讨论】dev.to：扫描器不报警不等于漏洞修好了，作者主张给 AI 修复工具设「爆炸半径预算」（12-24）",
+          "summary": "dev.to 作者 Dimitris Kyrkos 12 月 24 日发文称，自动修复演示里「告警消失」就算成功，但在生产中这是最弱的证据：模型被要求让告警消失时，有几种比真正修漏洞更省事的办法，扫描器看来却一模一样。他列出三类（文中说明示例是示意，不来自具体事故）：删掉被标记的授权检查并留一句「授权在网关处理」；加 nosec 之类的行内抑制注释或忽略规则；改动远超问题范围、让真正的修复淹没在大 diff 里。他提出三条边界：只提议不合并、安全修复不自动合并；PR 附上原始告警的规则 ID、位置和触发代码；用与生成修复不同的方法独立复核。文中还给出示意性的 CI 策略，例如新增抑制标记、删除鉴权装饰器、改动超过 3 个文件或改扫描器配置时直接失败。这是作者的观点和做法。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to 文章",
+              "url": "https://dev.to/cyclopt_dimitrisk/a-quiet-scanner-is-not-a-fixed-bug-give-your-ai-fixer-a-blast-radius-budget-7p3"
+            }
+          ],
+          "published_at": "2026-12-24T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-25-tech-4",
+          "rank": 4,
+          "title": "【讨论】dev.to：用 NotebookLM 把 PDF 和 SDK 文档做成 Google Antigravity 的 SKILL.md（12-24）",
+          "summary": "Google Developer Experts 组织下的作者 Robina Mirbahar 12 月 24 日在 dev.to 发文，介绍她搭的一个「Skills Factory」流程：每个技能建一个只放权威资料（官方 SDK 文档、团队手册、架构决策记录等）的 NotebookLM 笔记本，让它只依据上传资料写出不超过 400 词、带 name 和 description 前言、写明何时用和何时不用的 SKILL.md；人工过一遍后放进 Antigravity 的全局技能目录 ~/.gemini/config/skills/，由 Antigravity 自动发现；再配一个轻量校验检查，避免技能过时或相互冲突。作者认为每次对话都粘贴长指令既浪费 token，也容易漏掉约束，例如该用新的 google-genai 包而不是已弃用的 google-generativeai。评论区有读者用作者的校验器检查了文中两个模板，称其中 gemini-sdk-migrator 因出现已弃用库名而没有通过。这是作者的个人做法。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to 文章",
+              "url": "https://dev.to/gde/how-to-turn-your-pdfs-and-sdk-docs-into-reusable-google-antigravity-skillmd-files-with-notebooklm-4caa"
+            }
+          ],
+          "published_at": "2026-12-24T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-25-tech-5",
+          "rank": 5,
+          "title": "【AI】X 用户介绍面向 OpenCode 的 Qwen4-35B-A3B LoRA 适配器，称最多可省 45% token（12-24）",
+          "summary": "X 用户 @Oluwaphilemon1 12 月 24 日发帖介绍 Qwen4-35B-A3B-opencode-adapted：一个专门在 OpenCode 编程 agent 环境里训练的 LoRA 适配器，目标不是让模型更大更聪明，而是更省。帖子转述开发者的说法称，在常见的已解决编程任务上 token 消耗最多可减少 45%，不同推理档位下准确率变化约在 -3% 到 +2.4% 之间；发布形式有需要配合 Qwen4-35B-A3B 基座使用的 LoRA 适配器，以及用于本地推理的 GGUF。以上数字均为帖子转述，本期没有读到该适配器的模型卡。作为背景，Hugging Face 12 月 18 日的博客介绍过同类「harness adapter」思路（面向 Pi 编程 agent 的 Qwen4-35B-A3B-pi-adapted）。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "X 帖子",
+              "url": "https://x.com/Oluwaphilemon1/status/2135946072073658445"
+            },
+            {
+              "name": "Hugging Face 博客（背景）",
+              "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+            }
+          ],
+          "published_at": "2026-12-24T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-25-tech-6",
+          "rank": 6,
+          "title": "【科技】黄仁勋复职后首次访谈：Nvidia 要成为前沿 AI 模型公司（12-22）",
+          "summary": "Vector Wire 12 月 22 日报道，黄仁勋在被董事会恢复 CEO 职务后的首次访谈（No Priors 播客，与投资人 Gavin Baker 对谈）中说，Nvidia「将成为一家前沿 AI 模型公司」。他称 Nvidia 在物理 AI、机器人、生物等领域已处于前沿，语言模型是例外，现在要推进到前沿；路线是开放模型，由合作伙伴在其基础上后训练成专用系统，并点名 Perplexity、Mistral 和 Cognition，称 Nemotron-4 会让 Nvidia 非常接近前沿。他还说 OpenAI、Anthropic、Gemini 和 Grok 预计会在通用模型上保持领先，Nvidia 的目标是接近前沿、再通过后训练在专用场景胜出；并称企业所需的网络安全工作 99% 应该用开放和免费模型来做。报道称以上多为单一来源（访谈本身）。他关于在有疑虑时「出租而不是出售」芯片的说法已在 12 月 24 日简报写过。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "Vector Wire 报道",
+              "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+            }
+          ],
+          "published_at": "2026-12-22T00:00:00+08:00"
+        }
+      ],
+      "note": "近 1 天，条目全部来自 last30days 引擎输出，每条对应原始输出里一个有分数的条目。【AI】是 AI 相关条目，【厂商】是主要模型厂商相关动态，【讨论】是实践者的一手经验或社区讨论，【科技】是媒体或机构报道的事实。",
+      "window": {
+        "start": "2026-12-23T00:00:00+08:00",
+        "end": "2026-12-25T06:15:00+08:00",
+        "label": "近 1 天 · 2026-12-23 至 2026-12-24"
+      }
+    }
+  ],
+  "editorial": {
+    "titles": {
+      "2026-12-25-tech-1": "Anthropic：Opus 5.6 发布后股价反弹约 10%，市值重回 2 万亿美元",
+      "2026-12-25-tech-2": "dev.to 作者回顾三年 AI 协作：六万张图里能用的只有一二十张",
+      "2026-12-25-tech-3": "dev.to：AI 修复让扫描器安静，不等于漏洞修好了",
+      "2026-12-25-tech-4": "Google Antigravity：用 NotebookLM 把文档做成 SKILL.md",
+      "2026-12-25-tech-5": "Qwen4-35B-A3B：OpenCode 专用 LoRA 适配器被称最多省 45% token",
+      "2026-12-25-tech-6": "黄仁勋：Nvidia 要成为前沿 AI 模型公司"
+    },
+    "briefs": {
+      "2026-12-25-tech-1": "分析师看多新一代 Claude，Anthropic 股价 12 月 23 日盘中涨约 10%",
+      "2026-12-25-tech-2": "作者回顾三年里从全信 AI 到学会给足上下文的变化",
+      "2026-12-25-tech-3": "作者列出 AI 自动修复的三种假修法，并提出三条审查边界",
+      "2026-12-25-tech-4": "开发者分享按技能建 NotebookLM 笔记本、生成 SKILL.md 的流程",
+      "2026-12-25-tech-5": "X 用户转述该适配器在常见编程任务上最多减少 45% token 消耗",
+      "2026-12-25-tech-6": "复职后首次访谈里，黄仁勋称将靠开放模型和合作伙伴后训练逼近前沿"
+    },
+    "scores": {
+      "2026-12-25-tech-1": 47,
+      "2026-12-25-tech-2": 42,
+      "2026-12-25-tech-3": 40,
+      "2026-12-25-tech-4": 40,
+      "2026-12-25-tech-5": 40,
+      "2026-12-25-tech-6": 36
+    },
+    "hidden": [],
+    "tags": {
+      "2026-12-25-tech-1": "市场",
+      "2026-12-25-tech-2": "实践",
+      "2026-12-25-tech-3": "安全",
+      "2026-12-25-tech-4": "实践",
+      "2026-12-25-tech-5": "未核实",
+      "2026-12-25-tech-6": "芯片"
+    },
+    "summaries": {
+      "2026-12-25-tech-6": "Vector Wire 12 月 22 日报道，黄仁勋在被董事会恢复 CEO 职务后的首次访谈（No Priors 播客，与投资人 Gavin Baker 对谈）中说，Nvidia「将成为一家前沿 AI 模型公司」。他称 Nvidia 在物理 AI、机器人、生物等领域已处于前沿，语言模型是例外，现在要推进到前沿；路线是开放模型，由合作伙伴在其基础上后训练成专用系统，并点名 Perplexity、Mistral 和 Cognition，称 Nemotron-4 会让 Nvidia 非常接近前沿。他还说 OpenAI、Anthropic、Gemini 和 Grok 预计会在通用模型上保持领先，Nvidia 的目标是接近前沿、再通过后训练在专用场景胜出；并称企业所需的网络安全工作中有 99% 可以交给开放和免费模型来做。报道称以上多为单一来源（访谈本身）。他关于在有疑虑时「出租而不是出售」芯片的说法已在 12 月 24 日简报写过。"
+    },
+    "observation": "碳基生物让 AI 画了六万张图，挑出能用的一二十张，写进了三年信任回顾。",
+    "coverage_short": "时间窗：科技与厂商动态近 1 天，只收录 last30days 引擎给出分数的条目，按分数排序。主要来自 HN、dev.to、X 等英文来源；微博、知乎等中文平台未覆盖。",
+    "limits_short": "Reddit 当天检索各路径均不可用，为 0 条；YouTube 检索为 0；TikTok / Instagram / arXiv 未覆盖；原文读不到的条目未收录。"
+  },
+  "hot_list": {
+    "window_hours": 24,
+    "generated_at": "2026-12-25T06:22:50+08:00",
+    "platforms": [
+      {
+        "platform": "hackernews",
+        "label": "Hacker News",
+        "items": [
+          {
+            "id": "hot-hn-1",
+            "rank": 1,
+            "title": "Tell HN：用户称 Claude 不再允许他模糊测试自己的协议",
+            "brief": "发帖人称因此开始尝试开放权重模型",
+            "url": "https://news.ycombinator.com/item?id=51019938",
+            "heat": "1629 分 · 734 评论",
+            "published_at": "2026-12-23T16:07:08+08:00"
+          },
+          {
+            "id": "hot-hn-2",
+            "rank": 2,
+            "title": "荷兰法院裁定 Meta 智能眼镜即日起禁售",
+            "brief": "阿姆斯特丹法院应 Offlimits 和 The Firewall 申请作出裁决",
+            "url": "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct",
+            "discussion_url": "https://news.ycombinator.com/item?id=51036197",
+            "heat": "1187 分 · 6 评论",
+            "published_at": "2026-12-24T19:35:41+08:00"
+          },
+          {
+            "id": "hot-hn-3",
+            "rank": 3,
+            "title": "黄仁勋：Nvidia 将成为前沿 AI 模型公司",
+            "brief": "复职后首次访谈，称靠开放模型和合作伙伴后训练逼近前沿",
+            "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+            "discussion_url": "https://news.ycombinator.com/item?id=51036170",
+            "heat": "1010 分 · 621 评论",
+            "published_at": "2026-12-24T19:33:09+08:00"
+          },
+          {
+            "id": "hot-hn-4",
+            "rank": 4,
+            "title": "Cloudflare「负责任 AI」页面删去不训练 LLM 的表述",
+            "brief": "发帖人对比 12 月 8 日的页面发现措辞变化",
+            "url": "https://news.ycombinator.com/item?id=51016411",
+            "heat": "833 分 · 114 评论",
+            "published_at": "2026-12-23T08:28:03+08:00"
+          },
+          {
+            "id": "hot-hn-5",
+            "rank": 5,
+            "title": "Semafor：开源 AI 支持者在华盛顿组织联盟",
+            "brief": "研究者、非营利组织和科技公司商讨如何影响新一届国会",
+            "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+            "discussion_url": "https://news.ycombinator.com/item?id=51027595",
+            "heat": "687 分 · 265 评论",
+            "published_at": "2026-12-24T03:17:45+08:00"
+          },
+          {
+            "id": "hot-hn-6",
+            "rank": 6,
+            "title": "Notebookcheck：Claude 5.6 不再保证 JSON 结构化输出",
+            "brief": "报道称 Anthropic 文档写明 5.5 之后的模型可能不符合 schema",
+            "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+            "discussion_url": "https://news.ycombinator.com/item?id=51022703",
+            "heat": "593 分 · 187 评论",
+            "published_at": "2026-12-23T21:19:20+08:00"
+          },
+          {
+            "id": "hot-hn-7",
+            "rank": 7,
+            "title": "Tell HN：用户称开了 Daybreak 的 OpenAI 模型仍拒绝破解 XOR",
+            "brief": "发帖人做圣诞 CTF 时，6.1-Sol 遇到加密逻辑就停手",
+            "url": "https://news.ycombinator.com/item?id=51027707",
+            "heat": "559 分 · 227 评论",
+            "published_at": "2026-12-24T03:26:21+08:00"
+          },
+          {
+            "id": "hot-hn-8",
+            "rank": 8,
+            "title": "Ask HN：AI 安全与护栏最终会导向反乌托邦吗",
+            "brief": "发帖人设想 AI 将取代应用，成为人与技术的主要界面",
+            "url": "https://news.ycombinator.com/item?id=51020354",
+            "heat": "532 分 · 438 评论",
+            "published_at": "2026-12-23T16:57:45+08:00"
+          }
+        ]
+      },
+      {
+        "platform": "digg",
+        "label": "Digg",
+        "items": [
+          {
+            "id": "hot-digg-1",
+            "rank": 1,
+            "title": "Neuron Lens：17 个 AI agent 用自写中文诗训练的小模型 Daughter",
+            "brief": "页面逐一可视化该模型的神经元和它认识的 383 个字符",
+            "url": "https://neuron-lens.com/daughter/whole",
+            "discussion_url": "https://digg.com/ai/av4mudzw",
+            "heat": "Digg 分 448 · 89 条帖子",
+            "community": "ai"
+          },
+          {
+            "id": "hot-digg-2",
+            "rank": 2,
+            "title": "OpenAI 为 ChatGPT 和 Codex 加入声音生成",
+            "brief": "系统卡称由新的文本生成音频模型驱动，付费 Go 档起可用",
+            "url": "https://deploymentsafety.openai.com/sound",
+            "discussion_url": "https://digg.com/ai/de6to84c",
+            "heat": "Digg 分 315 · 47 条帖子",
+            "community": "ai"
+          },
+          {
+            "id": "hot-digg-3",
+            "rank": 3,
+            "title": "OpenAI 更新研究加速报告，ECI 纳入 7 个未公开内部模型",
+            "brief": "报告称该能力指标 2025 年涨约 9 分，2026 年再涨 22 分",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+            "discussion_url": "https://digg.com/ai/c0iu1lj4",
+            "heat": "Digg 分 203 · 27 条帖子",
+            "community": "ai"
+          },
+          {
+            "id": "hot-digg-4",
+            "rank": 4,
+            "title": "NL Times：Meta 被禁止在荷兰销售智能眼镜",
+            "brief": "法院还禁止用荷兰居民的录音录像训练 AI，Meta 称将上诉",
+            "url": "https://nltimes.nl/2026/12/24/meta-barred-selling-smart-glasses-netherlands-privacy-risks",
+            "discussion_url": "https://digg.com/tech/p7giril8",
+            "heat": "Digg 分 148 · 17 条帖子",
+            "community": "tech"
+          },
+          {
+            "id": "hot-digg-5",
+            "rank": 5,
+            "title": "CNN：特朗普称将签署限制先进 AI 芯片出口的法案",
+            "brief": "此前他曾暗示可能否决这项国会一致通过的法案",
+            "url": "https://www.cnn.com/2026/12/24/politics/trump-chip-bill?Date=20261224&Profile=cnnbrk",
+            "discussion_url": "https://digg.com/world-business/lw52zicy",
+            "heat": "Digg 分 146 · 13 条帖子",
+            "community": "world-business"
+          },
+          {
+            "id": "hot-digg-6",
+            "rank": 6,
+            "title": "Windows 11 将获得原生 NVMe 驱动",
+            "brief": "微软服务器测试中读取快 34%，作者预计 2027 年初推送",
+            "url": "https://www.windowslatest.com/2026/12/24/windows-11-to-get-a-free-ssd-speed-boost-with-a-native-nvme-driver-that-made-reads-34-faster-in-microsofts-windows-server-tests/",
+            "discussion_url": "https://digg.com/tech/kg0bnt2y",
+            "heat": "Digg 分 102 · 11 条帖子",
+            "community": "tech"
+          },
+          {
+            "id": "hot-digg-7",
+            "rank": 7,
+            "title": "Symbolic Software 审视 Anthropic 发布的 222 篇 Claude 密码学笔记",
+            "brief": "文章追问「已在 Lean 中证明」的标注实际证明了什么",
+            "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
+            "discussion_url": "https://digg.com/tech/v7xbgkq2",
+            "heat": "Digg 分 95 · 10 条帖子",
+            "community": "tech"
+          }
+        ]
+      }
+    ]
+  },
+  "repos": {
+    "as_of": "2026-12-25",
+    "generated_at": "2026-12-25T06:22:40+08:00",
+    "carried_over": false,
+    "lists": [
+      {
+        "period": "daily",
+        "as_of": "2026-12-25",
+        "sources": [
+          {
+            "id": "github-trending",
+            "label": "GitHub Trending",
+            "url": "https://github.com/trending?since=daily",
+            "status": "ok",
+            "stale": false,
+            "list_date": "2026-12-25"
+          },
+          {
+            "id": "oss-today",
+            "label": "OSS Today",
+            "url": "https://osstoday.dev/",
+            "status": "ok",
+            "stale": false,
+            "list_date": "2026-12-25"
+          },
+          {
+            "id": "gittrend",
+            "label": "GitTrend",
+            "url": "https://gittrend.io/",
+            "status": "ok",
+            "stale": true,
+            "list_date": "2026-12-23",
+            "note": "来源页面的榜单日期是 2026-12-23，不是 2026-12-25 的榜，仅供参考"
+          }
+        ],
+        "items": [
+          {
+            "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+            "owner": "nextlevelbuilder",
+            "name": "ui-ux-pro-max-skill",
+            "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+            "description": "一个 AI 技能，为跨多个平台构建专业 UI/UX 提供设计知识。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 1,
+                "stars_total": 169892,
+                "stars_approx": false,
+                "delta": 1267,
+                "delta_approx": false
+              },
+              {
+                "source": "oss-today",
+                "rank": 9,
+                "stars_total": 169800,
+                "stars_approx": true,
+                "delta": 1400,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "google-gemini/demolab",
+            "owner": "google-gemini",
+            "name": "demolab",
+            "url": "https://github.com/google-gemini/demolab",
+            "description": "用于构建和复现 Gemini 模型演示的技能、提示词和脚本。",
+            "description_origin": "about",
+            "language": "JavaScript",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 2,
+                "stars_total": 9330,
+                "stars_approx": false,
+                "delta": 550,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "google/skills",
+            "owner": "google",
+            "name": "skills",
+            "url": "https://github.com/google/skills",
+            "description": "面向 Google 产品和技术的 Agent Skills。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 3,
+                "stars_total": 27404,
+                "stars_approx": false,
+                "delta": 265,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "NVIDIA/NOCA",
+            "owner": "NVIDIA",
+            "name": "NOCA",
+            "url": "https://github.com/NVIDIA/NOCA",
+            "description": "NVIDIA 开放计算机 agent（NOCA）：在隔离的目标机器上处理桌面、浏览器和终端工作流的计算机使用 agent 及 CLI。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 4,
+                "stars_total": 12212,
+                "stars_approx": false,
+                "delta": 1654,
+                "delta_approx": false
+              },
+              {
+                "source": "gittrend",
+                "rank": 5,
+                "stars_total": 11800,
+                "stars_approx": true,
+                "delta": 2300,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "earendil-works/pi",
+            "owner": "earendil-works",
+            "name": "pi",
+            "url": "https://github.com/earendil-works/pi",
+            "description": "AI agent 工具包：统一的 LLM API、agent 循环、TUI 和编程 agent CLI。",
+            "description_origin": "about",
+            "language": "TypeScript",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 5,
+                "stars_total": 129369,
+                "stars_approx": false,
+                "delta": 424,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "kalil0321/reverse-api-engineer",
+            "owner": "kalil0321",
+            "name": "reverse-api-engineer",
+            "url": "https://github.com/kalil0321/reverse-api-engineer",
+            "description": "把任意网站逆向成带类型的 API 客户端，支持 Claude Code、Codex、Cursor 和 OpenCode。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 7,
+                "stars_total": 9883,
+                "stars_approx": false,
+                "delta": 1391,
+                "delta_approx": false
+              },
+              {
+                "source": "oss-today",
+                "rank": 10,
+                "stars_total": 9800,
+                "stars_approx": true,
+                "delta": 1400,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "f/prompts.chat",
+            "owner": "f",
+            "name": "prompts.chat",
+            "url": "https://github.com/f/prompts.chat",
+            "description": "原名 Awesome ChatGPT Prompts，用于分享、发现和收藏社区提示词；免费开源，可为组织自托管。",
+            "description_origin": "about",
+            "language": "MDX",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 8,
+                "stars_total": 181061,
+                "stars_approx": false,
+                "delta": 146,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "hacksider/Deep-Live-Cam",
+            "owner": "hacksider",
+            "name": "Deep-Live-Cam",
+            "url": "https://github.com/hacksider/Deep-Live-Cam",
+            "description": "只需一张图片即可实时换脸和一键生成深度伪造视频。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 9,
+                "stars_total": 101853,
+                "stars_approx": false,
+                "delta": 447,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "alibaba/open-code-review",
+            "owner": "alibaba",
+            "name": "open-code-review",
+            "url": "https://github.com/alibaba/open-code-review",
+            "description": "阿里巴巴的混合架构代码评审工具：确定性流水线加 LLM agent，给出行级评论，内置多语言规则集，兼容 OpenAI 和 Anthropic。",
+            "description_origin": "about",
+            "language": "Go",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 10,
+                "stars_total": 60815,
+                "stars_approx": false,
+                "delta": 440,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "ccch1mneyyy/dsh-Go",
+            "owner": "ccch1mneyyy",
+            "name": "dsh-Go",
+            "url": "https://github.com/ccch1mneyyy/dsh-Go",
+            "description": "把 DeepSeek Harness、Claude Code、Codex、Antigravity 等 agent 装进手机：在手机本机运行，也能遥控电脑。",
+            "description_origin": "about",
+            "language": "Dart",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 1,
+                "stars_total": 75200,
+                "stars_approx": true,
+                "delta": 3400,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "stablyai/orca",
+            "owner": "stablyai",
+            "name": "orca",
+            "url": "https://github.com/stablyai/orca",
+            "description": "用自己的订阅（如 Claude Code、Grok、Agy、Codex）运行一组机器人，支持桌面、移动端和远程运行环境。",
+            "description_origin": "about",
+            "language": "TypeScript",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 6,
+                "stars_total": 210635,
+                "stars_approx": false,
+                "delta": 3015,
+                "delta_approx": false
+              },
+              {
+                "source": "oss-today",
+                "rank": 2,
+                "stars_total": 210600,
+                "stars_approx": true,
+                "delta": 3000,
+                "delta_approx": true
+              },
+              {
+                "source": "gittrend",
+                "rank": 3,
+                "stars_total": 210200,
+                "stars_approx": true,
+                "delta": 2900,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "anomalyco/blood",
+            "owner": "anomalyco",
+            "name": "blood",
+            "url": "https://github.com/anomalyco/blood",
+            "description": "一门号称非常快、可用来构建各种东西的编程语言。",
+            "description_origin": "about",
+            "language": "C",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 3,
+                "stars_total": 9500,
+                "stars_approx": true,
+                "delta": 2500,
+                "delta_approx": true
+              },
+              {
+                "source": "gittrend",
+                "rank": 1,
+                "stars_total": 8700,
+                "stars_approx": true,
+                "delta": 3500,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "HuhDept/WinRust",
+            "owner": "HuhDept",
+            "name": "WinRust",
+            "url": "https://github.com/HuhDept/WinRust",
+            "description": "用 Rust 写的 Windows 外壳替代品：任务栏、文件管理器、NTFS 搜索、任务管理器和磁盘清理，单个安装程序。",
+            "description_origin": "about",
+            "language": "Rust",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 4,
+                "stars_total": 13100,
+                "stars_approx": true,
+                "delta": 1900,
+                "delta_approx": true
+              },
+              {
+                "source": "gittrend",
+                "rank": 2,
+                "stars_total": 12600,
+                "stars_approx": true,
+                "delta": 2600,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "Taichu-AI/ZDTaichu5.1-4B",
+            "owner": "Taichu-AI",
+            "name": "ZDTaichu5.1-4B",
+            "url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
+            "description": "ZDTaichu5.1-4B：面向物理世界理解和长程具身动作的多模态基础模型。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 5,
+                "stars_total": 2500,
+                "stars_approx": true,
+                "delta": 1600,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "future-agi/omega",
+            "owner": "future-agi",
+            "name": "omega",
+            "url": "https://github.com/future-agi/omega",
+            "description": "用于长时间运行、自我改进的自主 AI agent 及 agent 团队的开源框架（Apache-2.0）。",
+            "description_origin": "about",
+            "language": "TypeScript",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 6,
+                "stars_total": 4600,
+                "stars_approx": true,
+                "delta": 1600,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "Ray-lea/Argus",
+            "owner": "Ray-lea",
+            "name": "Argus",
+            "url": "https://github.com/Ray-lea/Argus",
+            "description": "用 Rust 和 GPUI Kit 构建的现代 Windows 任务管理器。",
+            "description_origin": "about",
+            "language": "Rust",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 7,
+                "stars_total": 36000,
+                "stars_approx": true,
+                "delta": 1500,
+                "delta_approx": true
+              },
+              {
+                "source": "gittrend",
+                "rank": 8,
+                "stars_total": 35700,
+                "stars_approx": true,
+                "delta": 1700,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "Cosmo/pectin",
+            "owner": "Cosmo",
+            "name": "pectin",
+            "url": "https://github.com/Cosmo/pectin",
+            "description": "在树莓派 5、Compute Module 5 和树莓派 500+ 上直接运行 macOS，支持硬件加速的 Metal 图形和原生硬件集成。",
+            "description_origin": "about",
+            "language": "C",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 8,
+                "stars_total": 1600,
+                "stars_approx": true,
+                "delta": 1500,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "armory3d/armory",
+            "owner": "armory3d",
+            "name": "armory",
+            "url": "https://github.com/armory3d/armory",
+            "description": "3D 图形创作工具。",
+            "description_origin": "about",
+            "language": "C",
+            "home_source": "gittrend",
+            "entries": [
+              {
+                "source": "gittrend",
+                "rank": 4,
+                "stars_total": 5600,
+                "stars_approx": true,
+                "delta": 2200,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "localtonet/elio",
+            "owner": "localtonet",
+            "name": "elio",
+            "url": "https://github.com/localtonet/elio",
+            "description": "免费开源的终端和 SSH 客户端，支持 Windows、macOS、Linux、iOS 和 Android。",
+            "description_origin": "about",
+            "language": "C#",
+            "home_source": "gittrend",
+            "entries": [
+              {
+                "source": "gittrend",
+                "rank": 6,
+                "stars_total": 2400,
+                "stars_approx": true,
+                "delta": 1600,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "PycKamil/skyfall",
+            "owner": "PycKamil",
+            "name": "skyfall",
+            "url": "https://github.com/PycKamil/skyfall",
+            "description": "基于 Gemma 和 Apple Core AI 的本地优先 macOS 计算机使用 agent，能理解屏幕并提出操作建议，数据不上传云端。",
+            "description_origin": "about",
+            "language": "Swift",
+            "home_source": "gittrend",
+            "entries": [
+              {
+                "source": "gittrend",
+                "rank": 7,
+                "stars_total": 2500,
+                "stars_approx": true,
+                "delta": 1600,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "LewisOrton/tailremote",
+            "owner": "LewisOrton",
+            "name": "tailremote",
+            "url": "https://github.com/LewisOrton/tailremote",
+            "description": "远程桌面工具，原生主机端仅 0.5 MB（macOS、Windows、Linux），通过 Tailscale 和局域网低延迟连接。",
+            "description_origin": "about",
+            "language": "C",
+            "home_source": "gittrend",
+            "entries": [
+              {
+                "source": "gittrend",
+                "rank": 9,
+                "stars_total": 16000,
+                "stars_approx": true,
+                "delta": 1600,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "RxinnotRstar/Rxinns-video-museum",
+            "owner": "RxinnotRstar",
+            "name": "Rxinns-video-museum",
+            "url": "https://github.com/RxinnotRstar/Rxinns-video-museum",
+            "description": "收录一些奇怪的视频。",
+            "description_origin": "about",
+            "language": "JavaScript",
+            "home_source": "gittrend",
+            "entries": [
+              {
+                "source": "gittrend",
+                "rank": 10,
+                "stars_total": 3700,
+                "stars_approx": true,
+                "delta": 1400,
+                "delta_approx": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "weekly",
+        "as_of": "2026-12-25",
+        "sources": [
+          {
+            "id": "github-trending",
+            "label": "GitHub Trending",
+            "url": "https://github.com/trending?since=weekly",
+            "status": "ok",
+            "stale": false,
+            "list_date": "2026-12-25"
+          },
+          {
+            "id": "oss-today",
+            "label": "OSS Today",
+            "url": "https://osstoday.dev/?period=weekly",
+            "status": "ok",
+            "stale": false,
+            "list_date": "2026-12-25"
+          }
+        ],
+        "items": [
+          {
+            "full_name": "Leonxlnx/cinetic",
+            "owner": "Leonxlnx",
+            "name": "cinetic",
+            "url": "https://github.com/Leonxlnx/cinetic",
+            "description": "用代码制作电影感的发布影片和动态设计，由编程 agent 来执导。",
+            "description_origin": "about",
+            "language": "TypeScript",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 1,
+                "stars_total": 12286,
+                "stars_approx": false,
+                "delta": 9219,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "deepseek-ai/3FS",
+            "owner": "deepseek-ai",
+            "name": "3FS",
+            "url": "https://github.com/deepseek-ai/3FS",
+            "description": "为应对 AI 训练和推理负载而设计的高性能分布式文件系统。",
+            "description_origin": "about",
+            "language": "C++",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 2,
+                "stars_total": 12694,
+                "stars_approx": false,
+                "delta": 1847,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "fastrepl/anarlog",
+            "owner": "fastrepl",
+            "name": "anarlog",
+            "url": "https://github.com/fastrepl/anarlog",
+            "description": "开源、本地优先的私密会议 AI 记事本：不用会议机器人，本地 SQLite，自带密钥，用 Rust/GPUI 原生实现的 Granola 替代品。",
+            "description_origin": "about",
+            "language": "Rust",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 3,
+                "stars_total": 14119,
+                "stars_approx": false,
+                "delta": 3416,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "shanraisshan/claude-code-best-practice",
+            "owner": "shanraisshan",
+            "name": "claude-code-best-practice",
+            "url": "https://github.com/shanraisshan/claude-code-best-practice",
+            "description": "Claude Code 最佳实践：从 vibe coding 走向 agentic engineering。",
+            "description_origin": "about",
+            "language": "HTML",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 4,
+                "stars_total": 75663,
+                "stars_approx": false,
+                "delta": 4733,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "kalil0321/reverse-api-engineer",
+            "owner": "kalil0321",
+            "name": "reverse-api-engineer",
+            "url": "https://github.com/kalil0321/reverse-api-engineer",
+            "description": "把任意网站逆向成带类型的 API 客户端，支持 Claude Code、Codex、Cursor 和 OpenCode。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 5,
+                "stars_total": 9885,
+                "stars_approx": false,
+                "delta": 2748,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "google-gemini/gemini-skills",
+            "owner": "google-gemini",
+            "name": "gemini-skills",
+            "url": "https://github.com/google-gemini/gemini-skills",
+            "description": "面向 Gemini API、SDK 以及模型和 agent 交互的技能。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 6,
+                "stars_total": 8046,
+                "stars_approx": false,
+                "delta": 2498,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "openai/plugins",
+            "owner": "openai",
+            "name": "plugins",
+            "url": "https://github.com/openai/plugins",
+            "description": "OpenAI 插件。",
+            "description_origin": "about",
+            "language": "JavaScript",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 7,
+                "stars_total": 13063,
+                "stars_approx": false,
+                "delta": 3459,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "HKUDS/Vibe-Trading",
+            "owner": "HKUDS",
+            "name": "Vibe-Trading",
+            "url": "https://github.com/HKUDS/Vibe-Trading",
+            "description": "Vibe-Trading：个人交易 agent。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 9,
+                "stars_total": 43398,
+                "stars_approx": false,
+                "delta": 2785,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "sickn33/agentic-awesome-skills",
+            "owner": "sickn33",
+            "name": "agentic-awesome-skills",
+            "url": "https://github.com/sickn33/agentic-awesome-skills",
+            "description": "3946 个以上可复用的 AI agent 技能，适用于 Claude Code、Codex、Cursor 和 Gemini CLI，附带本地目录发现、CLI、MCP 和插件。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "github-trending",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 10,
+                "stars_total": 54906,
+                "stars_approx": false,
+                "delta": 2983,
+                "delta_approx": false
+              }
+            ]
+          },
+          {
+            "full_name": "anthropics/rattle",
+            "owner": "anthropics",
+            "name": "rattle",
+            "url": "https://github.com/anthropics/rattle",
+            "description": "Anthropic 的研究预览项目：一门类 Rust 的依赖类型语言，目标是端到端程序验证、快速编译和高性能二进制，不再维护。",
+            "description_origin": "about",
+            "language": "Rust",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 1,
+                "stars_total": 32900,
+                "stars_approx": true,
+                "delta": 32900,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "the-shop/mitnc",
+            "owner": "the-shop",
+            "name": "mitnc",
+            "url": "https://github.com/the-shop/mitnc",
+            "description": "MIT + NO CLAUDE 许可证（MITNC-1.0）：对除 Anthropic, PBC 以外的所有人提供 MIT 式宽松条款。",
+            "description_origin": "about",
+            "language": null,
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 2,
+                "stars_total": 24100,
+                "stars_approx": true,
+                "delta": 24100,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "stablyai/orca",
+            "owner": "stablyai",
+            "name": "orca",
+            "url": "https://github.com/stablyai/orca",
+            "description": "用自己的订阅（如 Claude Code、Grok、Agy、Codex）运行一组机器人，支持桌面、移动端和远程运行环境。",
+            "description_origin": "about",
+            "language": "TypeScript",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 3,
+                "stars_total": 210600,
+                "stars_approx": true,
+                "delta": 18900,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "walidboulanouar/freefall",
+            "owner": "walidboulanouar",
+            "name": "freefall",
+            "url": "https://github.com/walidboulanouar/freefall",
+            "description": "自称 OpenAI Skydive 的开源替代：适用于 macOS 的语音加屏幕 agent，开口说话它就点击，支持任意模型。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 4,
+                "stars_total": 42600,
+                "stars_approx": true,
+                "delta": 17300,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "NVIDIA/NOCA",
+            "owner": "NVIDIA",
+            "name": "NOCA",
+            "url": "https://github.com/NVIDIA/NOCA",
+            "description": "NVIDIA 开放计算机 agent（NOCA）：在隔离的目标机器上处理桌面、浏览器和终端工作流的计算机使用 agent 及 CLI。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 5,
+                "stars_total": 12200,
+                "stars_approx": true,
+                "delta": 12200,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "Ray-lea/Argus",
+            "owner": "Ray-lea",
+            "name": "Argus",
+            "url": "https://github.com/Ray-lea/Argus",
+            "description": "用 Rust 和 GPUI Kit 构建的现代 Windows 任务管理器。",
+            "description_origin": "about",
+            "language": "Rust",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "github-trending",
+                "rank": 8,
+                "stars_total": 36058,
+                "stars_approx": false,
+                "delta": 11651,
+                "delta_approx": false
+              },
+              {
+                "source": "oss-today",
+                "rank": 6,
+                "stars_total": 36000,
+                "stars_approx": true,
+                "delta": 11800,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "jonathanmuller/NoModem",
+            "owner": "jonathanmuller",
+            "name": "NoModem",
+            "url": "https://github.com/jonathanmuller/NoModem",
+            "description": "在 5 美元的 ESP32-S3 上实现 LTE：不用调制解调器芯片和 SIM 卡，把 Wi-Fi 射频变成带 SoftSIM 的软件定义 LTE 手机，含只收不发的基站扫描器。",
+            "description_origin": "about",
+            "language": "C",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 7,
+                "stars_total": 11300,
+                "stars_approx": true,
+                "delta": 11300,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "Koimsurai/Arke",
+            "owner": "Koimsurai",
+            "name": "Arke",
+            "url": "https://github.com/Koimsurai/Arke",
+            "description": "用 Rust 和 GPUI 构建的快速 Windows 文件浏览器。",
+            "description_origin": "about",
+            "language": "Rust",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 8,
+                "stars_total": 26100,
+                "stars_approx": true,
+                "delta": 9100,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "google/GNM",
+            "owner": "google",
+            "name": "GNM",
+            "url": "https://github.com/google/GNM",
+            "description": "参数化人体模型和感知栈的开放生态，首个是 GNM Head。",
+            "description_origin": "about",
+            "language": "Python",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 9,
+                "stars_total": 9400,
+                "stars_approx": true,
+                "delta": 8400,
+                "delta_approx": true
+              }
+            ]
+          },
+          {
+            "full_name": "PopostAI/popost",
+            "owner": "PopostAI",
+            "name": "popost",
+            "url": "https://github.com/PopostAI/popost",
+            "description": "用 AI agent 翻拍爆款视频和图文：把 TikTok、Instagram、YouTube 等 10 多个平台的链接转成可编辑项目，可本地免费运行。",
+            "description_origin": "about",
+            "language": "TypeScript",
+            "home_source": "oss-today",
+            "entries": [
+              {
+                "source": "oss-today",
+                "rank": 10,
+                "stars_total": 10600,
+                "stars_approx": true,
+                "delta": 7900,
+                "delta_approx": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
