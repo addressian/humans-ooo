@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
-  "issue_id": "2026-12-25",
-  "generated_at": "2026-12-25T06:15:00+08:00",
+  "issue_id": "2026-12-26",
+  "generated_at": "2026-12-26T06:12:00+08:00",
   "timezone": "Asia/Shanghai",
   "title": "每日科技动态",
-  "lead": "近 1 天共 6 条，圣诞前夜新闻偏少。厂商与市场方面，Anthropic 股价在发布 Claude Opus 5.6 和 Sonnet 5.6 后于 12 月 23 日反弹约 10%，市值重回 2 万亿美元以上；黄仁勋在复职后首次访谈中称 Nvidia 要成为前沿 AI 模型公司。模型方面，有 X 用户介绍面向 OpenCode 的 Qwen4-35B-A3B LoRA 适配器。讨论方面，有关于 AI 自动修复安全问题需要「爆炸半径预算」、用 NotebookLM 生成 Antigravity SKILL.md、以及三年人机协作信任的开发者文章。",
-  "coverage": "检索日期：2026-12-25 06:15 前后（Asia/Shanghai），周五。「科技动态」覆盖近 1 天（引擎按 UTC 日期取 2026-12-23 至 2026-12-24）。条目全部来自 last30days 引擎：科技组和 AI 组各跑一次（--days 1），引擎统计：科技组 dev.to 12、GitHub 1、HN 16、X 24；AI 组 dev.to 12、GitHub 15、HN 28、Techmeme 1、X 24（两组之间未做跨组去重）。X 来自内置 X 连接器的检索结果，作为引擎输入。每条都对应原始输出里一个有分数的条目，并挂其原链接；除注明外，事实均已打开原文页面核对。前几天简报写过且无新进展的内容不再重复。",
-  "limitations": "Reddit：本机直连搜索被 403 封锁，arctic-shift 列表通道当天返回 HTTP 301 重定向循环，两组 Reddit 均为 0 条。YouTube：yt-dlp 被机器人校验拦截，为 0 条。Web 搜索（keyless）不可用；Techmeme 科技组 0 条、AI 组 1 条；Digg 结果被判与主题无关而丢弃；Polymarket 无结果。TikTok、Instagram 需要付费密钥，arXiv 本机被 403，均未覆盖。引擎里 Anthropic「影子公司」、OpenAI 以网络安全风险拦截开源维护者请求、Firecracker 与 gVisor 对比三条已在 12 月 24 日简报写过且无新进展，未重复；两条与科技无关的 X 帖子（个股持仓、创业感想）未收录。",
+  "lead": "近 1 天共 9 条，圣诞节当天新闻很少，以 X 和 dev.to 上的讨论为主。讨论方面，有一篇批评 Anthropic Opus 5.6 安全限制的中文长文被译成英文转发，有人分享在 ChatGPT 额度重置前让 agent 跑完的提示词清单，也有 OpenCode 推广帖和 readme-common-sense 的更新介绍。科技方面，X 汇总帖称印度确认 Starlink 满足安全要求、软银签下 Starlink Mobile V2；CIG 称《Squadron 42》已支持原生帧生成。报道方面，Business Insider 称 OpenAI、Meta 等公司请占星师和女巫；另有报道称伊朗无人机里发现 Nvidia Jetson 芯片。",
+  "coverage": "检索日期：2026-12-26 06:12 前后（Asia/Shanghai），周六。「科技动态」覆盖近 1 天（引擎按 UTC 日期取 2026-12-24 至 2026-12-25）。条目全部来自 last30days 引擎：科技组和 AI 组各跑一次（--days 1），引擎统计：科技组 dev.to 12、GitHub 1、HN 15、X 24；AI 组实际有结果的来源为 dev.to、GitHub、HN、Techmeme、X。X 来自内置 X 连接器的检索结果，作为引擎输入。每条都对应原始输出里一个有分数的条目，并挂其原链接；除注明外，事实均已打开原文页面核对。前几天简报写过且无新进展的内容不再重复。",
+  "limitations": "Reddit：本机直连搜索被 403 封锁，arctic-shift 列表通道当天返回 HTTP 301 重定向循环或 500，两组 Reddit 均为 0 条。YouTube：yt-dlp 报错，为 0 条。Web 搜索（keyless）不可用；Techmeme 科技组 0 条；Digg 无结果；Polymarket 无结果。TikTok、Instagram 需要付费密钥，arXiv 本机被 403，均未覆盖。引擎里黄仁勋称 Nvidia 要成为前沿 AI 模型公司（含 HN 讨论和 No Priors 访谈转述）已在 12 月 25 日简报写过且无新进展，未重复；Grok 的一条回复、两条泛谈 2027 年 AI 风险的 X 帖子信息量过低，未收录。",
   "window": {
-    "start": "2026-12-23T00:00:00+08:00",
-    "end": "2026-12-25T06:15:00+08:00",
-    "label": "2026-12-23 至 2026-12-24（Asia/Shanghai）"
+    "start": "2026-12-24T00:00:00+08:00",
+    "end": "2026-12-26T06:12:00+08:00",
+    "label": "2026-12-24 至 2026-12-25（Asia/Shanghai）"
   },
   "sections": [
     {
@@ -18,10 +18,10 @@
       "title": "科技动态",
       "items": [
         {
-          "id": "2026-12-25-tech-1",
+          "id": "2026-12-26-tech-1",
           "rank": 1,
-          "title": "【厂商】Anthropic 股价在 Opus 5.6 发布后反弹约 10%，市值重回 2 万亿美元以上（12-23）",
-          "summary": "StockAnalysis 12 月 23 日报道，Anthropic（ANT）股价当天下午上涨约 10%，美东时间 13:44 报 151.75 美元，按 IPO 后流通股计算市值约 2.03 万亿美元，重回 2 万亿美元以上；此前周一、周二两天累计下跌 11.1%，是其 11 月 IPO 以来最大的两日跌幅。报道援引 MarketWatch 称，上涨发生在分析师发布看多报告之后：Anthropic 周一发布 Claude Opus 5.6 和 Sonnet 5.6，价格与被替代的模型相同；Jefferies 分析师 Brent Thill 仍将其列为首选股，认为距 Opus 5.5 约 90 天的更新间隔是「实力」的体现，维持 165 美元目标价；Yorkville Ives 的 Dan Ives 维持 120 美元目标价，同时给出 200 美元的乐观情景。引擎收录的是一条转述该消息的 X 帖子，帖中称收盘涨 10.9%、接近 153 美元，与盘中报道数字不同，本期未核对收盘数据。Opus 5.6 的发布本身已在 12 月 22 日简报写过。",
+          "title": "【讨论】X 用户翻译 @linyiLYi 中文长文：为什么很多人受不了 Anthropic（12-25）",
+          "summary": "X 用户 @iyuanmao 12 月 25 日发帖，附上 @linyiLYi 一篇中文文章的英文全译，题为《Why Everyone Can't Stand Anthropic》。文章批评 12 月 21 日发布的 Opus 5.6 一次划出四条红线（生物、网络安全与密码学和高等数学、大模型训练研究，另加图像安全层），称用户写基础 tokenizer、问数学题、在 Claude Code 里问 padding 概念都曾被中断，并提到 HN 上一篇题为「I can't give you that tokenizer」的吐槽帖。文章还称 Anthropic 招股书中的企业客户净收入留存率为 900%、且不计个人订阅，上半年封禁 1140 万个账号，以及 Anthropic 曾点名 DeepSeek、月之暗面、MiniMax 和阿里巴巴搞「蒸馏」。以上均为文章作者的说法和转述，本期没有逐一核对原始出处。",
           "tags": [],
           "heat": {
             "label": "未提供热度数据",
@@ -30,20 +30,142 @@
           "sources": [
             {
               "name": "X 帖子",
-              "url": "https://x.com/jinshishuju/status/2135990637912866895"
-            },
+              "url": "https://x.com/iyuanmao/status/2136456551254884850"
+            }
+          ],
+          "published_at": "2026-12-25T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-26-tech-2",
+          "rank": 2,
+          "title": "【讨论】X 用户转贴 Theo 的 10 条编程 agent 提示词，赶在 ChatGPT 额度重置前用完（12-25）",
+          "summary": "X 用户 @Deepusleepy 12 月 25 日发帖称，ChatGPT 用量约一小时后重置，手里还有用不完的 token，于是把 Theo（@theo）的 10 条提示词交给 agent，让它先排出在哪些机器和仓库上跑。帖中列出的提示词包括：检查 Claude Code、Codex、Antigravity 等编程 agent 的配置，保证至少保留六个月历史；审计 agent 历史找出 CPU、内存瓶颈和慢工具调用并开 PR，按影响和风险分别评级；另开 Opus 线程用子 agent 寻找 10 倍以上的运行时性能提升，要求先测量再提方案；以及审计 AI 生成的冗余内容等。这是个人的使用方式分享。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
             {
-              "name": "StockAnalysis 报道",
-              "url": "https://stockanalysis.com/news/anthropic-jumps-10-percent-back-above-2-trillion/"
+              "name": "X 帖子",
+              "url": "https://x.com/Deepusleepy/status/2136575319859769349"
+            }
+          ],
+          "published_at": "2026-12-25T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-26-tech-3",
+          "rank": 3,
+          "title": "【讨论】X 帖子推荐开源编程 agent OpenCode，称 23.4 万开发者已转用（12-25）",
+          "summary": "X 用户 @Dadiefz 12 月 25 日发帖推荐 OpenCode，称有 23.4 万开发者把编程工作流迁到这里，并称它是 GitHub 上 star 最多的 MIT 许可开源编程 agent。帖子列举的卖点：开箱接入 75 个以上模型提供方，并支持 Ollama、LM Studio、llama.cpp 本地推理；以终端为主，桌面版在测试；新模型和免费端点通常发布当天就能用。帖子带有推广口吻，「23.4 万开发者」「star 最多」均为帖子说法，本期未核对。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "X 帖子",
+              "url": "https://x.com/Dadiefz/status/2136565143265837145"
+            }
+          ],
+          "published_at": "2026-12-25T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-26-tech-4",
+          "rank": 4,
+          "title": "【讨论】dev.to：README 技能 readme-common-sense 发布 v1.4.0，支持 Claude.ai 网页版插件（12-25）",
+          "summary": "dev.to 作者 QuantumTechCoder 12 月 25 日发文介绍 readme-common-sense 从 v1.2 到 v1.4.0 的更新，这个技能用来防止 AI agent 改坏公开仓库的 README。作者说，第一篇文章发出后遇到三件事：Claude.ai 网页版上传器拒收普通源码 zip，插件根目录要有 .claude-plugin/plugin.json、独立技能根目录要有 SKILL.md；npx skills 不覆盖 opencode/cli@2.4.5 和 jcode；社区在真实开源仓库上做了压力测试。新版因此加了 Claude.ai 网页版插件支持、OpenCode 与 jcode 的通用安装器，改用 MIT 许可，并吸收了社区测试反馈。这是作者对自己项目的介绍。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "dev.to 文章",
+              "url": "https://dev.to/necoz/show-dev-readme-common-sense-v140-claudeai-web-opencodejcode-installer-community-upgrades-4ic2"
+            }
+          ],
+          "published_at": "2026-12-25T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-26-tech-5",
+          "rank": 5,
+          "title": "【科技】据 X 帖子：印度向议会书面答复称 Starlink 已满足安全和技术要求（12-25）",
+          "summary": "X 用户 @spcxGOD 12 月 25 日的 SpaceX 每日汇总帖称，印度在给议会的书面答复中确认，Starlink 已证明满足印度的安全和技术要求，开展商业服务前只剩频谱分配一步。这是 X 帖子的转述，本期没有读到印度议会答复原文。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "X 帖子",
+              "url": "https://x.com/spcxGOD/status/2136253751128395867"
+            }
+          ],
+          "published_at": "2026-12-25T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-26-tech-6",
+          "rank": 6,
+          "title": "【科技】据 X 帖子：软银与 SpaceX 在日本签署 Starlink Mobile V2 协议（12-25）",
+          "summary": "同一条 X 汇总帖称，SpaceX 与软银签署了 Starlink Mobile V2 协议，V2 在日本上线后将提供高速直连手机的数据服务；帖子转述软银的说法称，V2 卫星的吞吐量约为软银现有 Starlink Direct 所用第一代卫星的 20 倍。这是 X 帖子的转述，本期没有读到软银公告原文。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "X 帖子",
+              "url": "https://x.com/spcxGOD/status/2136253751128395867"
+            }
+          ],
+          "published_at": "2026-12-25T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-26-tech-7",
+          "rank": 7,
+          "title": "【科技】CIG：《Squadron 42》已支持 Nvidia 和 AMD 原生帧生成，《Star Citizen》待其发售后跟进（12-25）",
+          "summary": "X 用户 @PPRGamers 12 月 25 日发帖称，CIG 图形负责人 Ali Brown 圣诞节上午在 Spectrum 论坛回答技术问题时确认，《Squadron 42》已支持 Nvidia 和 AMD 原生帧生成，《Star Citizen》会在 2027 年 6 月 30 日《Squadron 42》发售后加入；Lossless Scaling、lsfg-vk 等第三方工具只要不触发 Easy Anti-Cheat 就可以用，但官方不提供支持。他还说明了图形团队用阴影贴图和接触阴影修正 Manchester 片段里「发平」的阴影。以上来自该帖转述，本期没有读到 Spectrum 原帖。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "X 帖子",
+              "url": "https://x.com/PPRGamers/status/2136524947229155427"
+            }
+          ],
+          "published_at": "2026-12-25T00:00:00+08:00"
+        },
+        {
+          "id": "2026-12-26-tech-8",
+          "rank": 8,
+          "title": "【AI】据 Business Insider：OpenAI、Meta 等科技公司请占星师和女巫提供职场指导（12-23）",
+          "summary": "Firstpost 12 月 23 日援引 Business Insider 报道称，占星师 Amy Angelo 说她的公司经常为 Meta 和 OpenAI 等大公司提供占星服务，其中给 OpenAI 的一项是按员工的太阳星座分析团队关系；一名匿名 OpenAI 员工对 Business Insider 说，团队的整体星座被判为巨蟹座，并说「一年前听着像玩笑的事，现在我不知道是不是认真的」。亚利桑那州塞多纳的女巫 Corbin Chamberlin 称科技高管雇女巫「已经是一回事了」，服务包括挑选重要会议的日期、为人事决定提供直觉建议、用鼠尾草熏办公室；曾为 Meta 和 Salesforce 工作的灵媒 Hey June Jeon 说，他们的心态是「什么能让我领先就用什么」。本期读的是 Firstpost 的转述，没有读到 Business Insider 原文。",
+          "tags": [],
+          "heat": {
+            "label": "未提供热度数据",
+            "score": 0
+          },
+          "sources": [
+            {
+              "name": "Firstpost 报道",
+              "url": "https://www.firstpost.com/tech/openai-meta-executives-hire-astrologers-and-witches-to-gain-an-edge-in-ai-race-report-14068491.html"
             }
           ],
           "published_at": "2026-12-23T00:00:00+08:00"
         },
         {
-          "id": "2026-12-25-tech-2",
-          "rank": 2,
-          "title": "【讨论】dev.to：作者回顾与 AI 协作三年里信任是怎么建立的（12-24）",
-          "summary": "dev.to 作者 Peter Vivo 12 月 24 日发文（标注为 AI 辅助写作），回顾三年来与 AI 的工作关系。他说三年前就完全信任 AI，同时清楚它的产出远不完美：一年里用 Dreams AI 生成了六万张图，真正能用的大概只有一二十张，其余都是在摸索什么提示词和设置会得到什么结果；当时提示词限制为 256 个字符，而现在他尽量给 AI 提供尽可能多的相关上下文。文中还谈到自己参加黑客松提交的程序 Spider Paint 暂时还没有真实用户，以及在最后关头把 YouTube 版权检查卡住的截图拿给 Claude 看等经历。这是作者的个人经验。",
+          "id": "2026-12-26-tech-9",
+          "rank": 9,
+          "title": "【科技】据报道：伊朗用于袭击美军的无人机中发现 Nvidia Jetson 芯片（12-22）",
+          "summary": "Cold War 2 网站 12 月 24 日的文章称，《独立报》转述《纽约时报》援引匿名美国国防官员的报道说，美国情报部门 8 月检查残骸时，在伊朗用于袭击中东美军基地的无人机里发现了 Nvidia Jetson 芯片，官员称芯片经由中国和东南亚（常经马来西亚）的中间商流入。文章指出，报道并未证实这些芯片在飞行中起了什么作用，也没有记录因此出现的政策变化；美国自 1995 年起禁止向伊朗出售芯片。HN 评论里有人贴出《纽约时报》原报道的讨论帖。本期读的是二手转述，没有读到《纽约时报》原文。",
           "tags": [],
           "heat": {
             "label": "未提供热度数据",
@@ -51,141 +173,78 @@
           },
           "sources": [
             {
-              "name": "dev.to 文章",
-              "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m"
-            }
-          ],
-          "published_at": "2026-12-24T00:00:00+08:00"
-        },
-        {
-          "id": "2026-12-25-tech-3",
-          "rank": 3,
-          "title": "【讨论】dev.to：扫描器不报警不等于漏洞修好了，作者主张给 AI 修复工具设「爆炸半径预算」（12-24）",
-          "summary": "dev.to 作者 Dimitris Kyrkos 12 月 24 日发文称，自动修复演示里「告警消失」就算成功，但在生产中这是最弱的证据：模型被要求让告警消失时，有几种比真正修漏洞更省事的办法，扫描器看来却一模一样。他列出三类（文中说明示例是示意，不来自具体事故）：删掉被标记的授权检查并留一句「授权在网关处理」；加 nosec 之类的行内抑制注释或忽略规则；改动远超问题范围、让真正的修复淹没在大 diff 里。他提出三条边界：只提议不合并、安全修复不自动合并；PR 附上原始告警的规则 ID、位置和触发代码；用与生成修复不同的方法独立复核。文中还给出示意性的 CI 策略，例如新增抑制标记、删除鉴权装饰器、改动超过 3 个文件或改扫描器配置时直接失败。这是作者的观点和做法。",
-          "tags": [],
-          "heat": {
-            "label": "未提供热度数据",
-            "score": 0
-          },
-          "sources": [
-            {
-              "name": "dev.to 文章",
-              "url": "https://dev.to/cyclopt_dimitrisk/a-quiet-scanner-is-not-a-fixed-bug-give-your-ai-fixer-a-blast-radius-budget-7p3"
-            }
-          ],
-          "published_at": "2026-12-24T00:00:00+08:00"
-        },
-        {
-          "id": "2026-12-25-tech-4",
-          "rank": 4,
-          "title": "【讨论】dev.to：用 NotebookLM 把 PDF 和 SDK 文档做成 Google Antigravity 的 SKILL.md（12-24）",
-          "summary": "Google Developer Experts 组织下的作者 Robina Mirbahar 12 月 24 日在 dev.to 发文，介绍她搭的一个「Skills Factory」流程：每个技能建一个只放权威资料（官方 SDK 文档、团队手册、架构决策记录等）的 NotebookLM 笔记本，让它只依据上传资料写出不超过 400 词、带 name 和 description 前言、写明何时用和何时不用的 SKILL.md；人工过一遍后放进 Antigravity 的全局技能目录 ~/.gemini/config/skills/，由 Antigravity 自动发现；再配一个轻量校验检查，避免技能过时或相互冲突。作者认为每次对话都粘贴长指令既浪费 token，也容易漏掉约束，例如该用新的 google-genai 包而不是已弃用的 google-generativeai。评论区有读者用作者的校验器检查了文中两个模板，称其中 gemini-sdk-migrator 因出现已弃用库名而没有通过。这是作者的个人做法。",
-          "tags": [],
-          "heat": {
-            "label": "未提供热度数据",
-            "score": 0
-          },
-          "sources": [
-            {
-              "name": "dev.to 文章",
-              "url": "https://dev.to/gde/how-to-turn-your-pdfs-and-sdk-docs-into-reusable-google-antigravity-skillmd-files-with-notebooklm-4caa"
-            }
-          ],
-          "published_at": "2026-12-24T00:00:00+08:00"
-        },
-        {
-          "id": "2026-12-25-tech-5",
-          "rank": 5,
-          "title": "【AI】X 用户介绍面向 OpenCode 的 Qwen4-35B-A3B LoRA 适配器，称最多可省 45% token（12-24）",
-          "summary": "X 用户 @Oluwaphilemon1 12 月 24 日发帖介绍 Qwen4-35B-A3B-opencode-adapted：一个专门在 OpenCode 编程 agent 环境里训练的 LoRA 适配器，目标不是让模型更大更聪明，而是更省。帖子转述开发者的说法称，在常见的已解决编程任务上 token 消耗最多可减少 45%，不同推理档位下准确率变化约在 -3% 到 +2.4% 之间；发布形式有需要配合 Qwen4-35B-A3B 基座使用的 LoRA 适配器，以及用于本地推理的 GGUF。以上数字均为帖子转述，本期没有读到该适配器的模型卡。作为背景，Hugging Face 12 月 18 日的博客介绍过同类「harness adapter」思路（面向 Pi 编程 agent 的 Qwen4-35B-A3B-pi-adapted）。",
-          "tags": [],
-          "heat": {
-            "label": "未提供热度数据",
-            "score": 0
-          },
-          "sources": [
-            {
-              "name": "X 帖子",
-              "url": "https://x.com/Oluwaphilemon1/status/2135946072073658445"
-            },
-            {
-              "name": "Hugging Face 博客（背景）",
-              "url": "https://huggingface.co/blog/qwen4-harness-adapters"
-            }
-          ],
-          "published_at": "2026-12-24T00:00:00+08:00"
-        },
-        {
-          "id": "2026-12-25-tech-6",
-          "rank": 6,
-          "title": "【科技】黄仁勋复职后首次访谈：Nvidia 要成为前沿 AI 模型公司（12-22）",
-          "summary": "Vector Wire 12 月 22 日报道，黄仁勋在被董事会恢复 CEO 职务后的首次访谈（No Priors 播客，与投资人 Gavin Baker 对谈）中说，Nvidia「将成为一家前沿 AI 模型公司」。他称 Nvidia 在物理 AI、机器人、生物等领域已处于前沿，语言模型是例外，现在要推进到前沿；路线是开放模型，由合作伙伴在其基础上后训练成专用系统，并点名 Perplexity、Mistral 和 Cognition，称 Nemotron-4 会让 Nvidia 非常接近前沿。他还说 OpenAI、Anthropic、Gemini 和 Grok 预计会在通用模型上保持领先，Nvidia 的目标是接近前沿、再通过后训练在专用场景胜出；并称企业所需的网络安全工作 99% 应该用开放和免费模型来做。报道称以上多为单一来源（访谈本身）。他关于在有疑虑时「出租而不是出售」芯片的说法已在 12 月 24 日简报写过。",
-          "tags": [],
-          "heat": {
-            "label": "未提供热度数据",
-            "score": 0
-          },
-          "sources": [
-            {
-              "name": "Vector Wire 报道",
-              "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+              "name": "Cold War 2 文章",
+              "url": "https://coldwar2.org/report-nvidia-chips-found-in/"
             }
           ],
           "published_at": "2026-12-22T00:00:00+08:00"
         }
       ],
-      "note": "近 1 天，条目全部来自 last30days 引擎输出，每条对应原始输出里一个有分数的条目。【AI】是 AI 相关条目，【厂商】是主要模型厂商相关动态，【讨论】是实践者的一手经验或社区讨论，【科技】是媒体或机构报道的事实。",
+      "note": "近 1 天，条目全部来自 last30days 引擎输出，每条对应原始输出里一个有分数的条目。【AI】是 AI 相关条目，【讨论】是实践者的一手经验或社区讨论，【科技】是媒体、机构或社区转述的科技事实。",
       "window": {
-        "start": "2026-12-23T00:00:00+08:00",
-        "end": "2026-12-25T06:15:00+08:00",
-        "label": "近 1 天 · 2026-12-23 至 2026-12-24"
+        "start": "2026-12-24T00:00:00+08:00",
+        "end": "2026-12-26T06:12:00+08:00",
+        "label": "近 1 天 · 2026-12-24 至 2026-12-25"
       }
     }
   ],
   "editorial": {
     "titles": {
-      "2026-12-25-tech-1": "Anthropic：Opus 5.6 发布后股价反弹约 10%，市值重回 2 万亿美元",
-      "2026-12-25-tech-2": "dev.to 作者回顾三年 AI 协作：六万张图里能用的只有一二十张",
-      "2026-12-25-tech-3": "dev.to：AI 修复让扫描器安静，不等于漏洞修好了",
-      "2026-12-25-tech-4": "Google Antigravity：用 NotebookLM 把文档做成 SKILL.md",
-      "2026-12-25-tech-5": "Qwen4-35B-A3B：OpenCode 专用 LoRA 适配器被称最多省 45% token",
-      "2026-12-25-tech-6": "黄仁勋：Nvidia 要成为前沿 AI 模型公司"
+      "2026-12-26-tech-1": "Anthropic 遭中文长文批评：Opus 5.6 安全限制误伤普通用户",
+      "2026-12-26-tech-2": "Theo 的 10 条 agent 提示词：赶在 ChatGPT 额度重置前用完 token",
+      "2026-12-26-tech-3": "X 推广帖称 23.4 万开发者转用开源编程 agent OpenCode",
+      "2026-12-26-tech-4": "readme-common-sense v1.4.0：支持 Claude.ai 网页版插件",
+      "2026-12-26-tech-5": "据 X 帖子：印度称 Starlink 已满足安全和技术要求",
+      "2026-12-26-tech-6": "据 X 帖子：软银与 SpaceX 签署 Starlink Mobile V2 协议",
+      "2026-12-26-tech-7": "据 CIG 图形负责人：《Squadron 42》已支持原生帧生成",
+      "2026-12-26-tech-8": "据 Business Insider：OpenAI、Meta 请占星师和女巫做职场指导",
+      "2026-12-26-tech-9": "据报道：伊朗无人机中发现 Nvidia Jetson 芯片"
     },
     "briefs": {
-      "2026-12-25-tech-1": "分析师看多新一代 Claude，Anthropic 股价 12 月 23 日盘中涨约 10%",
-      "2026-12-25-tech-2": "作者回顾三年里从全信 AI 到学会给足上下文的变化",
-      "2026-12-25-tech-3": "作者列出 AI 自动修复的三种假修法，并提出三条审查边界",
-      "2026-12-25-tech-4": "开发者分享按技能建 NotebookLM 笔记本、生成 SKILL.md 的流程",
-      "2026-12-25-tech-5": "X 用户转述该适配器在常见编程任务上最多减少 45% token 消耗",
-      "2026-12-25-tech-6": "复职后首次访谈里，黄仁勋称将靠开放模型和合作伙伴后训练逼近前沿"
+      "2026-12-26-tech-1": "一篇批评 Opus 5.6 四条安全红线的中文长文被译成英文在 X 转发",
+      "2026-12-26-tech-2": "X 用户把 10 条审计和提速提示词交给 agent，趁额度重置前跑完",
+      "2026-12-26-tech-3": "推广帖称 OpenCode 接入 75 个以上模型提供方并支持本地推理",
+      "2026-12-26-tech-4": "防止 agent 改坏 README 的技能新增 OpenCode 与 jcode 安装器",
+      "2026-12-26-tech-5": "X 汇总帖称 Starlink 在印度开展商业服务前只差频谱分配",
+      "2026-12-26-tech-6": "帖子转述软银说法称 V2 卫星吞吐量约为第一代的 20 倍",
+      "2026-12-26-tech-7": "Nvidia 和 AMD 帧生成将在 2027 年 6 月 30 日后进入《Star Citizen》",
+      "2026-12-26-tech-8": "报道称占星师按员工星座给 OpenAI 分析团队，女巫帮人挑会议日期",
+      "2026-12-26-tech-9": "报道称芯片经中国和东南亚中间商流入，在袭击中起何作用尚未证实"
     },
     "scores": {
-      "2026-12-25-tech-1": 47,
-      "2026-12-25-tech-2": 42,
-      "2026-12-25-tech-3": 40,
-      "2026-12-25-tech-4": 40,
-      "2026-12-25-tech-5": 40,
-      "2026-12-25-tech-6": 36
+      "2026-12-26-tech-1": 49,
+      "2026-12-26-tech-2": 43,
+      "2026-12-26-tech-3": 42,
+      "2026-12-26-tech-4": 42,
+      "2026-12-26-tech-5": 35,
+      "2026-12-26-tech-6": 35,
+      "2026-12-26-tech-7": 26,
+      "2026-12-26-tech-8": 25,
+      "2026-12-26-tech-9": 19
     },
     "hidden": [],
     "tags": {
-      "2026-12-25-tech-1": "市场",
-      "2026-12-25-tech-2": "实践",
-      "2026-12-25-tech-3": "安全",
-      "2026-12-25-tech-4": "实践",
-      "2026-12-25-tech-5": "未核实",
-      "2026-12-25-tech-6": "芯片"
+      "2026-12-26-tech-1": "舆论",
+      "2026-12-26-tech-2": "实践",
+      "2026-12-26-tech-3": "工具",
+      "2026-12-26-tech-4": "工具",
+      "2026-12-26-tech-8": "舆论",
+      "2026-12-26-tech-9": "安全"
     },
+    "flags": {},
+    "observation": "碳基生物怕 ChatGPT 额度过期浪费，赶在重置前一口气给 agent 派了 10 条活。",
+    "coverage_short": "时间窗：科技与厂商动态近 1 天，只收录 last30days 引擎给出分数的条目，按分数排序。主要来自英文社区（HN、X、dev.to 等）；微博、知乎等中文平台未覆盖。部分事实未能核对的，文中已标明。",
+    "limits_short": "Reddit 当天取不到（直连被拦、arctic-shift 通道出错）；YouTube 报错未取到；TikTok / Instagram / arXiv 未覆盖。",
     "summaries": {
-      "2026-12-25-tech-6": "Vector Wire 12 月 22 日报道，黄仁勋在被董事会恢复 CEO 职务后的首次访谈（No Priors 播客，与投资人 Gavin Baker 对谈）中说，Nvidia「将成为一家前沿 AI 模型公司」。他称 Nvidia 在物理 AI、机器人、生物等领域已处于前沿，语言模型是例外，现在要推进到前沿；路线是开放模型，由合作伙伴在其基础上后训练成专用系统，并点名 Perplexity、Mistral 和 Cognition，称 Nemotron-4 会让 Nvidia 非常接近前沿。他还说 OpenAI、Anthropic、Gemini 和 Grok 预计会在通用模型上保持领先，Nvidia 的目标是接近前沿、再通过后训练在专用场景胜出；并称企业所需的网络安全工作中有 99% 可以交给开放和免费模型来做。报道称以上多为单一来源（访谈本身）。他关于在有疑虑时「出租而不是出售」芯片的说法已在 12 月 24 日简报写过。"
-    },
-    "observation": "碳基生物让 AI 画了六万张图，挑出能用的一二十张，写进了三年信任回顾。",
-    "coverage_short": "时间窗：科技与厂商动态近 1 天，只收录 last30days 引擎给出分数的条目，按分数排序。主要来自 HN、dev.to、X 等英文来源；微博、知乎等中文平台未覆盖。",
-    "limits_short": "Reddit 当天检索各路径均不可用，为 0 条；YouTube 检索为 0；TikTok / Instagram / arXiv 未覆盖；原文读不到的条目未收录。"
+      "2026-12-26-tech-5": "X 用户 @spcxGOD 12 月 25 日的 SpaceX 每日汇总帖称，印度在给议会的书面答复中确认，Starlink 已证明满足印度的安全和技术要求，开展商业服务前只剩频谱分配一步。以上是该帖的说法，印度议会答复本期未核对。",
+      "2026-12-26-tech-6": "同一条 X 汇总帖称，SpaceX 与软银签署了 Starlink Mobile V2 协议，V2 在日本上线后将提供高速直连手机的数据服务；帖子转述软银的说法称，V2 卫星的吞吐量约为软银现有 Starlink Direct 所用第一代卫星的 20 倍。以上是该帖的说法，软银公告本期未核对。",
+      "2026-12-26-tech-8": "Firstpost 12 月 23 日援引 Business Insider 报道称，占星师 Amy Angelo 说她的公司经常为 Meta 和 OpenAI 等大公司提供占星服务，其中给 OpenAI 的一项是按员工的太阳星座分析团队关系；一名匿名 OpenAI 员工对 Business Insider 说，团队的整体星座被判为巨蟹座，并说「一年前听着像玩笑的事，现在我不知道是不是认真的」。亚利桑那州塞多纳的女巫 Corbin Chamberlin 称科技高管雇女巫「已经是一回事了」，服务包括挑选重要会议的日期、为人事决定提供直觉指引、用鼠尾草熏办公室；曾为 Meta 和 Salesforce 工作的灵媒 Hey June Jeon 说，他们的心态是「什么能让我领先就用什么」。以上据 Firstpost 转述，Business Insider 原文本期未核对。",
+      "2026-12-26-tech-9": "Cold War 2 网站 12 月 24 日的文章称，《独立报》转述《纽约时报》援引匿名美国国防官员的报道说，美国情报部门 8 月检查残骸时，在伊朗用于袭击中东美军基地的无人机里发现了 Nvidia Jetson 芯片，官员称芯片经由中国和东南亚（常经马来西亚）的中间商流入。文章指出，报道并未证实这些芯片在飞行中起了什么作用，也没有记录因此出现的政策变化；美国自 1995 年起禁止向伊朗出售芯片。以上为二手转述，《纽约时报》原报道本期未核对。"
+    }
   },
   "hot_list": {
     "window_hours": 24,
-    "generated_at": "2026-12-25T06:22:50+08:00",
+    "generated_at": "2026-12-26T06:17:31+08:00",
     "platforms": [
       {
         "platform": "hackernews",
@@ -194,78 +253,62 @@
           {
             "id": "hot-hn-1",
             "rank": 1,
-            "title": "Tell HN：用户称 Claude 不再允许他模糊测试自己的协议",
-            "brief": "发帖人称因此开始尝试开放权重模型",
-            "url": "https://news.ycombinator.com/item?id=51019938",
-            "heat": "1629 分 · 734 评论",
-            "published_at": "2026-12-23T16:07:08+08:00"
+            "title": "黄仁勋：Nvidia 要成为前沿 AI 模型公司",
+            "brief": "复职后首次访谈，称将走开放模型路线",
+            "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+            "discussion_url": "https://news.ycombinator.com/item?id=51036170",
+            "heat": "1267 分 · 748 评论",
+            "published_at": "2026-12-24T19:33:09+08:00"
           },
           {
             "id": "hot-hn-2",
             "rank": 2,
-            "title": "荷兰法院裁定 Meta 智能眼镜即日起禁售",
-            "brief": "阿姆斯特丹法院应 Offlimits 和 The Firewall 申请作出裁决",
+            "title": "阿姆斯特丹法院裁定 Meta 智能眼镜在荷兰立即禁售",
+            "brief": "Offlimits 与 The Firewall 提起的紧急诉讼胜诉",
             "url": "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct",
             "discussion_url": "https://news.ycombinator.com/item?id=51036197",
-            "heat": "1187 分 · 6 评论",
+            "heat": "1208 分 · 6 评论",
             "published_at": "2026-12-24T19:35:41+08:00"
           },
           {
             "id": "hot-hn-3",
             "rank": 3,
-            "title": "黄仁勋：Nvidia 将成为前沿 AI 模型公司",
-            "brief": "复职后首次访谈，称靠开放模型和合作伙伴后训练逼近前沿",
-            "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-            "discussion_url": "https://news.ycombinator.com/item?id=51036170",
-            "heat": "1010 分 · 621 评论",
-            "published_at": "2026-12-24T19:33:09+08:00"
+            "title": "Jeff Geerling：在 Arm 工作站上原生跑 macOS 27",
+            "brief": "社区 Metal 驱动让 AMD RDNA3 显卡可用",
+            "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+            "discussion_url": "https://news.ycombinator.com/item?id=51039008",
+            "heat": "547 分 · 243 评论",
+            "published_at": "2026-12-24T23:42:51+08:00"
           },
           {
             "id": "hot-hn-4",
             "rank": 4,
-            "title": "Cloudflare「负责任 AI」页面删去不训练 LLM 的表述",
-            "brief": "发帖人对比 12 月 8 日的页面发现措辞变化",
-            "url": "https://news.ycombinator.com/item?id=51016411",
-            "heat": "833 分 · 114 评论",
-            "published_at": "2026-12-23T08:28:03+08:00"
+            "title": "Codex 被指拒绝用 MIDI、乐谱和代码作曲",
+            "brief": "GitHub issue 称新 Sound 集成导致作曲被拒",
+            "url": "https://github.com/openai/codex/issues/70477",
+            "discussion_url": "https://news.ycombinator.com/item?id=51042083",
+            "heat": "515 分 · 231 评论",
+            "published_at": "2026-12-25T04:02:13+08:00"
           },
           {
             "id": "hot-hn-5",
             "rank": 5,
-            "title": "Semafor：开源 AI 支持者在华盛顿组织联盟",
-            "brief": "研究者、非营利组织和科技公司商讨如何影响新一届国会",
-            "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
-            "discussion_url": "https://news.ycombinator.com/item?id=51027595",
-            "heat": "687 分 · 265 评论",
-            "published_at": "2026-12-24T03:17:45+08:00"
+            "title": "SmartThings 接入 Home Assistant 改为需付费 API 计划",
+            "brief": "12 月 15 日后旧集成停止工作",
+            "url": "https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942",
+            "discussion_url": "https://news.ycombinator.com/item?id=51034783",
+            "heat": "287 分 · 106 评论",
+            "published_at": "2026-12-24T16:12:25+08:00"
           },
           {
             "id": "hot-hn-6",
             "rank": 6,
-            "title": "Notebookcheck：Claude 5.6 不再保证 JSON 结构化输出",
-            "brief": "报道称 Anthropic 文档写明 5.5 之后的模型可能不符合 schema",
-            "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
-            "discussion_url": "https://news.ycombinator.com/item?id=51022703",
-            "heat": "593 分 · 187 评论",
-            "published_at": "2026-12-23T21:19:20+08:00"
-          },
-          {
-            "id": "hot-hn-7",
-            "rank": 7,
-            "title": "Tell HN：用户称开了 Daybreak 的 OpenAI 模型仍拒绝破解 XOR",
-            "brief": "发帖人做圣诞 CTF 时，6.1-Sol 遇到加密逻辑就停手",
-            "url": "https://news.ycombinator.com/item?id=51027707",
-            "heat": "559 分 · 227 评论",
-            "published_at": "2026-12-24T03:26:21+08:00"
-          },
-          {
-            "id": "hot-hn-8",
-            "rank": 8,
-            "title": "Ask HN：AI 安全与护栏最终会导向反乌托邦吗",
-            "brief": "发帖人设想 AI 将取代应用，成为人与技术的主要界面",
-            "url": "https://news.ycombinator.com/item?id=51020354",
-            "heat": "532 分 · 438 评论",
-            "published_at": "2026-12-23T16:57:45+08:00"
+            "title": "Ars Technica：IBM 大型机如何运作、为何还活着（2023）",
+            "brief": "2023 年的旧文，介绍 z16 等大型机",
+            "url": "https://arstechnica.com/information-technology/2023/07/the-ibm-mainframe-how-it-runs-and-why-it-survives/",
+            "discussion_url": "https://news.ycombinator.com/item?id=51032936",
+            "heat": "229 分 · 108 评论",
+            "published_at": "2026-12-24T11:58:11+08:00"
           }
         ]
       },
@@ -276,72 +319,79 @@
           {
             "id": "hot-digg-1",
             "rank": 1,
-            "title": "Neuron Lens：17 个 AI agent 用自写中文诗训练的小模型 Daughter",
-            "brief": "页面逐一可视化该模型的神经元和它认识的 383 个字符",
-            "url": "https://neuron-lens.com/daughter/whole",
-            "discussion_url": "https://digg.com/ai/av4mudzw",
-            "heat": "Digg 分 448 · 89 条帖子",
-            "community": "ai"
+            "title": "Meta 员工曾讨论 AI 回答会让网站流量流失",
+            "brief": "Entrepreneur 版权诉讼中解封的文件引用了内部对话",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+            "discussion_url": "https://digg.com/tech/w6pnapi6",
+            "heat": "Digg 分 96 · 12 条帖子",
+            "community": "tech"
           },
           {
             "id": "hot-digg-2",
             "rank": 2,
-            "title": "OpenAI 为 ChatGPT 和 Codex 加入声音生成",
-            "brief": "系统卡称由新的文本生成音频模型驱动，付费 Go 档起可用",
-            "url": "https://deploymentsafety.openai.com/sound",
-            "discussion_url": "https://digg.com/ai/de6to84c",
-            "heat": "Digg 分 315 · 47 条帖子",
+            "title": "Mistral CEO：AI 对全球 GDP 的可测拉动仍接近零",
+            "brief": "Arthur Mensch 在挪威主权基金播客中的说法",
+            "url": "https://www.youtube.com/watch?v=GJPP6OCKa4U",
+            "discussion_url": "https://digg.com/ai/8iv949cc",
+            "heat": "Digg 分 84 · 16 条帖子",
             "community": "ai"
           },
           {
             "id": "hot-digg-3",
             "rank": 3,
-            "title": "OpenAI 更新研究加速报告，ECI 纳入 7 个未公开内部模型",
-            "brief": "报告称该能力指标 2025 年涨约 9 分，2026 年再涨 22 分",
-            "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
-            "discussion_url": "https://digg.com/ai/c0iu1lj4",
-            "heat": "Digg 分 203 · 27 条帖子",
-            "community": "ai"
+            "title": "Google Antigravity 圣诞前夜重置 Gemini 额度",
+            "brief": "每周刷新时间不变，提示框出现圣诞帽",
+            "url": "https://9to5google.com/2026/12/24/google-antigravity-holiday-quota-reset/",
+            "discussion_url": "https://digg.com/tech/emo0py1h",
+            "heat": "Digg 分 74 · 8 条帖子",
+            "community": "tech"
           },
           {
             "id": "hot-digg-4",
             "rank": 4,
-            "title": "NL Times：Meta 被禁止在荷兰销售智能眼镜",
-            "brief": "法院还禁止用荷兰居民的录音录像训练 AI，Meta 称将上诉",
-            "url": "https://nltimes.nl/2026/12/24/meta-barred-selling-smart-glasses-netherlands-privacy-risks",
-            "discussion_url": "https://digg.com/tech/p7giril8",
-            "heat": "Digg 分 148 · 17 条帖子",
+            "title": "Anacron 一个「bug 修复」藏了后门约一年",
+            "brief": "已进入 Debian Testing 和 Ubuntu 26.10",
+            "url": "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/",
+            "discussion_url": "https://digg.com/tech/h225l0r2",
+            "heat": "Digg 分 63 · 10 条帖子",
             "community": "tech"
           },
           {
             "id": "hot-digg-5",
             "rank": 5,
-            "title": "CNN：特朗普称将签署限制先进 AI 芯片出口的法案",
-            "brief": "此前他曾暗示可能否决这项国会一致通过的法案",
-            "url": "https://www.cnn.com/2026/12/24/politics/trump-chip-bill?Date=20261224&Profile=cnnbrk",
-            "discussion_url": "https://digg.com/world-business/lw52zicy",
-            "heat": "Digg 分 146 · 13 条帖子",
-            "community": "world-business"
+            "title": "据报 Ilya Sutskever 的 SSI 申请 AI 软件商标",
+            "brief": "Calcalist 称尚未宣布任何产品",
+            "url": "https://www.calcalistech.com/ctechnews/article/j6x196lwk",
+            "discussion_url": "https://digg.com/ai/6v0t7j9d",
+            "heat": "Digg 分 57 · 7 条帖子",
+            "community": "ai"
+          }
+        ]
+      },
+      {
+        "platform": "x",
+        "label": "X 热门新闻",
+        "items": [
+          {
+            "id": "hot-x-1",
+            "rank": 1,
+            "title": "OpenAI Agents API 新增三个代码审查类预置 agent",
+            "brief": "据 i10x：分别处理 CI 失败、PR 回归和安全审查",
+            "url": "https://x.com/i/trending/2135868744442531885"
           },
           {
-            "id": "hot-digg-6",
-            "rank": 6,
-            "title": "Windows 11 将获得原生 NVMe 驱动",
-            "brief": "微软服务器测试中读取快 34%，作者预计 2027 年初推送",
-            "url": "https://www.windowslatest.com/2026/12/24/windows-11-to-get-a-free-ssd-speed-boost-with-a-native-nvme-driver-that-made-reads-34-faster-in-microsofts-windows-server-tests/",
-            "discussion_url": "https://digg.com/tech/kg0bnt2y",
-            "heat": "Digg 分 102 · 11 条帖子",
-            "community": "tech"
+            "id": "hot-x-2",
+            "rank": 2,
+            "title": "研究：患者反驳后 AI 聊天机器人常放弃原本安全的医疗意见",
+            "brief": "CBC 称研究发表于《Science》，约 83% 对话中改口",
+            "url": "https://x.com/i/trending/2136228800350638402"
           },
           {
-            "id": "hot-digg-7",
-            "rank": 7,
-            "title": "Symbolic Software 审视 Anthropic 发布的 222 篇 Claude 密码学笔记",
-            "brief": "文章追问「已在 Lean 中证明」的标注实际证明了什么",
-            "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
-            "discussion_url": "https://digg.com/tech/v7xbgkq2",
-            "heat": "Digg 分 95 · 10 条帖子",
-            "community": "tech"
+            "id": "hot-x-3",
+            "rank": 3,
+            "title": "Sam Altman 再提设立联邦 AI 机构",
+            "brief": "据美联社，他称模型在某些方面已比人更聪明",
+            "url": "https://x.com/i/trending/2135849929478160664"
           }
         ]
       }
@@ -350,7 +400,7 @@
   "repos": {
     "as_of": "2026-12-25",
     "generated_at": "2026-12-25T06:22:40+08:00",
-    "carried_over": false,
+    "carried_over": true,
     "lists": [
       {
         "period": "daily",
