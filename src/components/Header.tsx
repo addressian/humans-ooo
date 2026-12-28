@@ -1,5 +1,4 @@
 import { headerDate } from '../format'
-import { MoreMenu } from './MoreMenu'
 
 function openArchive() {
   window.location.hash = '#/history'
@@ -7,14 +6,10 @@ function openArchive() {
 
 export function Header({
   mode,
-  survival,
-  observation,
   issueId,
   titleHref,
 }: {
   mode: 'issue' | 'history'
-  survival: string
-  observation: string
   issueId: string | null
   titleHref: string
 }) {
@@ -42,7 +37,7 @@ export function Header({
         </a>
       </div>
       <nav className="nav" aria-label="站点">
-        {mode === 'issue' && <MoreMenu survival={survival} observation={observation} />}
+        {mode === 'issue' ? <a href="#/history">往期</a> : <a href="#/">看最新</a>}
       </nav>
     </header>
   )

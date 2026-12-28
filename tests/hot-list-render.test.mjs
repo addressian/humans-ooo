@@ -72,7 +72,7 @@ test('recommend tab is the daily brief and does not link to the hot list', () =>
   assert.ok(storyAt >= 0 && footAt > storyAt)
 })
 
-test('hot tab lists titles by platform, then article cards', () => {
+test('hot tab shows each item once, grouped by platform', () => {
   const html = htmlFor(fixture, 'hot')
   assert.match(html, /id="tab-hot"[^>]*aria-selected="true"/)
   assert.match(html, /id="panel-hot"/)
@@ -80,50 +80,46 @@ test('hot tab lists titles by platform, then article cards', () => {
   assert.match(html, /24 小时/)
   assert.match(html, /各平台按自己的热度分别排名/)
 
-  const brief = sliceBetween(html, 'id="hot-brief-h"', 'class="stories"')
   assert.deepEqual(
-    [...brief.matchAll(/<h3 id="hot-platform-\d+">([^<]*)<\/h3>/g)].map((match) => match[1]),
+    [...html.matchAll(/<h2 id="hot-platform-\d+">([^<]*)<\/h2>/g)].map((match) => match[1]),
     ['Hacker News', 'Reddit', 'Digg', 'X 热门新闻'],
   )
-  assert.match(brief, /href="#hot-item-hot-hn-1"/)
-  assert.match(brief, /class="keep-token">P-384</)
-  assert.match(brief, /class="keep-token">2\.5</)
-  const ranks = [...brief.matchAll(/class="n"[^>]*>([^<]*)</g)].map((match) => match[1].trim())
+  assert.match(html, /class="keep-token">P-384</)
+  assert.match(html, /class="keep-token">2\.5</)
+  const ranks = [...html.matchAll(/class="n"[^>]*>([^<]*)</g)].map((match) => match[1].trim())
   assert.deepEqual(ranks.slice(0, 6), ['1', '2', '3', '1', '2', '3'])
 
-  const cards = sliceBetween(html, 'class="stories"', 'class="colophon"')
-  assert.match(cards, /id="hot-item-hot-hn-1"/)
+  const cards = sliceBetween(html, 'id="hot-platform-0"', 'class="colophon"')
+  assert.equal([...cards.matchAll(/id="hot-item-hot-hn-1"/g)].length, 1)
   assert.match(cards, /一份可复现脚本，不比较跨平台热度。/)
-  assert.match(cards, /class="heat hot-heat">820 分 · 297 评论</)
+  assert.match(cards, /class="hot-heat">820 分 · 297 评论</)
   assert.match(cards, /class="hot-community">r\/technology</)
-  assert.match(cards, /class="heat hot-heat">≥1,284 赞 · ≥210 评</)
+  assert.match(cards, /class="hot-heat">≥1,284 赞 · ≥210 评</)
   assert.match(cards, /href="https:\/\/example\.com\/fixture\/reddit-router-thread"/)
-  assert.match(cards, />讨论</)
-  assert.match(cards, />原文</)
+  assert.match(cards, />看讨论</)
+  assert.match(cards, /<a href="https:\/\/example\.com\/fixture\/hn-bench"/)
   assert.match(cards, /<time dateTime="2099-01-14T21:05:00\+08:00">1月14日<\/time>/)
 
   const hn2 = sliceBetween(cards, 'id="hot-item-hot-hn-2"', 'id="hot-item-hot-hn-3"')
-  assert.equal(hn2.includes('class="body"'), false)
+  assert.equal(hn2.includes('class="dek"'), false)
   assert.equal(hn2.includes('讨论'), false)
   assert.equal(hn2.includes('<time'), false)
   assert.match(hn2, /146 分 · 38 评论/)
 
   const xOnly = sliceBetween(cards, 'id="hot-item-hot-x-3"', '')
-  assert.equal(xOnly.includes('class="body"'), false)
+  assert.equal(xOnly.includes('class="dek"'), false)
   assert.equal(xOnly.includes('hot-heat'), false)
   assert.equal(xOnly.includes('hot-community'), false)
   assert.equal(xOnly.includes('<time'), false)
   assert.equal(xOnly.includes('讨论'), false)
-  assert.match(xOnly, />原文</)
 })
 
 test('platform order follows the issue, not the enum', () => {
   const issue = structuredClone(fixture)
   issue.hot_list.platforms.reverse()
   const html = htmlFor(issue, 'hot')
-  const brief = sliceBetween(html, 'id="hot-brief-h"', 'class="stories"')
   assert.deepEqual(
-    [...brief.matchAll(/<h3 id="hot-platform-\d+">([^<]*)<\/h3>/g)].map((match) => match[1]),
+    [...html.matchAll(/<h2 id="hot-platform-\d+">([^<]*)<\/h2>/g)].map((match) => match[1]),
     ['X 热门新闻', 'Digg', 'Reddit', 'Hacker News'],
   )
 })
@@ -135,7 +131,7 @@ test('a published issue without hot_list has no tab bar', () => {
   assert.equal(html.includes('id="tab-hot"'), false)
   assert.equal(html.includes('热门仓库'), false)
   assert.ok(html.includes('class="story"'))
-  assert.ok(html.includes('class="brief"'))
+  assert.ok(html.includes('先看这几条'))
 })
 
 test('hides the tab bar when hot_list is absent or empty', () => {
@@ -174,5 +170,5 @@ test('an issue with neither stories nor a hot list still shows the empty state',
   const html = htmlFor(issue)
   assert.match(html, /本期没有条目/)
   assert.equal(html.includes('role="tablist"'), false)
-  assert.equal(html.includes('class="brief"'), false)
+  assert.equal(html.includes('class="observation"'), false)
 })

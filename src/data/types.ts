@@ -39,6 +39,7 @@ export interface Editorial {
   briefs?: Record<string, string>
   scores?: Record<string, number>
   hidden?: string[]
+  top?: string[]
   flags?: Record<string, ItemFlags>
   observation?: string
   coverage_short?: string
@@ -159,6 +160,7 @@ export interface IndexEntry {
   title: string
   path: string
   timezone?: string
+  headline?: string
   sections?: IndexSection[]
 }
 

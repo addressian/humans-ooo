@@ -378,8 +378,10 @@ test('every archived issue matches the page order and keeps optional sections ex
 
   const index = toApiIndex(apis)
   assert.equal(index.api_version, 1)
-  assert.equal(index.latest, '2026-12-10')
-  assert.equal(index.generated_at, current.generated_at)
+  const newest = issuesNewestFirst(apis)[0]
+  assert.ok(newest)
+  assert.equal(index.latest, newest.issue_id)
+  assert.equal(index.generated_at, newest.generated_at)
   assert.deepEqual(
     index.issues.map((entry) => entry.issue_id),
     issuesNewestFirst(apis).map((issue) => issue.issue_id),
@@ -410,10 +412,11 @@ test('writeApiV1 writes a schema-valid archive and a byte-identical latest.json'
   const out = mkdtempSync(join(tmpdir(), 'humans-api-v1-'))
   try {
     const result = writeApiV1(dataDir, out)
-    assert.equal(result.count, 5)
-    assert.equal(result.latest, '2026-12-10')
+    const archived = readdirSync(join(dataDir, 'issues')).filter((name) => name.endsWith('.json')).sort()
+    assert.equal(result.count, archived.length)
+    assert.equal(`${result.latest}.json`, archived.at(-1))
     const latestText = readFileSync(join(out, 'latest.json'), 'utf8')
-    const issueText = readFileSync(join(out, 'issues', '2026-12-10.json'), 'utf8')
+    const issueText = readFileSync(join(out, 'issues', `${result.latest}.json`), 'utf8')
     assert.equal(latestText, issueText)
     const index = JSON.parse(readFileSync(join(out, 'index.json'), 'utf8'))
     assert.equal(validateIndex(index), true, JSON.stringify(validateIndex.errors))
