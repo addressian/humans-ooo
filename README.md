@@ -39,7 +39,23 @@ Service worker：
 - `#/issues/2026-12-06/hot` 指定一期的热榜
 - `#/issues/2026-12-06/repos` 指定一期的热门仓库
 
-顶栏左侧是这一期的日和中文月份（例如 7 / 十二月），点日期打开往期；点站名回到当前这一期。数据还没到时，日期那一格留空，站名不挪位。看往期里的某一期时，顶栏用那一期的日期。没有 `hot_list` 也没有 `repos` 时，正文和以前一样：上面是「速览」（每条一行，用 `briefs`，没有就用标题），下面按同一顺序逐条展开，不显示标签。有 `hot_list` 时，正文最上面是「推荐」和「热榜」，选中的下面有一条短下划线。这一期有 `repos` 时再多一个「热门仓库」。没有 `repos` 就不显示这个标签，也不拿别的期次来填：周末的榜由发布器写进当期（`carried_over`），阅读器不再另找。直接打开 `#repos` 而这一期没有榜时，地址改回推荐。推荐就是原来的速览和正文。热榜也是先速览、再正文：速览按平台分组，名次在每个平台里从 1 重新数；正文每条是一张卡片。热门仓库按来源分组，同一仓库只出现一次，其他来源的名次写在卡片下面。有周榜或月榜时，标签下面有「今日 / 本周 / 本月」，选中状态只留在页面里，不写进地址。选中的标签写在地址哈希里，刷新还停在这一页。只有 `repos`、没有 `hot_list` 时不显示热榜标签。`editorial.scores` 里至少有一条分数时，只显示有分数且不在 `hidden` 里的条目，按分数从高到低排，同分保持 sections 原顺序；没分数的不显示。`scores` 缺省或为空时，显示全部非 `hidden` 条目，按 sections 原顺序。没有 `editorial` 的旧期次同样按原顺序。阅读器不要求固定栏目，只有一栏（例如科技动态）也能打开。页面上的日期只写月日。触控在页面顶部下拉会刷新，并绕过缓存重新请求 JSON。顶栏右侧是「更多」，没有单独的往期按钮，也没有刷新按钮。来源链接用新窗口打开。
+顶栏左侧是这一期的日和中文月份（例如 7 / 十二月），点日期或右侧的「往期」打开往期；点站名回到当前这一期。数据还没到时，日期那一格留空，站名不挪位。看往期里的某一期时，顶栏用那一期的日期。
+
+正文有三个标签，选中的下面有一条短下划线，写在地址哈希里，刷新还停在这一页：
+
+- **推荐**：最上面是碳基生物观察笔记、条数和续命指数。接着是「先看这几条」，最多三条，取 `editorial.top`；没有 `top` 时取排在最前面的三条。其余条目按标签分组，对应关系在 `src/data/layout.ts`，没有归属的放进「其他」。每条只出现一次，先显示标题、一句简介、标签、第一个来源和日期，点开才是全文、编注和全部来源链接。
+- **热榜**：按平台分组，名次在每个平台里从 1 重新数。没有 `hot_list` 就不显示这个标签。
+- **热门仓库**：按来源分组，同一仓库只出现一次，其他来源的名次写在卡片下面。有周榜或月榜时，标签下面有「今日 / 本周 / 本月」，选中状态只留在页面里，不写进地址。没有 `repos` 就不显示这个标签，也不拿别的期次来填：周末的榜由发布器写进当期（`carried_over`），阅读器不再另找。直接打开 `#repos` 而这一期没有榜时，地址改回推荐。
+
+`hot_list` 和 `repos` 都没有时不显示标签栏。
+
+条目的先后：`editorial.scores` 里至少有一条分数时，只显示有分数且不在 `hidden` 里的条目，按分数从高到低排，同分保持 sections 原顺序；没分数的不显示。`scores` 缺省或为空时，显示全部非 `hidden` 条目，按 sections 原顺序。没有 `editorial` 的旧期次同样按原顺序。分组不改变组内的先后，组的先后看组内最靠前的条目。阅读器不要求固定栏目，只有一栏（例如科技动态）也能打开。
+
+往期列表用当期头条做标题。`data/index.json` 里没有 `headline` 时，构建会从期次文件里取，只写进 `dist/`，发布器不用改。
+
+页面上的日期只写月日。触控在页面顶部下拉会刷新，并绕过缓存重新请求 JSON。来源链接用新窗口打开。
+
+标题和简介怎么写，见 [docs/editorial-prompt.md](docs/editorial-prompt.md)。
 
 ## 数据契约
 
@@ -58,11 +74,11 @@ Service worker：
 
 条目必填：`id`、`rank`、`title`、`summary`、`tags[]`、`heat{label, score}`、`sources[{name, url}]`、`published_at`。
 
-已经在用、但不是必填的字段：`title`、`lead`、`coverage`、`limitations`，以及栏目上的 `note`、`footer`、`window`。目录条目还可以带 `timezone` 和 `sections[{id, title, item_count}]`。
+已经在用、但不是必填的字段：`title`、`lead`、`coverage`、`limitations`，以及栏目上的 `note`、`footer`、`window`。目录条目还可以带 `timezone`、`headline` 和 `sections[{id, title, item_count}]`。
 
 字段只能加、不能删，也不能改已有字段的含义。要加字段时，改 `data/schema/issue.v1.json`（这份 schema 同时接受 `schema_version` 1 和 2），把新字段做成可选；不要从 `required` 里拿掉旧字段，也不要改掉旧字段的类型。未知字段阅读器会忽略；schema 用 `additionalProperties: false`，所以新字段要先写进 schema，`npm run validate` 才会过。
 
-`schema_version` 2 可以带可选的 `editorial`：`titles` / `summaries` / `notes` / `tags` / `briefs` 按条目 id 覆盖原文，`scores` 是排序用的非负分数，`hidden` 是不显示的条目，`flags` 是续命指数的计分输入，`observation` 是碳基生物观察笔记，`coverage_short` / `limits_short` 是页脚简版说明。引用的 id 必须存在；`hidden` 不能重复；`briefs` 是一句话。这些交叉引用由 `scripts/validate-data.mjs` 检查。`schema_version` 1 不能带 `editorial`。没有 `editorial` 的旧期次仍按原顺序阅读，不必回写。
+`schema_version` 2 可以带可选的 `editorial`：`titles` / `summaries` / `notes` / `tags` / `briefs` 按条目 id 覆盖原文，`scores` 是排序用的非负分数，`hidden` 是不显示的条目，`top` 是放在最前面的一到三条（要有分数、不能在 `hidden` 里），`flags` 是续命指数的计分输入，`observation` 是碳基生物观察笔记，`coverage_short` / `limits_short` 是页脚简版说明。引用的 id 必须存在；`hidden` 不能重复；`briefs` 是一句话。这些交叉引用由 `scripts/validate-data.mjs` 检查。`schema_version` 1 不能带 `editorial`。没有 `editorial` 的旧期次仍按原顺序阅读，不必回写。
 
 `schema_version` 1 和 2 都可以带可选的 `hot_list`（24 小时热榜）。它不是栏目，也不进 `editorial` 的 hidden / flags / notes。`window_hours` 固定为 24，`generated_at` 带数字时区偏移，`platforms` 按给出的顺序展示。每个平台的 `platform` 只能是 `hackernews`、`reddit`、`digg`、`x` 之一，同一期不重复；`label` 是显示名（X 用「X 热门新闻」）；`items` 为 3 到 8 条，没有条目的平台不要写，一个平台都没有就整段省略 `hot_list`。条目 `id` 匹配 `hot-[a-z]+-数字`，在整期（含栏目条目）里唯一；`rank` 只在该平台内从 1 连续编号。`title` 和 `https` 的 `url` 必填。`brief` 可选，最多 40 字。`discussion_url` 可选，也必须是 `https`。`heat`、`community`、`published_at` 可选；X 不写 `heat`。各平台只按自己的热度排，阅读器不把分数放在一起比。这些交叉规则在 `scripts/check-hot-list.mjs`，由 `scripts/validate-data.mjs` 调用。没有 `hot_list` 的旧期次照旧校验、照旧显示。
 
@@ -72,7 +88,7 @@ Service worker：
 
 `rank` 是栏目内从 1 开始的连续序号，条目按这个顺序存放。`heat.score` 是主要的可比数字（分、赞或转发）；来源没有这种数字时写 `0`，`heat.label` 仍要说明热度。`published_at` 的时钟如果是 `00:00:00`，表示原文只给了日期，界面不显示这个零点。
 
-`npm run build` 会先跑校验：schema、`latest.json` 和当期文件逐字节一致、目录里的期号和条数对得上。
+`npm run build` 会先跑校验：schema、`latest.json` 和当期文件逐字节一致、目录里的期号和条数对得上。最新一期的标题和简介还会过一遍写法检查，只打印「文案提醒」，不会让构建失败。
 
 ## 采集器怎么发布
 

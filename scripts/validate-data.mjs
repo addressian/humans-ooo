@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import { copyWarnings } from './check-copy.mjs';
 import { editorialErrors } from './check-editorial.mjs';
 import { hotListErrors } from './check-hot-list.mjs';
 import { reposErrors, reposWarnings } from './check-repos.mjs';
@@ -91,6 +92,8 @@ if (latest) {
   const canonical = issues.get(issueId);
   if (!canonical) fail(`data/latest.json 指向的 ${issueId} 不在 data/issues/`);
   else if (canonical !== latest.text) fail('data/latest.json 必须和对应的 data/issues/<issue_id>.json 完全一致');
+  // 只提醒最新一期：旧期次不回写，每次都列出来只会淹没新问题。
+  for (const message of copyWarnings(latest.value)) console.warn(`文案提醒 ${message}`);
 }
 
 const index = readJson(join(dataDir, 'index.json'));

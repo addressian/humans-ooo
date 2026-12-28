@@ -24,13 +24,13 @@ Schema 在 `data/schema/api.issue.v1.json` 和 `data/schema/api.index.v1.json`�
 
 合并用的是网页同一套函数（`src/data/editorial.ts`、`hotList.ts`、`repos.ts`、`survival.ts`），所以排序、隐藏和续命指数不会各写一份。
 
-- **推荐 `stories`**：标题、摘要、编注、一句话、标签已经套上 editorial。`hidden` 里的条目已去掉。`scores` 至少有一条时，只保留有分数的条目，分数高的在前，同分保持栏目里的原顺序，`rank` 按这个顺序从 1 重排。`scores` 缺省或为空时，保留全部非隐藏条目，按栏目原顺序，`score` 为 `null`。
+- **推荐 `stories`**：标题、摘要、编注、一句话、标签已经套上 editorial。`hidden` 里的条目已去掉。`scores` 至少有一条时，只保留有分数的条目，分数高的在前，同分保持栏目里的原顺序，`rank` 按这个顺序从 1 重排。网页还会把头条提到最前、其余按标签分组（`src/data/layout.ts`），接口里仍是这一条扁平顺序。`scores` 缺省或为空时，保留全部非隐藏条目，按栏目原顺序，`score` 为 `null`。
 - **`tag`**：页面上实际显示的那一个标签。editorial 里的覆盖优先；没有覆盖时，只有原文 `tags` 含「未核实」才是「未核实」，否则为 `null`。不会回落到 `tags[0]`。
 - **`brief`**：没有一句话覆盖时，用已经改写过的标题。
 - **`survival`**：`points` 和 `label` 用页面的续命指数。`new_model` 记 2 分，其他 `ai_capability` 记 1 分，同一条只记一次；任一 `flagship_model` 时至少 5 分。隐藏条目的 flags 不算。档位是 0 安稳、1 留神、3 吃紧、5 告急、10 抢救中。
 - **热榜 `hot`**：只含页面会画出来的平台和条目。原来的 `platform` 在这里叫 `id`。名次仍是各平台自己的 `rank`。这一期没有热榜时，`hot` 是 `null`。
 - **热门仓库 `repos`**：条目顺序与页面分组一致（未过期的来源在前，过期的在后）。取不到的来源留在 `sources` 末尾，状态是 `failed`。`avatar_url` 与网页相同，形如 `https://github.com/<owner>.png`。过期且有条目的来源带 `display_note`，就是页面上那句「榜单日期……仅供参考」。这一期没有仓库时，`repos` 是 `null`。
-- **`legacy_layout`**：栏目多于一个时为 `true`。目前只有 2026-12-06。它的推荐列表仍是网页那一条扁平顺序，`stories[].section` 标明原来的 `hot` / `tech` / `antigravity`。
+- **`legacy_layout`**：栏目多于一个时为 `true`。目前只有 2026-12-06。它的推荐列表仍是一条扁平顺序，`stories[].section` 标明原来的 `hot` / `tech` / `antigravity`。
 
 ## 主键
 
