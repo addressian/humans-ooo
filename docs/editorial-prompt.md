@@ -1,6 +1,6 @@
 # 标题和简介的写作提示词
 
-标题、简介和头条由仓库外的发布器生成，写进 `editorial.titles`、`editorial.briefs`、`editorial.top`。把下面整段放进发布器写文案那一步的提示词，替换原来关于标题和一句话的要求。
+标题、简介和头条由仓库外的发布器生成，写进 `editorial.titles`、`editorial.briefs`、`editorial.top`。把下面整段放进发布器写文案那一步的提示词，替换原来关于标题和一句话的要求。热榜的 `title` 和 `brief` 也适用同样的【标题】【简介】【事实】三节，只是没有自动检查。
 
 发布前运行 `npm run validate`，最新一期里不合规则的会打印成「文案提醒」。提醒不会让校验失败；对应代码在 `scripts/check-copy.mjs`。
 
