@@ -87,5 +87,16 @@ export function editorialErrors(issue) {
     }
   }
 
+  const top = editorial.top
+  if (Array.isArray(top)) {
+    const hiddenIds = new Set(Array.isArray(hidden) ? hidden : [])
+    const scored = isObject(scores) && Object.keys(scores).length > 0
+    for (const id of top) {
+      ref(id, 'top')
+      if (hiddenIds.has(id)) fail(`top ${String(id)} 同时在 hidden 里`)
+      else if (scored && known.has(id) && !Object.hasOwn(scores, id)) fail(`top ${id} 没有分数，页面不会显示`)
+    }
+  }
+
   return errors
 }

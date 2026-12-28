@@ -54,17 +54,12 @@ function domIds(html, pattern) {
   return [...html.matchAll(pattern)].map((match) => match[1])
 }
 
-test('the rendered 2026-12-10 page lists stories, hot items, and repos in api order', () => {
+test('the rendered 2026-12-10 page lists every api story once, and hot items and repos in api order', () => {
   const api = toApiIssue(issue)
   const recommend = htmlFor(issue, 'recommend')
-  assert.deepEqual(
-    domIds(recommend, /id="item-([^"]+)"/g),
-    api.stories.map((story) => story.id),
-  )
-  assert.deepEqual(
-    domIds(recommend, /class="n" aria-hidden="true">\s*(\d+)\s*</g),
-    api.stories.map((story) => String(story.rank)),
-  )
+  const shown = domIds(recommend, /id="item-([^"]+)"/g)
+  assert.deepEqual(shown.toSorted(), api.stories.map((story) => story.id).toSorted())
+  assert.deepEqual(shown.slice(0, 3), api.stories.slice(0, 3).map((story) => story.id))
   assert.equal(recommend.includes(api.stories[0].title), true)
   assert.equal(recommend.includes('id="tab-hot"'), true)
   assert.equal(recommend.includes('id="tab-repos"'), true)
@@ -83,15 +78,15 @@ test('the rendered 2026-12-10 page lists stories, hot items, and repos in api or
   assert.equal(reposHtml.includes('src="https://github.com/magnitudedev.png"'), true)
 })
 
-test('the rendered 2026-12-06 page uses the flat story order and keeps the legacy issue', () => {
+test('the rendered 2026-12-06 page shows every api story once and keeps the legacy issue', () => {
   const api = toApiIssue(legacyIssue)
   const recommend = htmlFor(legacyIssue, 'recommend')
   assert.equal(api.legacy_layout, true)
   assert.equal(api.hot, null)
   assert.equal(api.repos, null)
   assert.deepEqual(
-    domIds(recommend, /id="item-([^"]+)"/g),
-    api.stories.map((story) => story.id),
+    domIds(recommend, /id="item-([^"]+)"/g).toSorted(),
+    api.stories.map((story) => story.id).toSorted(),
   )
   assert.equal(recommend.includes('id="item-2026-12-06-tech-1"'), false)
   assert.equal(recommend.includes('id="tab-hot"'), false)

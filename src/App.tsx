@@ -3,9 +3,7 @@ import { Header } from './components/Header'
 import { HistoryView } from './components/HistoryView'
 import { IssueView } from './components/IssueView'
 import { PullToRefresh } from './components/PullToRefresh'
-import { survivalLabel } from './data/survival'
 import type { DataSource } from './data/DataSource'
-import { resolveDisplay } from './data/editorial'
 import { readIndex, readLastIssue, saveIndex, saveIssue } from './data/issueCache'
 import type { Issue, IssueIndex } from './data/types'
 import { errorMessage, latestIssueId, monthDay } from './format'
@@ -221,10 +219,6 @@ export function App({ source }: { source: DataSource }) {
     }
   }
 
-  const menuIssue = issueReady && issue ? issue : null
-  const menu = menuIssue ? resolveDisplay(menuIssue) : null
-  const survival = menu ? survivalLabel(menu.flags) : ''
-  const observation = menu?.observation ?? ''
   const shownIssueId = route.name === 'issue' ? route.issueId : issue?.issue_id
   const latestId = index ? latestIssueId(index.issues) : null
   const titleHref =
@@ -239,8 +233,6 @@ export function App({ source }: { source: DataSource }) {
       </a>
       <Header
         mode={route.name === 'history' ? 'history' : 'issue'}
-        survival={survival}
-        observation={observation}
         issueId={issue?.issue_id ?? null}
         titleHref={titleHref}
       />

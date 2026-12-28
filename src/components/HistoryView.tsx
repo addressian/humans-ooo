@@ -19,7 +19,7 @@ export function HistoryView({ index }: { index: IssueIndex }) {
                   <span className="history-date">{monthDay(entry.issue_id)}</span>
                   {position === 0 && <span className="pill">最新</span>}
                 </span>
-                <span className="history-title">{entry.title}</span>
+                <span className="history-title">{entry.headline ?? entry.title}</span>
                 {entry.sections && entry.sections.length > 0 && (
                   <span className="history-sections">
                     {entry.sections.map((section) => `${section.title} ${section.item_count}`).join(' · ')}

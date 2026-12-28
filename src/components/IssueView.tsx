@@ -1,71 +1,84 @@
 import { useEffect, useMemo, type KeyboardEvent } from 'react'
-import { resolveDisplay, summaryParagraphs, type DisplayItem } from '../data/editorial'
+import { resolveDisplay, summaryParagraphs, type DisplayIssue, type DisplayItem } from '../data/editorial'
 import { visibleHotPlatforms } from '../data/hotList'
+import { issueLayout } from '../data/layout'
 import { visibleRepoLists } from '../data/repos'
+import { survivalLabel } from '../data/survival'
 import type { Issue } from '../data/types'
 import { monthDayFromIso } from '../format'
 import { nextIssueTab, type IssueTab } from '../route'
 import { HotList } from './HotList'
-import { jumpTo } from './jumpTo'
 import { RepoList } from './RepoList'
 
-function Story({ item }: { item: DisplayItem }) {
+function Story({ item, lead }: { item: DisplayItem; lead: boolean }) {
+  const news = item.item
+  const source = news.sources[0]
   return (
-    <section className="story" id={`item-${item.id}`}>
-      <h2>{item.title}</h2>
-      {summaryParagraphs(item.summary).map((paragraph, index) => (
-        <p className="body" key={`${item.id}-${index}`}>
-          {paragraph}
-        </p>
-      ))}
-      {item.note && (
-        <p className="ed">
-          <strong>编注</strong> {item.note}
-        </p>
-      )}
-      <div className="story-meta">
-        {item.tag && <span className="tag">{item.tag}</span>}
-        <time dateTime={item.item.published_at}>{monthDayFromIso(item.item.published_at)}</time>
-        {item.item.heat.score > 0 && <span className="heat">{item.item.heat.label}</span>}
+    <details className={lead ? 'story lead' : 'story'} id={`item-${item.id}`}>
+      <summary>
+        <h3>{item.title}</h3>
+        {item.brief !== item.title && <span className="dek">{item.brief}</span>}
+        <span className="story-meta">
+          {item.tag && <span className="tag">{item.tag}</span>}
+          {source && <span className="from">{source.name}</span>}
+          <time dateTime={news.published_at}>{monthDayFromIso(news.published_at)}</time>
+          <span className="more" aria-hidden="true" />
+        </span>
+      </summary>
+      <div className="story-full">
+        {summaryParagraphs(item.summary).map((paragraph, index) => (
+          <p className="body" key={`${item.id}-${index}`}>
+            {paragraph}
+          </p>
+        ))}
+        {item.note && (
+          <p className="ed">
+            <strong>编注</strong> {item.note}
+          </p>
+        )}
+        {news.heat.score > 0 && <span className="heat">{news.heat.label}</span>}
+        {news.sources.length > 0 && (
+          <p className="sources">
+            <span className="sources-label">来源</span>
+            {news.sources.map((entry) => (
+              <a key={entry.url} href={entry.url} target="_blank" rel="noopener noreferrer">
+                {entry.name}
+              </a>
+            ))}
+          </p>
+        )}
       </div>
-      {item.item.sources.length > 0 && (
-        <p className="sources">
-          <span className="sources-label">来源</span>
-          {item.item.sources.map((source) => (
-            <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">
-              {source.name}
-            </a>
-          ))}
-        </p>
-      )}
-    </section>
+    </details>
   )
 }
 
-function RecommendPane({ items }: { items: DisplayItem[] }) {
-  if (items.length === 0) return <p className="empty">本期没有条目。</p>
+function RecommendPane({ issue, display }: { issue: Issue; display: DisplayIssue }) {
+  const layout = useMemo(() => issueLayout(issue, display.items), [issue, display])
+  if (display.items.length === 0) return <p className="empty">本期没有条目。</p>
   return (
     <>
-      <section className="brief" aria-labelledby="brief-h">
-        <h2 id="brief-h">速览</h2>
-        <ol>
-          {items.map((item, index) => (
-            <li key={item.id}>
-              <a href={`#item-${item.id}`} onClick={(event) => jumpTo(event, `item-${item.id}`)}>
-                <span className="n" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <span>{item.brief}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <div className="stories">
-        {items.map((item) => (
-          <Story key={item.id} item={item} />
+      <aside className="observation" aria-label="碳基生物观察笔记">
+        {display.observation && <p>{display.observation}</p>}
+        <p className="observation-meta">
+          共 {display.items.length} 条 · 续命指数：{survivalLabel(display.flags)}
+        </p>
+      </aside>
+      <section className="group" aria-labelledby="picks-h">
+        <h2 id="picks-h">{layout.groups.length > 0 ? '先看这几条' : '本期内容'}</h2>
+        {layout.picks.map((item) => (
+          <Story key={item.id} item={item} lead />
         ))}
-      </div>
+      </section>
+      {layout.groups.map((group, index) => (
+        <section className="group" key={group.title} aria-labelledby={`group-${index}`}>
+          <h2 id={`group-${index}`}>
+            {group.title} <span className="cnt">{group.items.length}</span>
+          </h2>
+          {group.items.map((item) => (
+            <Story key={item.id} item={item} lead={false} />
+          ))}
+        </section>
+      ))}
     </>
   )
 }
@@ -204,10 +217,10 @@ export function IssueView({
     case 'recommend':
       panel = showTabs ? (
         <div className="tab-panel" role="tabpanel" id="panel-recommend" aria-labelledby="tab-recommend">
-          <RecommendPane items={display.items} />
+          <RecommendPane issue={issue} display={display} />
         </div>
       ) : (
-        <RecommendPane items={display.items} />
+        <RecommendPane issue={issue} display={display} />
       )
       break
     default: {

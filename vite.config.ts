@@ -1,10 +1,11 @@
 import react from '@vitejs/plugin-react'
-import { cpSync, createReadStream, existsSync, statSync } from 'node:fs'
+import { cpSync, createReadStream, existsSync, statSync, writeFileSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { writeApiV1 } from './scripts/build-api.ts'
+import { indexText } from './scripts/build-index.ts'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const dataRoot = resolve(root, 'data')
@@ -46,6 +47,10 @@ function issueDataPlugin(): Plugin {
         }
         res.setHeader('Content-Type', 'application/json; charset=utf-8')
         res.setHeader('Cache-Control', 'no-cache')
+        if (rel === 'index.json') {
+          res.end(indexText(dataRoot))
+          return
+        }
         const stream = createReadStream(file)
         stream.on('error', () => {
           if (!res.headersSent) {
@@ -59,6 +64,7 @@ function issueDataPlugin(): Plugin {
     closeBundle() {
       const distData = resolve(root, 'dist/data')
       cpSync(dataRoot, distData, { recursive: true })
+      writeFileSync(resolve(distData, 'index.json'), indexText(dataRoot))
       const api = writeApiV1(dataRoot, resolve(distData, 'api/v1'))
       console.log(`api v1: ${api.count} issue(s), latest ${api.latest}`)
     },

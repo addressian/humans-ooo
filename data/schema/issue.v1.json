@@ -290,6 +290,17 @@
             "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
           }
         },
+        "top": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "description": "Items to lead the issue with, in display order. Optional; the reader falls back to the first items in display order.",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,80}$"
+          }
+        },
         "flags": {
           "type": "object",
           "propertyNames": {
